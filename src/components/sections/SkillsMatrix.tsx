@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { SectionHeading } from '../common/SectionHeading';
 import { skillCategories } from '../../data/portfolioData';
 import { useSound } from '../../context/SoundContext';
-import { ChevronRight, Layers, CheckCircle2, Cpu } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 
 export const SkillsMatrix: React.FC = () => {
   const { playClick, playHover } = useSound();
@@ -111,6 +111,14 @@ export const SkillsMatrix: React.FC = () => {
                         </span>
                       ))}
                     </div>
+                  </div>
+                )}
+
+                {/* Verified Project Association */}
+                {skill.usedIn && (
+                  <div className="pt-2.5 border-t border-charcoal-border/70 flex items-center justify-between text-[11px] font-mono">
+                    <span className="text-warm-muted uppercase text-[10px] tracking-wider">USED IN:</span>
+                    <span className="text-accent-blue font-semibold">{skill.usedIn}</span>
                   </div>
                 )}
               </div>

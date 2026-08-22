@@ -165,7 +165,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             transition={{ duration: 0.55, delay: 0.72 }}
             className="text-warm-stone text-xs sm:text-sm md:text-base max-w-xl leading-relaxed font-sans"
           >
-            Final-year Information Technology engineering student focused on Java, Spring Boot, backend development, SQL, DSA, and full-stack applications.
+            Final-year Information Technology engineering student focused on Java, Spring Boot, React, SQL, DSA, and building full-stack applications.
           </motion.p>
 
           {/* Editorial Action Hierarchy */}

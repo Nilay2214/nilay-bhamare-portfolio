@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef, useState } from 'react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 interface MagneticButtonProps {
@@ -25,14 +25,9 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
   const prefersReducedMotion = useReducedMotion();
   const buttonRef = useRef<HTMLButtonElement | null>(null);
   const [offset, setOffset] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
-  const [isTouchDevice, setIsTouchDevice] = useState<boolean>(false);
-
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const hasTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-      setIsTouchDevice(hasTouch);
-    }
-  }, []);
+  const [isTouchDevice] = useState<boolean>(
+    () => typeof window !== 'undefined' && ('ontouchstart' in window || navigator.maxTouchPoints > 0)
+  );
 
   const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
     if (prefersReducedMotion || isTouchDevice || !buttonRef.current) return;

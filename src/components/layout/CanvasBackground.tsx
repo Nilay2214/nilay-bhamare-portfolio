@@ -4,14 +4,9 @@ import { useReducedMotion } from '../../hooks/useReducedMotion';
 export const CanvasBackground: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
   const [mousePos, setMousePos] = useState<{ x: number; y: number }>({ x: -500, y: -500 });
-  const [isTouchDevice, setIsTouchDevice] = useState<boolean>(false);
-
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const hasTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-      setIsTouchDevice(hasTouch);
-    }
-  }, []);
+  const [isTouchDevice] = useState<boolean>(
+    () => typeof window !== 'undefined' && ('ontouchstart' in window || navigator.maxTouchPoints > 0)
+  );
 
   useEffect(() => {
     if (prefersReducedMotion || isTouchDevice) return;

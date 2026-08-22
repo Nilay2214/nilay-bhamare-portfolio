@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { SectionHeading } from '../common/SectionHeading';
 import { projects } from '../../data/portfolioData';
 import { ProjectCaseStudy } from '../../types/portfolio';
-import { ExternalLink, ArrowRight, Layers, ShieldCheck, Code2 } from 'lucide-react';
+import { ExternalLink, ArrowRight, Layers, ShieldCheck } from 'lucide-react';
 import { Github } from '../common/Icons';
 import { useSound } from '../../context/SoundContext';
 import { MagneticButton } from '../common/MagneticButton';
@@ -68,9 +68,9 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
                 <span className="text-xs font-mono text-warm-muted uppercase">
                   {project.category} &bull; {project.timeline}
                 </span>
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-[10px] font-mono bg-charcoal text-emerald-400 border border-charcoal-border">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-[10px] font-mono bg-charcoal text-accent-blue border border-charcoal-border">
                   <ShieldCheck className="w-3 h-3" />
-                  VERIFIED REPOSITORY
+                  TECHNICAL BREAKDOWN
                 </span>
               </div>
               <span className="text-xs font-mono text-accent-amber font-semibold">
@@ -159,13 +159,13 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
                   </p>
                 </div>
 
-                {/* The Approach */}
+                {/* Why This Approach / The Approach */}
                 <div className="p-5 rounded-2xl bg-obsidian border border-charcoal-border space-y-1.5">
                   <span className="text-xs font-mono text-accent-blue font-bold uppercase block">
-                    THE APPROACH:
+                    WHY THIS APPROACH:
                   </span>
                   <p className="text-xs sm:text-sm text-warm-stone leading-relaxed">
-                    {project.approach}
+                    {project.whyApproach || project.approach}
                   </p>
                 </div>
 

@@ -41,7 +41,9 @@ export interface PersonalInfo {
   resumeDownloadName: string;
   currentlyBuilding: string;
   currentlyLearning: string;
+  currentFocus?: string;
   careerGoal: string;
+  careerTarget?: string;
 }
 
 export interface RecruiterSnapshot {
@@ -75,6 +77,8 @@ export interface ProjectCaseStudy {
   technologies: string[];
   problem: string;
   approach: string;
+  whyApproach?: string;
+  engineeringChallenge?: string;
   architectureDescription: string;
   architectureFlow?: string[];
   keyChallenges: { challenge: string; solution: string }[];
@@ -94,6 +98,7 @@ export interface SkillItem {
   usageContext?: string;
   isPrimary?: boolean;
   subConcepts?: string[];
+  usedIn?: string;
 }
 
 export interface SkillCategory {

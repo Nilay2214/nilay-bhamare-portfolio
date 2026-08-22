@@ -7,14 +7,9 @@ export const CustomCursor: React.FC = () => {
   const [isPointer, setIsPointer] = useState<boolean>(false);
   const [isView, setIsView] = useState<boolean>(false);
   const [isVisible, setIsVisible] = useState<boolean>(false);
-  const [isTouchDevice, setIsTouchDevice] = useState<boolean>(false);
-
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const hasTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-      setIsTouchDevice(hasTouch);
-    }
-  }, []);
+  const [isTouchDevice] = useState<boolean>(
+    () => typeof window !== 'undefined' && ('ontouchstart' in window || navigator.maxTouchPoints > 0)
+  );
 
   useEffect(() => {
     if (prefersReducedMotion || isTouchDevice) return;

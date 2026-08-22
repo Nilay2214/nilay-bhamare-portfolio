@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { SectionHeading } from '../common/SectionHeading';
-import { Code2, ShieldCheck, Database, Server, Check, Copy, Terminal, Layers, FileCode } from 'lucide-react';
+import { Check, Copy, Terminal, FileCode } from 'lucide-react';
 import { useSound } from '../../context/SoundContext';
 
 interface SnippetTab {
@@ -109,7 +109,7 @@ public class GlobalExceptionHandler {
       fileName: 'V1__init_accounts_schema.sql',
       whyApproach: 'Applies 3NF normalization with B-Tree indexes and optimistic lock versioning for high-concurrency data integrity.',
       problemSolved: 'Prevents full table scans on high-traffic queries and avoids lost-update concurrency anomalies.',
-      tradeOff: 'Additional disk storage for composite B-Tree indexes in exchange for sub-millisecond lookup speeds.',
+      tradeOff: 'Additional disk storage for composite B-Tree indexes in exchange for high-performance indexed lookups by email and status.',
       keyLearning: 'Composite indexes (email, status) must match the leftmost prefix of frequent WHERE predicates.',
       code: `-- Schema: Account and Audit Trail with Optimistic Lock
 CREATE TABLE accounts (
@@ -176,6 +176,7 @@ CREATE TABLE accounts (
             </div>
 
             <div className="flex items-center gap-3 font-mono text-xs">
+              <span className="px-2 py-0.5 rounded text-[10px] bg-charcoal text-warm-stone border border-charcoal-border uppercase">CODE SAMPLE</span>
               <span className="text-[11px] text-accent-blue font-semibold uppercase">{currentSnippet.category}</span>
               <button
                 onClick={handleCopyCode}

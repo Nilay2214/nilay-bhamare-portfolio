@@ -169,48 +169,64 @@ export const Experience: React.FC = () => {
 
         {/* Right Column: 07 / FOUNDATIONS — "WHAT'S NEXT?" (5 cols) */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="surface-card p-6 sm:p-8 space-y-6">
+          <div className="surface-card p-6 sm:p-8 space-y-5">
             <div className="flex items-center gap-2 text-xs font-mono text-accent-amber uppercase tracking-wider">
               <Target className="w-4 h-4" />
-              <span>07 // FOUNDATIONS &bull; WHAT'S NEXT?</span>
+              <span>07 // FOUNDATIONS &bull; CURRENT FOCUS</span>
             </div>
 
             <h3 className="text-xl font-display font-bold text-warm-white uppercase">
-              Current Engineering Focus
+              Current Engineering Trajectory
             </h3>
 
             {/* Currently Building */}
-            <div className="p-4 rounded-xl bg-obsidian border border-charcoal-border space-y-1.5">
-              <span className="text-[10px] font-mono text-accent-blue uppercase tracking-wider block">
-                CURRENTLY BUILDING:
-              </span>
-              <p className="text-xs sm:text-sm text-warm-white font-medium">
-                {personalInfo.currentlyBuilding}
-              </p>
-            </div>
+            {personalInfo.currentlyBuilding && (
+              <div className="p-4 rounded-xl bg-obsidian border border-charcoal-border space-y-1.5">
+                <span className="text-[10px] font-mono text-accent-blue font-bold uppercase tracking-wider block">
+                  CURRENTLY BUILDING
+                </span>
+                <p className="text-xs sm:text-sm text-warm-white font-medium">
+                  {personalInfo.currentlyBuilding}
+                </p>
+              </div>
+            )}
 
             {/* Currently Learning */}
-            <div className="p-4 rounded-xl bg-obsidian border border-charcoal-border space-y-1.5">
-              <span className="text-[10px] font-mono text-accent-amber uppercase tracking-wider block">
-                CURRENTLY LEARNING:
-              </span>
-              <p className="text-xs sm:text-sm text-warm-stone leading-relaxed">
-                {personalInfo.currentlyLearning}
-              </p>
-            </div>
+            {personalInfo.currentlyLearning && (
+              <div className="p-4 rounded-xl bg-obsidian border border-charcoal-border space-y-1.5">
+                <span className="text-[10px] font-mono text-accent-amber font-bold uppercase tracking-wider block">
+                  CURRENTLY LEARNING
+                </span>
+                <p className="text-xs sm:text-sm text-warm-stone leading-relaxed">
+                  {personalInfo.currentlyLearning}
+                </p>
+              </div>
+            )}
 
-            {/* Career Goal */}
+            {/* Current Focus */}
+            {personalInfo.currentFocus && (
+              <div className="p-4 rounded-xl bg-obsidian border border-charcoal-border space-y-1.5">
+                <span className="text-[10px] font-mono text-emerald-400 font-bold uppercase tracking-wider block">
+                  CURRENT FOCUS
+                </span>
+                <p className="text-xs sm:text-sm text-warm-stone leading-relaxed">
+                  {personalInfo.currentFocus}
+                </p>
+              </div>
+            )}
+
+            {/* Career Target */}
             <div className="p-4 rounded-xl bg-obsidian border border-charcoal-border space-y-1.5">
-              <span className="text-[10px] font-mono text-warm-muted uppercase tracking-wider block">
-                CAREER OBJECTIVE:
+              <span className="text-[10px] font-mono text-warm-muted font-bold uppercase tracking-wider block">
+                CAREER TARGET
               </span>
-              <p className="text-xs sm:text-sm text-warm-stone leading-relaxed">
-                {personalInfo.careerGoal}
+              <p className="text-xs sm:text-sm text-warm-white font-semibold">
+                {personalInfo.careerTarget || "Software Developer Opportunities · 2027"}
               </p>
             </div>
 
             {/* Availability Badge */}
-            <div className="pt-2 flex items-center justify-between text-xs font-mono text-warm-stone border-t border-charcoal-border">
+            <div className="pt-3 flex items-center justify-between text-xs font-mono text-warm-stone border-t border-charcoal-border">
               <span>STATUS:</span>
               <span className="text-emerald-400 font-semibold">{personalInfo.availability}</span>
             </div>

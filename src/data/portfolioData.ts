@@ -44,7 +44,7 @@ export const personalInfo: PersonalInfo = {
   ],
   storyHeadline: "I'M BUILDING MY WAY INTO SOFTWARE ENGINEERING.",
   bio: [
-    "I am a Software Developer and final-year Information Technology undergraduate (2027 Pass-Out) at Zeal College of Engineering and Research, Pune (SPPU), seeking full-time Software Developer and Backend Engineer roles.",
+    "Final-year Information Technology engineering student focused on Java, Spring Boot, React, SQL, DSA, and building full-stack applications.",
     "My engineering focus centers on Java and Spring Boot for building RESTful backend services, relational database design with MySQL, and component-based frontend engineering with React.js and TypeScript.",
     "Through a 6-month Full-Stack Developer internship at Kiran Academy, I delivered end-to-end web features, database persistence with Spring Data JPA and Hibernate, and structured API integrations while maintaining consistent problem-solving practice in Java across core data structures and algorithms."
   ],
@@ -70,9 +70,11 @@ export const personalInfo: PersonalInfo = {
     },
   },
   resumeDownloadName: "Nilay_Bhamare_Resume_2027.pdf",
-  currentlyBuilding: "Full-Stack Web Applications & Algorithmic Practice",
-  currentlyLearning: "Advanced Microservices Architecture, Cloud Deployment & System Design",
+  currentlyBuilding: "Full-Stack Web Applications & Algorithmic Practice in Java",
+  currentlyLearning: "System Design Fundamentals, Spring Security & Cloud Deployment",
+  currentFocus: "Core Java Backend Development, Relational Database Design & DSA",
   careerGoal: "Contribute as a high-impact Software Developer in an engineering team with strong development standards.",
+  careerTarget: "Software Developer Opportunities · 2027",
 };
 
 export const recruiterSnapshot: RecruiterSnapshot = {
@@ -120,17 +122,20 @@ export const skillCategories: SkillCategory[] = [
       {
         name: "Java (Core & OOP)",
         usageContext: "OOP, Collections Framework, Exception Handling, Streams API & Multithreading",
-        subConcepts: ["OOP Principles", "Collections Framework", "Exception Handling", "Streams API", "Multithreading", "JDBC"]
+        subConcepts: ["OOP Principles", "Collections Framework", "Exception Handling", "Streams API", "Multithreading", "JDBC"],
+        usedIn: "CampusJobs & Kiran Academy"
       },
       {
         name: "Data Structures & Algorithms",
         usageContext: "Arrays, Strings, Trees, Dynamic Programming, Graphs & Searching",
-        subConcepts: ["Arrays & Strings", "Binary Trees & BST", "Dynamic Programming", "Graphs (BFS/DFS)", "Two Pointers", "Sorting & Searching"]
+        subConcepts: ["Arrays & Strings", "Binary Trees & BST", "Dynamic Programming", "Graphs (BFS/DFS)", "Two Pointers", "Sorting & Searching"],
+        usedIn: "LeetCode & Problem Solving Practice"
       },
       {
         name: "Object-Oriented Design",
         usageContext: "Encapsulation, Inheritance, Polymorphism, Abstraction & Clean Code",
-        subConcepts: ["Encapsulation", "Inheritance", "Polymorphism", "Abstraction", "SOLID Principles", "Design Patterns"]
+        subConcepts: ["Encapsulation", "Inheritance", "Polymorphism", "Abstraction", "SOLID Principles", "Design Patterns"],
+        usedIn: "CampusJobs (Layered Architecture)"
       },
     ]
   },
@@ -142,22 +147,26 @@ export const skillCategories: SkillCategory[] = [
       {
         name: "Spring Boot & Spring MVC",
         usageContext: "REST Controllers, Dependency Injection, Service Architecture & Request Mapping",
-        subConcepts: ["REST Controllers", "Dependency Injection", "Spring MVC", "Application Properties", "Bean Lifecycle", "Actuator"]
+        subConcepts: ["REST Controllers", "Dependency Injection", "Spring MVC", "Application Properties", "Bean Lifecycle", "Actuator"],
+        usedIn: "CampusJobs & Kiran Academy"
       },
       {
         name: "Spring Data JPA & Hibernate",
         usageContext: "ORM Entity Mapping, Repositories, JPQL Queries & Transaction Management",
-        subConcepts: ["Entities & Mappings", "Repositories", "JPQL Queries", "EntityGraph", "Pagination & Sorting", "Transactions"]
+        subConcepts: ["Entities & Mappings", "Repositories", "JPQL Queries", "EntityGraph", "Pagination & Sorting", "Transactions"],
+        usedIn: "CampusJobs & Kiran Academy"
       },
       {
         name: "RESTful API Development",
         usageContext: "HTTP Verbs, Structured JSON Contracts, Request Validation & DTO Mapping",
-        subConcepts: ["HTTP Verbs", "Request Validation", "DTO Mapping", "CRUD Endpoints", "API Testing with Postman"]
+        subConcepts: ["HTTP Verbs", "Request Validation", "DTO Mapping", "CRUD Endpoints", "API Testing with Postman"],
+        usedIn: "CampusJobs & EduFlow AI"
       },
       {
         name: "Spring Security & JWT",
         usageContext: "Stateless Token Authentication, Role-Based Access Control (RBAC)",
-        subConcepts: ["Stateless Filters", "JWT Token Signing", "Role-Based Access (RBAC)", "PasswordEncoder", "Security Configuration"]
+        subConcepts: ["Stateless Filters", "JWT Token Signing", "Role-Based Access (RBAC)", "PasswordEncoder", "Security Configuration"],
+        usedIn: "Backend Security Architecture"
       }
     ]
   },
@@ -169,12 +178,14 @@ export const skillCategories: SkillCategory[] = [
       {
         name: "MySQL & Relational Databases",
         usageContext: "Normalized Schemas, Foreign Keys, Inner/Outer Joins & CRUD Queries",
-        subConcepts: ["Relational Schemas", "Foreign Keys", "Joins & Aggregations", "Transactions & ACID", "B-Tree Indexes", "Normalization"]
+        subConcepts: ["Relational Schemas", "Foreign Keys", "Joins & Aggregations", "Transactions & ACID", "B-Tree Indexes", "Normalization"],
+        usedIn: "CampusJobs & Kiran Academy"
       },
       {
         name: "PostgreSQL & MongoDB",
         usageContext: "Relational persistence and Document-based NoSQL storage",
-        subConcepts: ["Relational Integrity", "Document Model", "BSON Collections", "CRUD Operations"]
+        subConcepts: ["Relational Integrity", "Document Model", "BSON Collections", "CRUD Operations"],
+        usedIn: "Database Explorations"
       }
     ]
   },
@@ -186,12 +197,14 @@ export const skillCategories: SkillCategory[] = [
       {
         name: "React.js & JavaScript (ES6+)",
         usageContext: "Functional Components, React Hooks, Router, Axios & State Management",
-        subConcepts: ["Functional Components", "React Hooks", "React Router", "Axios API Integration", "State Management"]
+        subConcepts: ["Functional Components", "React Hooks", "React Router", "Axios API Integration", "State Management"],
+        usedIn: "CampusJobs & UI Showcase"
       },
       {
         name: "HTML5, CSS3 & Tailwind CSS",
         usageContext: "Responsive UI Architecture, Utility Styling, Flexbox & Grid Systems",
-        subConcepts: ["HTML5 Semantics", "CSS3 Flexbox/Grid", "Tailwind CSS Utilities", "Responsive Breakpoints", "Cross-Browser Layouts"]
+        subConcepts: ["HTML5 Semantics", "CSS3 Flexbox/Grid", "Tailwind CSS Utilities", "Responsive Breakpoints", "Cross-Browser Layouts"],
+        usedIn: "CampusJobs & UI Showcase"
       }
     ]
   },
@@ -203,17 +216,20 @@ export const skillCategories: SkillCategory[] = [
       {
         name: "Git & GitHub",
         usageContext: "Branching, Pull Requests, Code Reviews & Release Hygiene",
-        subConcepts: ["Feature Branching", "Merge & Rebase", "Pull Requests", "Commit Discipline", "Conflict Resolution"]
+        subConcepts: ["Feature Branching", "Merge & Rebase", "Pull Requests", "Commit Discipline", "Conflict Resolution"],
+        usedIn: "All Projects & Kiran Academy"
       },
       {
         name: "Developer Tools (Maven, Postman, Docker)",
         usageContext: "Dependency Management, API Testing, Containerization & IDEs",
-        subConcepts: ["Maven Build Lifecycle", "Postman Test Suites", "Docker Containers", "IntelliJ IDEA", "VS Code"]
+        subConcepts: ["Maven Build Lifecycle", "Postman Test Suites", "Docker Containers", "IntelliJ IDEA", "VS Code"],
+        usedIn: "Build & API Testing"
       },
       {
         name: "Core CS (DBMS, OS, Networks)",
         usageContext: "Database Management, Process/Thread Concurrency, TCP/IP & HTTP",
-        subConcepts: ["ACID Properties", "Process vs Thread", "Virtual Memory", "TCP/IP & HTTP", "SDLC & Agile"]
+        subConcepts: ["ACID Properties", "Process vs Thread", "Virtual Memory", "TCP/IP & HTTP", "SDLC & Agile"],
+        usedIn: "Academic Curriculum & System Design"
       }
     ]
   }
@@ -238,6 +254,8 @@ export const projects: ProjectCaseStudy[] = [
     technologies: ["Java", "Spring Boot", "React.js", "REST APIs", "MySQL", "Spring Data JPA", "Hibernate", "Axios", "Tailwind CSS"],
     problem: "College placement cells and students struggle with fragmented email chains, manual resume verification, and disorganized company application tracking.",
     approach: "Engineered a centralized placement platform with a layered Spring Boot backend providing RESTful endpoints for student profiles, job postings, and application statuses, coupled with a responsive React.js frontend.",
+    engineeringChallenge: "Preventing duplicate application submissions and maintaining transactional consistency across student applications and job posting status updates.",
+    whyApproach: "DECISION: Layered Spring Boot architecture with isolated service layer transactions. TRADE-OFF: Additional DTO boilerplate for strict isolation. WHY: Guarantees ACID transactional boundaries with @Transactional and isolates business validation from controllers. RESULT: Reliable student application pipeline with 3NF relational data integrity.",
     architectureDescription: "React.js frontend communicates via Axios with Spring Boot REST controllers. Spring Data JPA and Hibernate handle relational persistence with a normalized MySQL database.",
     architectureFlow: [
       "Student or Placement Officer interacts with React.js frontend interface",
@@ -257,9 +275,9 @@ export const projects: ProjectCaseStudy[] = [
       }
     ],
     measurableOutcomes: [
-      "Built complete end-to-end CRUD workflows for students, company job postings, and application management.",
-      "Delivered responsive user interfaces with modular React.js components and Tailwind CSS.",
-      "Integrated frontend and backend seamlessly with structured REST API contracts and error handling."
+      "Centralized placement business logic and application validation within the Spring Boot service layer.",
+      "Designed a 3NF normalized MySQL database with foreign key constraints guaranteeing referential integrity.",
+      "Delivered responsive React.js user interfaces connected via structured REST API endpoints."
     ],
     keyLearnings: [
       "Deepened practical understanding of Spring Boot layered architecture (Controller -> Service -> Repository -> Entity).",
@@ -319,7 +337,9 @@ public class PlacementServiceImpl implements PlacementService {
     isConceptualVisual: false,
     technologies: ["Python", "FastAPI", "Next.js", "FAISS", "OpenAI API", "REST APIs", "Vector Search"],
     problem: "Students frequently waste substantial time manually searching through lengthy course documents, textbooks, and syllabus notes to find specific conceptual explanations.",
-    approach: "Architected a RAG pipeline utilizing FAISS vector search to index document embeddings, combined with a FastAPI backend and Next.js frontend for sub-second contextual answers.",
+    approach: "Architected a RAG pipeline utilizing FAISS vector search to index document embeddings, combined with a FastAPI backend and Next.js frontend for accurate, contextual question answering over course notes.",
+    engineeringChallenge: "Retrieving relevant contextual study segments from large course documents without exceeding token limits or returning irrelevant passages.",
+    whyApproach: "DECISION: FAISS vector indexing over text embeddings with an asynchronous FastAPI backend. TRADE-OFF: Pre-computing embeddings prior to search queries. WHY: Enables sub-linear nearest-neighbor search across document embeddings. RESULT: Accurate, context-grounded answers referencing specific course note excerpts.",
     architectureDescription: "Next.js frontend submits user questions to FastAPI endpoints. FAISS retrieves top-k relevant document chunks by cosine similarity, which are passed to the language model to generate grounded answers.",
     architectureFlow: [
       "User submits a query or uploads course notes via the Next.js interface",
@@ -339,9 +359,9 @@ public class PlacementServiceImpl implements PlacementService {
       }
     ],
     measurableOutcomes: [
-      "Enabled semantic question-answering over uploaded study notes and educational materials.",
-      "Delivered clean, grounded responses referencing relevant source context.",
-      "Built full-stack AI integration bridging modern web UI with Python vector search pipelines."
+      "Implemented semantic vector similarity retrieval over educational notes using FAISS.",
+      "Built asynchronous REST endpoints in Python FastAPI with structured request/response schemas.",
+      "Connected Next.js frontend with vector search pipeline for interactive study assistance."
     ],
     keyLearnings: [
       "Understood vector embeddings, cosine similarity metrics, and RAG architecture principles.",
@@ -364,6 +384,8 @@ public class PlacementServiceImpl implements PlacementService {
     technologies: ["React.js", "JavaScript (ES6+)", "Tailwind CSS", "React Hooks", "Component Design"],
     problem: "Large web projects often suffer from duplicated UI code, inconsistent styling, and scattered state logic across components.",
     approach: "Designed a clean, modular component library featuring reusable UI elements (Modals, Navigation, Forms, Accordions) with clean props interfaces and custom hooks.",
+    engineeringChallenge: "Building accessible interactive UI primitives (modals, dropdowns) with keyboard navigation and reusable state logic without duplicating code.",
+    whyApproach: "DECISION: Composition-driven component primitives with custom React hooks. TRADE-OFF: Higher initial design and prop interface planning. WHY: Maximizes component reusability and encapsulates focus management. RESULT: Standardized, responsive UI system with built-in accessibility handlers.",
     architectureDescription: "Component-driven React architecture prioritizing composition over inheritance, centralized state management with React Hooks, and responsive Tailwind styling.",
     architectureFlow: [
       "Application views consume reusable UI primitives from the component library",
@@ -377,9 +399,9 @@ public class PlacementServiceImpl implements PlacementService {
       }
     ],
     measurableOutcomes: [
-      "Developed full set of reusable frontend components with high code reusability.",
-      "Ensured full responsiveness across mobile, tablet, and desktop viewports.",
-      "Structured clean component hierarchy adhering to modern frontend best practices."
+      "Separated UI concerns into modular, reusable React component primitives.",
+      "Implemented custom React hooks for modal focus management and keyboard listeners.",
+      "Ensured consistent styling across breakpoints using Tailwind CSS utility tokens."
     ],
     keyLearnings: [
       "Mastered React component lifecycle, custom hooks, and composition patterns.",
@@ -433,11 +455,10 @@ export const experiences: WorkExperienceItem[] = [
     period: "6 Months",
     verified: true,
     description: [
-      "Developed and integrated web application features using Java, Spring Boot, React.js, REST APIs, and MySQL.",
       "Built backend services and RESTful APIs using Spring Boot, connecting frontend components with database-driven workflows.",
-      "Implemented data persistence and database operations using Spring Data JPA, Hibernate, JDBC, SQL, and MySQL.",
-      "Engineered reusable React.js components, integrated REST APIs, and built responsive user interfaces using HTML and CSS.",
-      "Collaborated with the development team on debugging and feature delivery using Git and GitHub for version control."
+      "Implemented data persistence and relational CRUD operations using Spring Data JPA, Hibernate, and MySQL.",
+      "Engineered reusable React.js components and integrated REST API contracts for responsive web interfaces.",
+      "Collaborated with the engineering team using Git and GitHub for version control and code reviews."
     ],
     technologies: ["Java", "Spring Boot", "React.js", "MySQL", "Spring Data JPA", "Hibernate", "REST APIs", "Git", "GitHub"]
   }
@@ -508,10 +529,10 @@ export const certifications: CertificationItem[] = [
 export const achievements: AchievementItem[] = [
   {
     id: "ach-1",
-    title: "Solved 300+ Algorithmic & Coding Problems Across Platforms",
+    title: "Algorithmic Problem Solving & Data Structures in Java",
     issuer: "Competitive Programming & Problem Solving",
-    description: "Maintained consistent problem-solving practice in Java, mastering core patterns in arrays, dynamic programming, binary trees, and graph algorithms.",
-    highlightBadge: "300+ Problems Solved"
+    description: "Maintained active problem-solving discipline in Java, mastering core patterns in arrays, dynamic programming, binary trees, and graph traversals.",
+    highlightBadge: "DSA in Java"
   },
   {
     id: "ach-2",

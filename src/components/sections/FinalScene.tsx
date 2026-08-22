@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { SectionHeading } from '../common/SectionHeading';
 import { personalInfo } from '../../data/portfolioData';
 import { validateContactForm, ContactFormData, ValidationErrors, sanitizeString } from '../../utils/validation';
-import { Mail, Send, Copy, Check, AlertCircle, Loader2, MessageSquare, ArrowUpRight } from 'lucide-react';
+import { Mail, Send, Copy, Check, AlertCircle, Loader2, ArrowUpRight } from 'lucide-react';
 import { Github, Linkedin, Leetcode } from '../common/Icons';
 import { useSound } from '../../context/SoundContext';
 import { MagneticButton } from '../common/MagneticButton';
@@ -220,6 +220,22 @@ export const FinalScene: React.FC<FinalSceneProps> = ({ onShowToast }) => {
                   <span className="flex items-center gap-2.5">
                     <Leetcode className="w-4 h-4 text-accent-amber" />
                     LeetCode Profile
+                  </span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-warm-muted" />
+                </a>
+
+                <a
+                  href="/resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  download={personalInfo.resumeDownloadName}
+                  onClick={playClick}
+                  onMouseEnter={playHover}
+                  className="flex items-center justify-between p-3 rounded-lg bg-obsidian hover:bg-charcoal border border-charcoal-border text-xs text-warm-stone hover:text-warm-white transition-colors cursor-pointer"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <span className="w-4 h-4 text-accent-blue font-bold text-xs flex items-center justify-center">PDF</span>
+                    Resume &bull; 2027 Pass-Out
                   </span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-warm-muted" />
                 </a>

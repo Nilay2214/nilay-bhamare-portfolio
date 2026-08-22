@@ -1,15 +1,15 @@
 import React, { useEffect } from 'react';
-import { X, Zap, Download, CheckCircle, GraduationCap, Briefcase, Mail, ArrowRight, ExternalLink, ArrowLeft } from 'lucide-react';
+import { X, Zap, Download, CheckCircle, GraduationCap, Briefcase, ArrowRight, ExternalLink, ArrowLeft } from 'lucide-react';
 import { personalInfo, recruiterSnapshot, projects, experiences } from '../../data/portfolioData';
 import { useRecruiter } from '../../context/RecruiterContext';
 import { useSound } from '../../context/SoundContext';
 
 interface RecruiterFastTrackProps {
-  onOpenResume: () => void;
+  onOpenResume?: () => void;
   onSelectProject: (projectId: string) => void;
 }
 
-export const RecruiterFastTrack: React.FC<RecruiterFastTrackProps> = ({ onOpenResume, onSelectProject }) => {
+export const RecruiterFastTrack: React.FC<RecruiterFastTrackProps> = ({ onSelectProject }) => {
   const { isRecruiterModeOpen, closeRecruiterMode } = useRecruiter();
   const { playClick, playHover } = useSound();
 

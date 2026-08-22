@@ -1,7 +1,7 @@
 import React from 'react';
 import { SectionHeading } from '../common/SectionHeading';
 import { codingProfiles, achievements } from '../../data/portfolioData';
-import { ExternalLink, ShieldCheck, Code2, Award } from 'lucide-react';
+import { ExternalLink, ShieldCheck, Award } from 'lucide-react';
 import { Github, Leetcode } from '../common/Icons';
 import { useSound } from '../../context/SoundContext';
 
