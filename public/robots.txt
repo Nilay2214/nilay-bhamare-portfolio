@@ -1,0 +1,9 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Allow: /
+
+# Host
+Host: https://nilay-bhamare-portfolio.vercel.app
+
+# Sitemaps
+Sitemap: https://nilay-bhamare-portfolio.vercel.app/sitemap.xml

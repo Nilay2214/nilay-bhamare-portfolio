@@ -2,54 +2,125 @@
 <html lang="en" class="dark scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
     
-    <!-- Primary Meta Tags -->
-    <title>Nilay Bhamare — Software Developer | Java · Spring Boot · Full Stack (2027 Pass-Out)</title>
-    <meta name="title" content="Nilay Bhamare — Software Developer | Java · Spring Boot · Full Stack (2027 Pass-Out)" />
-    <meta name="description" content="The Build: A Developer's Story. Final-year Information Technology engineering student at Zeal College of Engineering, Pune (SPPU), and Software Developer focused on Java, Spring Boot, and Full-Stack applications." />
-    <meta name="keywords" content="Nilay Bhamare, Software Developer, Java, Spring Boot, Full Stack Developer, React, MySQL, IT Engineering, 2027 Pass-Out, Pune" />
+    <!-- Primary SEO Meta Tags -->
+    <title>Nilay Bhamare | Software Developer — Java, Spring Boot &amp; Full-Stack</title>
+    <meta name="title" content="Nilay Bhamare | Software Developer — Java, Spring Boot &amp; Full-Stack" />
+    <meta name="description" content="Nilay Bhamare is a Software Developer specializing in Java, Spring Boot, React.js, MySQL, REST APIs, and full-stack development. View engineering projects, system architectures, and technical journey." />
+    <meta name="keywords" content="Nilay Bhamare, Nilay Bhamare Software Developer, Nilay Bhamare Portfolio, Java Developer, Spring Boot Developer, Full-Stack Developer, React.js, MySQL, Pune, Zeal College of Engineering" />
     <meta name="author" content="Nilay Bhamare" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="theme-color" content="#090A0D" />
     
-    <!-- Preload Primary Hero Image for Instant Performance -->
-    <link rel="preload" as="image" href="/images/nilay_hero.png" />
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://nilay-bhamare-portfolio.vercel.app/" />
+    
+    <!-- Favicon & Touch Icons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <!-- Preload Primary Hero Image for Core Web Vitals (LCP) -->
+    <link rel="preload" as="image" href="/images/nilay_hero.png" fetchpriority="high" />
 
     <!-- Open Graph / Facebook / LinkedIn -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://nilaybhamare.dev/" />
-    <meta property="og:title" content="Nilay Bhamare — Software Developer (2027 Pass-Out)" />
-    <meta property="og:description" content="The Build: A Developer's Story. Final-year IT engineering student and Software Developer focused on Java, Spring Boot, and Full-Stack applications." />
-    <meta property="og:image" content="/og-image.svg" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content="https://nilay-bhamare-portfolio.vercel.app/" />
+    <meta property="og:title" content="Nilay Bhamare | Software Developer — Java &amp; Full-Stack" />
+    <meta property="og:description" content="Official portfolio of Nilay Bhamare, Software Developer specializing in Java, Spring Boot, React.js, MySQL, REST APIs, and full-stack development." />
+    <meta property="og:image" content="https://nilay-bhamare-portfolio.vercel.app/og-image.svg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Nilay Bhamare — Software Developer Portfolio" />
+    <meta property="og:site_name" content="Nilay Bhamare Portfolio" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="profile:first_name" content="Nilay" />
+    <meta property="profile:last_name" content="Bhamare" />
+    <meta property="profile:username" content="Nilay2214" />
     
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://nilaybhamare.dev/" />
-    <meta property="twitter:title" content="Nilay Bhamare — Software Developer (2027 Pass-Out)" />
-    <meta property="twitter:description" content="The Build: A Developer's Story. Final-Year IT Engineering Student (2027 Pass-Out) & Software Developer." />
-    <meta property="twitter:image" content="/og-image.svg" />
+    <!-- Twitter / X Card Metadata -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://nilay-bhamare-portfolio.vercel.app/" />
+    <meta name="twitter:title" content="Nilay Bhamare | Software Developer" />
+    <meta name="twitter:description" content="Portfolio of Nilay Bhamare — Software Developer specializing in Java, Spring Boot, React.js, and Full-Stack Engineering." />
+    <meta name="twitter:image" content="https://nilay-bhamare-portfolio.vercel.app/og-image.svg" />
+    <meta name="twitter:image:alt" content="Nilay Bhamare — Software Developer Portfolio" />
 
-    <!-- Google Fonts Preconnect -->
+    <!-- Google Fonts Preconnect & Display Swap -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-    <!-- JSON-LD Structured Data (Person) -->
+    <!-- Structured Data (JSON-LD): Entity Identity Graph for "Nilay Bhamare" -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Nilay Bhamare",
-        "jobTitle": "Software Developer",
-        "description": "Final-Year IT Engineering Student at Zeal College of Engineering and Research, Pune (SPPU), 2027 Pass-Out, and Software Developer focused on Java, Spring Boot, and Full-Stack systems.",
-        "url": "https://nilaybhamare.dev/",
-        "sameAs": [
-          "https://github.com/Nilay2214",
-          "https://linkedin.com/in/nilay-bhamare",
-          "https://leetcode.com/u/nilay_bhamare"
-        ],
-        "knowsAbout": ["Java", "Spring Boot", "MySQL", "React", "REST APIs", "Data Structures & Algorithms", "Full-Stack Development"]
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://nilay-bhamare-portfolio.vercel.app/#website",
+            "url": "https://nilay-bhamare-portfolio.vercel.app/",
+            "name": "Nilay Bhamare Portfolio",
+            "description": "Personal developer portfolio and engineering showcase of Nilay Bhamare, Software Developer.",
+            "inLanguage": "en-US",
+            "publisher": {
+              "@id": "https://nilay-bhamare-portfolio.vercel.app/#person"
+            }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://nilay-bhamare-portfolio.vercel.app/#webpage",
+            "url": "https://nilay-bhamare-portfolio.vercel.app/",
+            "name": "Nilay Bhamare | Software Developer Portfolio",
+            "isPartOf": {
+              "@id": "https://nilay-bhamare-portfolio.vercel.app/#website"
+            },
+            "about": {
+              "@id": "https://nilay-bhamare-portfolio.vercel.app/#person"
+            },
+            "mainEntity": {
+              "@id": "https://nilay-bhamare-portfolio.vercel.app/#person"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://nilay-bhamare-portfolio.vercel.app/#person",
+            "name": "Nilay Bhamare",
+            "givenName": "Nilay",
+            "familyName": "Bhamare",
+            "jobTitle": "Software Developer",
+            "description": "Software Developer specializing in Java, Spring Boot, React.js, MySQL, REST APIs, and full-stack development. Final-Year Information Technology engineering student at Zeal College of Engineering and Research, Pune.",
+            "url": "https://nilay-bhamare-portfolio.vercel.app/",
+            "image": "https://nilay-bhamare-portfolio.vercel.app/images/nilay_hero.png",
+            "sameAs": [
+              "https://github.com/Nilay2214",
+              "https://www.linkedin.com/in/nilay-bhamare",
+              "https://leetcode.com/u/nilay_bhamare"
+            ],
+            "knowsAbout": [
+              "Java",
+              "Spring Boot",
+              "React.js",
+              "MySQL",
+              "RESTful Web Services",
+              "Hibernate ORM",
+              "Data Structures and Algorithms",
+              "Full-Stack Development",
+              "Tailwind CSS",
+              "TypeScript",
+              "Object-Oriented Programming"
+            ],
+            "alumniOf": {
+              "@type": "EducationalOrganization",
+              "name": "Zeal College of Engineering and Research, Pune",
+              "sameAs": "http://www.unipune.ac.in/"
+            },
+            "nationality": {
+              "@type": "Country",
+              "name": "India"
+            }
+          }
+        ]
       }
     </script>
   </head>
