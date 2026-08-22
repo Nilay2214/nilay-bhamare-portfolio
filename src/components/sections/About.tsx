@@ -52,9 +52,9 @@ export const About: React.FC = () => {
                 <div className="inline-flex p-4 rounded-2xl bg-charcoal border border-charcoal-border text-warm-stone group-hover:border-accent-blue/50 transition-colors">
                   <Layers className="w-8 h-8 text-accent-blue" />
                 </div>
-                <h4 className="text-sm font-display font-bold text-warm-white uppercase tracking-widest">
+                <span className="block text-sm font-display font-bold text-warm-white uppercase tracking-widest">
                   ENGINEERING SPACE
-                </h4>
+                </span>
                 <p className="text-xs font-mono text-warm-stone max-w-xs mx-auto leading-relaxed">
                   Dedicated slot for future workspace or project photography.
                 </p>

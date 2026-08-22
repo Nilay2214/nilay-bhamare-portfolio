@@ -269,7 +269,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             {!imgError ? (
               <img
                 src={personalInfo.images.hero}
-                alt="Nilay Bhamare — Software Developer (2027 Pass-Out)"
+                alt="Nilay Bhamare — Software Developer"
+                width={400}
+                height={500}
                 onError={() => setImgError(true)}
                 className="w-full h-full object-cover object-top filter grayscale contrast-[1.05] brightness-90 group-hover:grayscale-0 group-hover:contrast-100 group-hover:brightness-100 transition-all duration-700 ease-out"
                 loading="eager"
