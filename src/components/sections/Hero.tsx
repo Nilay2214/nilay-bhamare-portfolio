@@ -106,32 +106,32 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
           </motion.div>
 
           {/* Unmistakable Two-Line Main Headline: SOFTWARE DEVELOPER. */}
-          <div className="space-y-0.5">
-            <h1 className="sr-only">
+          <h1 className="space-y-0.5">
+            <span className="sr-only">
               Nilay Bhamare — Software Developer | Java, Spring Boot &amp; Full-Stack
-            </h1>
-            <div className="overflow-hidden" aria-hidden="true">
-              <motion.div
+            </span>
+            <span className="block overflow-hidden" aria-hidden="true">
+              <motion.span
                 initial={prefersReducedMotion ? false : { y: '100%', opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-display font-extrabold tracking-tighter text-warm-white uppercase leading-[0.88]"
+                className="block text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-display font-extrabold tracking-tighter text-warm-white uppercase leading-[0.88]"
               >
                 SOFTWARE
-              </motion.div>
-            </div>
+              </motion.span>
+            </span>
 
-            <div className="overflow-hidden" aria-hidden="true">
-              <motion.div
+            <span className="block overflow-hidden" aria-hidden="true">
+              <motion.span
                 initial={prefersReducedMotion ? false : { y: '100%', opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.7, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
-                className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-display font-extrabold tracking-tighter text-warm-stone uppercase leading-[0.88]"
+                className="block text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-display font-extrabold tracking-tighter text-warm-stone uppercase leading-[0.88]"
               >
                 DEVELOPER.
-              </motion.div>
-            </div>
-          </div>
+              </motion.span>
+            </span>
+          </h1>
 
           {/* Secondary Technical Specialization */}
           <motion.div
