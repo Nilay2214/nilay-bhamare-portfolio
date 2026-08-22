@@ -1,6 +1,8 @@
 # The Build — A Developer's Story
 ### Premium Cinematic Personal Developer Portfolio for Nilay Bhamare
 
+> My personal portfolio showcasing projects, skills, experience, certifications, and journey as a Software Developer specializing in Java, Spring Boot, React.js, MySQL, and full-stack development.
+
 A high-performance, accessible, responsive, and cinematic personal developer portfolio for **Nilay Bhamare**, positioned as **Final-Year Information Technology Engineering Student (2027 Pass-Out) + Java/Full-Stack Developer + Aspiring Software Engineer**.
 
 Built with modern web standards, Space Grotesk display typography, an Obsidian & Graphite cinematic palette, film grain texture, procedural Web Audio API sounds, an interactive developer CLI terminal, and a **Single Source of Truth** data layer.
