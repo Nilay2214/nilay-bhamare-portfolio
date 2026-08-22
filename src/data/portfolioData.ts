@@ -56,7 +56,7 @@ export const personalInfo: PersonalInfo = {
   social: {
     github: "https://github.com/Nilay2214",
     linkedin: "https://www.linkedin.com/in/nilay-bhamare",
-    leetcode: "https://leetcode.com/u/nilay_bhamare",
+    leetcode: "https://leetcode.com/u/nilaybhamare/",
     email: "mailto:nilaybhamareclg@gmail.com",
     phone: "+918275273472",
     resumeUrl: "/resume.pdf",
@@ -416,8 +416,8 @@ public class PlacementServiceImpl implements PlacementService {
 export const codingProfiles: CodingProfileStats[] = [
   {
     platform: "LeetCode",
-    handle: "nilay_bhamare",
-    profileUrl: "https://leetcode.com/u/nilay_bhamare",
+    handle: "nilaybhamare",
+    profileUrl: "https://leetcode.com/u/nilaybhamare/",
     verifiedDetails: "Active practice in Java across Core DSA patterns, arrays, trees, dynamic programming, and binary search.",
     keyTopics: [
       "Arrays & Hashing",
