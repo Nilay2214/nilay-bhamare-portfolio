@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, Suspense, lazy } from 'react';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { SkipToContent } from './components/common/SkipToContent';
 import { CustomCursor } from './components/common/CustomCursor';
@@ -17,13 +17,23 @@ import { BehindTheCode } from './components/sections/BehindTheCode';
 import { CodingStats } from './components/sections/CodingStats';
 import { Experience } from './components/sections/Experience';
 import { FinalScene } from './components/sections/FinalScene';
-import { RecruiterFastTrack } from './components/sections/RecruiterFastTrack';
-import { TerminalModal } from './components/interactive/TerminalModal';
-import { ResumeViewerModal } from './components/interactive/ResumeViewerModal';
-import { ProjectDetailModal } from './components/sections/ProjectDetailModal';
 import { Toast, ToastType } from './components/ui/Toast';
 import { ProjectCaseStudy } from './types/portfolio';
 import { projects } from './data/portfolioData';
+
+// Code-split interactive modals to reduce initial critical JS payload
+const RecruiterFastTrack = lazy(() =>
+  import('./components/sections/RecruiterFastTrack').then((m) => ({ default: m.RecruiterFastTrack }))
+);
+const TerminalModal = lazy(() =>
+  import('./components/interactive/TerminalModal').then((m) => ({ default: m.TerminalModal }))
+);
+const ResumeViewerModal = lazy(() =>
+  import('./components/interactive/ResumeViewerModal').then((m) => ({ default: m.ResumeViewerModal }))
+);
+const ProjectDetailModal = lazy(() =>
+  import('./components/sections/ProjectDetailModal').then((m) => ({ default: m.ProjectDetailModal }))
+);
 
 export const App: React.FC = () => {
   // Modal states
@@ -123,31 +133,33 @@ export const App: React.FC = () => {
             {/* Minimal Footer */}
             <Footer />
 
-            {/* Global Interactive Modals */}
-            <RecruiterFastTrack
-              onOpenResume={() => setIsResumeOpen(true)}
-              onSelectProject={handleSelectProjectId}
-            />
+            {/* Global Interactive Modals (Code-Split / Lazy Loaded) */}
+            <Suspense fallback={null}>
+              <RecruiterFastTrack
+                onOpenResume={() => setIsResumeOpen(true)}
+                onSelectProject={handleSelectProjectId}
+              />
 
-            <TerminalModal
-              isOpen={isTerminalOpen}
-              onClose={() => setIsTerminalOpen(false)}
-              onOpenResume={() => {
-                setIsTerminalOpen(false);
-                setIsResumeOpen(true);
-              }}
-            />
+              <TerminalModal
+                isOpen={isTerminalOpen}
+                onClose={() => setIsTerminalOpen(false)}
+                onOpenResume={() => {
+                  setIsTerminalOpen(false);
+                  setIsResumeOpen(true);
+                }}
+              />
 
-            <ResumeViewerModal
-              isOpen={isResumeOpen}
-              onClose={() => setIsResumeOpen(false)}
-            />
+              <ResumeViewerModal
+                isOpen={isResumeOpen}
+                onClose={() => setIsResumeOpen(false)}
+              />
 
-            <ProjectDetailModal
-              project={selectedProject}
-              isOpen={selectedProject !== null}
-              onClose={() => setSelectedProject(null)}
-            />
+              <ProjectDetailModal
+                project={selectedProject}
+                isOpen={selectedProject !== null}
+                onClose={() => setSelectedProject(null)}
+              />
+            </Suspense>
 
             {/* Feedback Toast */}
             <Toast

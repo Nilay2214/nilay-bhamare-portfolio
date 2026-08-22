@@ -6,6 +6,7 @@ import { ExternalLink, ArrowRight, Layers, ShieldCheck, Code2 } from 'lucide-rea
 import { Github } from '../common/Icons';
 import { useSound } from '../../context/SoundContext';
 import { MagneticButton } from '../common/MagneticButton';
+import { trackEvent } from '../../utils/analytics';
 
 interface ProjectsProps {
   onSelectProject: (project: ProjectCaseStudy) => void;
@@ -199,6 +200,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
                 <MagneticButton
                   onClick={() => {
                     playClick();
+                    trackEvent('project_open', { projectId: project.id, projectTitle: project.title });
                     onSelectProject(project);
                   }}
                   onMouseEnter={playHover}
@@ -213,7 +215,10 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={playClick}
+                    onClick={() => {
+                      playClick();
+                      trackEvent('project_github_click', { projectId: project.id, projectTitle: project.title });
+                    }}
                     onMouseEnter={playHover}
                     className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-obsidian hover:bg-charcoal text-warm-stone hover:text-warm-white border border-charcoal-border font-mono text-xs transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue"
                   >
@@ -227,7 +232,10 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={playClick}
+                    onClick={() => {
+                      playClick();
+                      trackEvent('project_demo_click', { projectId: project.id, projectTitle: project.title });
+                    }}
                     onMouseEnter={playHover}
                     className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-obsidian hover:bg-charcoal text-warm-stone hover:text-warm-white border border-charcoal-border text-xs font-mono transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue"
                     title="Live Demo"

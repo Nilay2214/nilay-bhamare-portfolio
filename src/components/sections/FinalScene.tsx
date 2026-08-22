@@ -6,6 +6,7 @@ import { Mail, Send, Copy, Check, AlertCircle, Loader2, MessageSquare, ArrowUpRi
 import { Github, Linkedin, Leetcode } from '../common/Icons';
 import { useSound } from '../../context/SoundContext';
 import { MagneticButton } from '../common/MagneticButton';
+import { trackEvent } from '../../utils/analytics';
 
 interface FinalSceneProps {
   onShowToast: (message: string, type: 'success' | 'error' | 'info') => void;
@@ -27,6 +28,7 @@ export const FinalScene: React.FC<FinalSceneProps> = ({ onShowToast }) => {
 
   const handleCopyEmail = () => {
     playClick();
+    trackEvent('email_copy', { location: 'contact_section' });
     const cleanEmail = personalInfo.email.replace(/\[.*?\]/g, '').trim();
     navigator.clipboard.writeText(cleanEmail).then(() => {
       setIsCopied(true);
@@ -83,6 +85,7 @@ export const FinalScene: React.FC<FinalSceneProps> = ({ onShowToast }) => {
 
         if (response.ok) {
           playSuccess();
+          trackEvent('contact_submit', { location: 'api_form' });
           onShowToast('Thank you! Your message has been sent successfully.', 'success');
           setFormData({ name: '', email: '', subject: '', message: '', honeypot: '' });
           setErrors({});
@@ -98,6 +101,7 @@ export const FinalScene: React.FC<FinalSceneProps> = ({ onShowToast }) => {
         window.location.href = `mailto:${cleanEmail}?subject=${subject}&body=${body}`;
 
         playSuccess();
+        trackEvent('contact_submit', { location: 'mailto_fallback' });
         onShowToast('Opening your default email client with your pre-filled message.', 'info');
         setFormData({ name: '', email: '', subject: '', message: '', honeypot: '' });
         setErrors({});

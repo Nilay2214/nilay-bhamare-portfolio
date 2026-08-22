@@ -5,6 +5,7 @@ import { useSound } from '../../context/SoundContext';
 import { useRecruiter } from '../../context/RecruiterContext';
 import { useScrollSpy } from '../../hooks/useScrollSpy';
 import { MagneticButton } from '../common/MagneticButton';
+import { trackEvent } from '../../utils/analytics';
 
 interface NavbarProps {
   onOpenTerminal: () => void;
@@ -120,6 +121,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal, onOpenResume }) 
             <button
               onClick={() => {
                 playClick();
+                trackEvent('recruiter_scan_open', { location: 'navbar' });
                 toggleRecruiterMode();
               }}
               onMouseEnter={playHover}
@@ -146,7 +148,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal, onOpenResume }) 
 
             {/* Sound Toggle */}
             <button
-              onClick={toggleSound}
+              onClick={() => {
+                trackEvent('sound_toggle', { isMuted: !isMuted });
+                toggleSound();
+              }}
               onMouseEnter={playHover}
               title={isMuted ? 'Enable Web Audio Effects' : 'Mute Audio Effects'}
               aria-label={isMuted ? 'Enable audio effects' : 'Mute audio effects'}
@@ -159,6 +164,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal, onOpenResume }) 
             <MagneticButton
               onClick={() => {
                 playClick();
+                trackEvent('resume_click', { location: 'navbar' });
                 onOpenResume();
               }}
               onMouseEnter={playHover}

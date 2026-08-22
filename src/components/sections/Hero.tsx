@@ -7,6 +7,7 @@ import { useSound } from '../../context/SoundContext';
 import { useRecruiter } from '../../context/RecruiterContext';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { MagneticButton } from '../common/MagneticButton';
+import { trackEvent } from '../../utils/analytics';
 
 interface HeroProps {
   onOpenTerminal: () => void;
@@ -27,6 +28,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
   const handleScrollToProjects = (e: React.MouseEvent) => {
     e.preventDefault();
     playClick();
+    trackEvent('project_open', { source: 'hero_cta' });
     const el = document.getElementById('projects');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
@@ -94,6 +96,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             <button
               onClick={() => {
                 playClick();
+                trackEvent('recruiter_scan_open', { location: 'hero' });
                 openRecruiterMode();
               }}
               onMouseEnter={playHover}
@@ -184,6 +187,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             <MagneticButton
               onClick={() => {
                 playClick();
+                trackEvent('resume_click', { location: 'hero' });
                 onOpenResume();
               }}
               onMouseEnter={playHover}
@@ -214,6 +218,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               href={personalInfo.social.github}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent('github_click', { location: 'hero' })}
               onMouseEnter={playHover}
               aria-label="GitHub Profile"
               className="flex items-center gap-1.5 text-xs font-mono hover:text-warm-white transition-colors"
@@ -226,6 +231,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               href={personalInfo.social.linkedin}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent('linkedin_click', { location: 'hero' })}
               onMouseEnter={playHover}
               aria-label="LinkedIn Profile"
               className="flex items-center gap-1.5 text-xs font-mono hover:text-warm-white transition-colors"
@@ -238,6 +244,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               href={personalInfo.social.leetcode}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent('leetcode_click', { location: 'hero' })}
               onMouseEnter={playHover}
               aria-label="LeetCode Profile"
               className="flex items-center gap-1.5 text-xs font-mono hover:text-warm-white transition-colors"
@@ -264,16 +271,20 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
 
             {/* Nilay's Real Portrait (nilay_hero.png) */}
             {!imgError ? (
-              <img
-                src={personalInfo.images.hero}
-                alt="Nilay Bhamare — Software Developer"
-                width={400}
-                height={500}
-                onError={() => setImgError(true)}
-                className="w-full h-full object-cover object-top filter grayscale contrast-[1.05] brightness-90 group-hover:grayscale-0 group-hover:contrast-100 group-hover:brightness-100 transition-all duration-700 ease-out"
-                loading="eager"
-                decoding="async"
-              />
+              <picture>
+                <source srcSet="/images/nilay_hero.webp" type="image/webp" />
+                <source srcSet="/images/nilay_hero.png" type="image/png" />
+                <img
+                  src="/images/nilay_hero.webp"
+                  alt="Nilay Bhamare — Software Developer"
+                  width={400}
+                  height={500}
+                  loading="eager"
+                  decoding="async"
+                  onError={() => setImgError(true)}
+                  className="w-full h-full object-cover object-center grayscale contrast-110 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
+                />
+              </picture>
             ) : (
               <div className="w-full h-full bg-gradient-to-br from-graphite to-obsidian border border-charcoal-border flex items-center justify-center font-mono text-xs text-warm-stone">
                 NILAY BHAMARE &bull; 2027
