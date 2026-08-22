@@ -106,27 +106,24 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
           </motion.div>
 
           {/* Unmistakable Two-Line Main Headline: SOFTWARE DEVELOPER. */}
-          <h1 className="space-y-0.5">
-            <span className="sr-only">
-              Nilay Bhamare — Software Developer | Java, Spring Boot &amp; Full-Stack
-            </span>
-            <span className="block overflow-hidden" aria-hidden="true">
+          <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-display font-extrabold tracking-tighter text-warm-white uppercase leading-[0.88] space-y-0.5">
+            <span className="block overflow-hidden">
               <motion.span
                 initial={prefersReducedMotion ? false : { y: '100%', opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                className="block text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-display font-extrabold tracking-tighter text-warm-white uppercase leading-[0.88]"
+                className="block"
               >
                 SOFTWARE
               </motion.span>
             </span>
 
-            <span className="block overflow-hidden" aria-hidden="true">
+            <span className="block overflow-hidden">
               <motion.span
                 initial={prefersReducedMotion ? false : { y: '100%', opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.7, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
-                className="block text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-display font-extrabold tracking-tighter text-warm-stone uppercase leading-[0.88]"
+                className="block text-warm-stone"
               >
                 DEVELOPER.
               </motion.span>

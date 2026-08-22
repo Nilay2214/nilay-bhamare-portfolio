@@ -44,9 +44,9 @@ export const personalInfo: PersonalInfo = {
   ],
   storyHeadline: "I'M BUILDING MY WAY INTO SOFTWARE ENGINEERING.",
   bio: [
-    "I am a final-year Information Technology engineering student (2027 Pass-Out) at Zeal College of Engineering and Research, Pune, affiliated with Savitribai Phule Pune University.",
-    "My core engineering stack centers on Java and Spring Boot for building RESTful backend services and relational database operations, paired with React.js for modern full-stack web applications.",
-    "Having completed a 6-month Full-Stack Developer internship at Kiran Academy, I focus on writing modular, testable, and maintainable software with clean database schemas and active problem-solving discipline."
+    "I am a Software Developer and final-year Information Technology undergraduate (2027 Pass-Out) at Zeal College of Engineering and Research, Pune (SPPU), seeking full-time Software Developer and Backend Engineer roles.",
+    "My engineering focus centers on Java and Spring Boot for building RESTful backend services, relational database design with MySQL, and component-based frontend engineering with React.js and TypeScript.",
+    "Through a 6-month Full-Stack Developer internship at Kiran Academy, I delivered end-to-end web features, database persistence with Spring Data JPA and Hibernate, and structured API integrations while maintaining consistent problem-solving practice in Java across core data structures and algorithms."
   ],
   location: "Pune, Maharashtra, India",
   email: "nilaybhamareclg@gmail.com",
