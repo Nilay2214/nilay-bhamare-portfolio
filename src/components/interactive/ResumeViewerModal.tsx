@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { X, Download, Printer, Mail, MapPin, GraduationCap, Briefcase, Award, ArrowLeft } from 'lucide-react';
-import { Github, Linkedin } from '../common/Icons';
+import { Github, Linkedin, Leetcode } from '../common/Icons';
 import { personalInfo, recruiterSnapshot, skillCategories, projects, education, experiences } from '../../data/portfolioData';
 import { useSound } from '../../context/SoundContext';
 
@@ -125,6 +125,15 @@ export const ResumeViewerModal: React.FC<ResumeViewerModalProps> = ({ isOpen, on
               >
                 <Linkedin className="w-3.5 h-3.5 text-accent-blue" />
                 linkedin.com/in/nilay-bhamare
+              </a>
+              <a
+                href={personalInfo.social.leetcode}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 hover:text-warm-white transition-colors"
+              >
+                <Leetcode className="w-3.5 h-3.5 text-accent-blue" />
+                leetcode.com/u/nilaybhamare
               </a>
             </div>
           </div>

@@ -1,4 +1,4 @@
-import React, { useState, Suspense, lazy } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { SkipToContent } from './components/common/SkipToContent';
 import { CustomCursor } from './components/common/CustomCursor';
@@ -18,6 +18,7 @@ import { CodingStats } from './components/sections/CodingStats';
 import { Experience } from './components/sections/Experience';
 import { FinalScene } from './components/sections/FinalScene';
 import { Toast, ToastType } from './components/ui/Toast';
+import { NotFound } from './components/common/NotFound';
 import { ProjectCaseStudy } from './types/portfolio';
 import { projects } from './data/portfolioData';
 
@@ -35,12 +36,29 @@ const ProjectDetailModal = lazy(() =>
   import('./components/sections/ProjectDetailModal').then((m) => ({ default: m.ProjectDetailModal }))
 );
 
+const isCustomPath = (): boolean => {
+  if (typeof window === 'undefined') return false;
+  const path = window.location.pathname;
+  return path !== '/' && path !== '' && path !== '/index.html';
+};
+
 export const App: React.FC = () => {
+  // 404 Route state
+  const [isNotFound, setIsNotFound] = useState<boolean>(isCustomPath);
+
   // Modal states
   const [isTerminalOpen, setIsTerminalOpen] = useState<boolean>(false);
   const [isResumeOpen, setIsResumeOpen] = useState<boolean>(false);
   const [selectedProject, setSelectedProject] = useState<ProjectCaseStudy | null>(null);
   const [isOpeningDone, setIsOpeningDone] = useState<boolean>(false);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setIsNotFound(isCustomPath());
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   // Toast state
   const [toast, setToast] = useState<{ isOpen: boolean; message: string; type: ToastType }>({
@@ -59,6 +77,17 @@ export const App: React.FC = () => {
       setSelectedProject(proj);
     }
   };
+
+  if (isNotFound) {
+    return (
+      <NotFound
+        onReturnHome={() => {
+          window.history.pushState({}, '', '/');
+          setIsNotFound(false);
+        }}
+      />
+    );
+  }
 
   return (
     <ErrorBoundary fallbackTitle="Portfolio Application Error">

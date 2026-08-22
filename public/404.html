@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 // Route Not Found | Nilay Bhamare</title>
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#090A0D" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --color-obsidian: #090A0D;
+        --color-graphite: #15171C;
+        --color-charcoal-border: #282C35;
+        --color-warm-white: #F3F0E8;
+        --color-warm-stone: #A7A39A;
+        --color-warm-muted: #6B6860;
+        --color-accent-blue: #6E8CFF;
+        --color-accent-amber: #D6A85F;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background-color: var(--color-obsidian);
+        color: var(--color-warm-white);
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        overflow-x: hidden;
+      }
+      .container {
+        max-width: 36rem;
+        width: 100%;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+        position: relative;
+        z-index: 10;
+      }
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.35rem 0.85rem;
+        border-radius: 9999px;
+        background-color: var(--color-graphite);
+        border: 1px solid var(--color-charcoal-border);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.75rem;
+        color: var(--color-warm-stone);
+      }
+      .tag-404 {
+        color: var(--color-accent-amber);
+        font-weight: 700;
+      }
+      .tag-title {
+        color: var(--color-accent-blue);
+        font-weight: 600;
+        letter-spacing: 0.05em;
+      }
+      h1 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: clamp(2rem, 6vw, 3.5rem);
+        font-weight: 800;
+        line-height: 1.05;
+        text-transform: uppercase;
+        letter-spacing: -0.02em;
+      }
+      h1 span {
+        display: block;
+        color: var(--color-warm-stone);
+      }
+      p {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.875rem;
+        color: var(--color-warm-muted);
+        line-height: 1.6;
+        max-width: 28rem;
+        margin: 0.75rem auto 0;
+      }
+      .flow-indicator {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.75rem;
+        color: var(--color-warm-muted);
+      }
+      .arrow {
+        color: var(--color-accent-blue);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.85rem 1.65rem;
+        border-radius: 0.75rem;
+        background-color: var(--color-warm-white);
+        color: var(--color-obsidian);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-decoration: none;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        transition: transform 0.2s ease, background-color 0.2s ease;
+      }
+      .btn:hover {
+        background-color: var(--color-warm-stone);
+        transform: translateY(-2px);
+      }
+      .footer-tag {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.75rem;
+        color: var(--color-warm-muted);
+        border-top: 1px solid var(--color-charcoal-border);
+        padding-top: 1.5rem;
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <div class="tag">
+        <span class="tag-404">404</span>
+        <span>//</span>
+        <span class="tag-title">ROUTE NOT FOUND</span>
+      </div>
+
+      <div>
+        <h1>THIS PAGE ISN'T PART<span>OF THE BUILD.</span></h1>
+        <p>The requested path does not exist in Nilay Bhamare's software developer portfolio.</p>
+      </div>
+
+      <div class="flow-indicator">
+        <span style="color: var(--color-warm-stone);">404</span>
+        <span class="arrow">&darr;</span>
+        <span style="color: var(--color-warm-stone);">ROUTE NOT FOUND</span>
+        <span class="arrow">&darr;</span>
+        <span style="color: var(--color-accent-amber);">RETURN TO THE STORY</span>
+      </div>
+
+      <div>
+        <a href="/" class="btn">RETURN TO THE STORY &rarr;</a>
+      </div>
+
+      <div class="footer-tag">
+        NILAY BHAMARE &bull; SOFTWARE DEVELOPER &bull; 2027 PASS-OUT
+      </div>
+    </main>
+  </body>
+</html>
