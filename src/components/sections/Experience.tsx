@@ -35,8 +35,8 @@ export const Experience: React.FC = () => {
     <section id="journey" className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto z-10 relative">
       <SectionHeading
         chapterNumber="06"
-        chapterTitle="JOURNEY"
-        title="THE JOURNEY"
+        chapterTitle="experience"
+        title="EXPERIENCE &amp; MILESTONES"
         subtitle="Chronological milestones in software engineering, academic foundations, and practical technical roles."
       />
 

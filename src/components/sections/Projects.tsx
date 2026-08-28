@@ -26,9 +26,9 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
     <section id="projects" className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto z-10 relative">
       <SectionHeading
         chapterNumber="03"
-        chapterTitle="BUILD"
-        title="WHAT I BUILD"
-        subtitle="In-depth engineering case studies detailing system architecture, database design, trade-offs, and verified outcomes."
+        chapterTitle="projects"
+        title="FEATURED PROJECTS"
+        subtitle="Real full-stack systems built with Spring Boot, React, and Python with live code highlights and architecture flows."
       />
 
       {/* Filter Tabs */}
@@ -70,7 +70,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
                 </span>
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono bg-charcoal text-warm-stone border border-charcoal-border">
                   <ShieldCheck className="w-3 h-3 text-accent-rust" />
-                  CASE STUDY
+                  NB / 27 &bull; CASE STUDY
                 </span>
               </div>
               <span className="text-xs font-mono text-accent-rust font-semibold">
@@ -204,7 +204,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
                     onSelectProject(project);
                   }}
                   onMouseEnter={playHover}
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-warm-white hover:bg-warm-stone text-obsidian font-mono font-bold text-xs uppercase tracking-wider focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue"
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-warm-white hover:bg-warm-stone text-obsidian font-mono font-bold text-xs uppercase tracking-wider focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-rust cursor-pointer"
                 >
                   <span>Open Case Study</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -220,7 +220,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
                       trackEvent('project_github_click', { projectId: project.id, projectTitle: project.title });
                     }}
                     onMouseEnter={playHover}
-                    className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-obsidian hover:bg-charcoal text-warm-stone hover:text-warm-white border border-charcoal-border font-mono text-xs transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue"
+                    className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-obsidian hover:bg-charcoal text-warm-stone hover:text-warm-white border border-charcoal-border font-mono text-xs transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-rust cursor-pointer"
                   >
                     <Github className="w-3.5 h-3.5" />
                     <span>Source Code</span>
@@ -237,7 +237,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
                       trackEvent('project_demo_click', { projectId: project.id, projectTitle: project.title });
                     }}
                     onMouseEnter={playHover}
-                    className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-obsidian hover:bg-charcoal text-warm-stone hover:text-warm-white border border-charcoal-border text-xs font-mono transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue"
+                    className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-obsidian hover:bg-charcoal text-warm-stone hover:text-warm-white border border-charcoal-border text-xs font-mono transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-rust cursor-pointer"
                     title="Live Demo"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />

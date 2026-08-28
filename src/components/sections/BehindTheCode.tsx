@@ -141,7 +141,7 @@ CREATE TABLE accounts (
     <section id="code" className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto z-10 relative">
       <SectionHeading
         chapterNumber="04"
-        chapterTitle="CODE"
+        chapterTitle="code"
         title="BEHIND THE CODE"
         subtitle="Real engineering implementations demonstrating transactional boundaries, REST error contracts, and database schema rigor."
       />
@@ -176,7 +176,7 @@ CREATE TABLE accounts (
             </div>
 
             <div className="flex items-center gap-3 font-mono text-xs">
-              <span className="px-2 py-0.5 rounded text-[10px] bg-charcoal text-warm-stone border border-charcoal-border uppercase">CODE SAMPLE</span>
+              <span className="px-2 py-0.5 rounded text-[10px] bg-charcoal text-warm-stone border border-charcoal-border uppercase">NB / 27 &bull; CODE SAMPLE</span>
               <span className="text-[11px] text-accent-rust font-semibold uppercase">{currentSnippet.category}</span>
               <button
                 onClick={handleCopyCode}

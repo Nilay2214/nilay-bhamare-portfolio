@@ -10,9 +10,9 @@ export const About: React.FC = () => {
     <section id="about" className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto z-10 relative">
       <SectionHeading
         chapterNumber="01"
-        chapterTitle="IDENTITY"
-        title="WHO AM I?"
-        subtitle="A candid look into my engineering background, core focus areas, and development principles."
+        chapterTitle="about"
+        title="WHO I AM &amp; WHAT I BUILD"
+        subtitle="A candid look into my background, focus areas in Java and Spring Boot, and engineering principles."
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
@@ -31,7 +31,7 @@ export const About: React.FC = () => {
               <div className="absolute bottom-4 left-4 right-4 z-20 bg-obsidian/90 backdrop-blur-sm p-3.5 rounded-xl border border-charcoal-border space-y-1 text-xs font-mono">
                 <div className="flex items-center justify-between text-warm-stone">
                   <span>GRADUATION:</span>
-                  <span className="text-accent-amber font-bold">2027 PASS-OUT</span>
+                  <span className="text-accent-rust font-bold">2027 PASS-OUT</span>
                 </div>
               </div>
             </div>
@@ -39,11 +39,11 @@ export const About: React.FC = () => {
             /* Sophisticated Editorial Visual Space Placeholder (REPLACE WITH REAL SECONDARY IMAGE) */
             <div className="relative w-full aspect-[4/5] rounded-3xl border border-charcoal-border bg-gradient-to-b from-graphite to-obsidian p-8 flex flex-col justify-between overflow-hidden shadow-2xl group">
               {/* Atmospheric lighting bloom inside placeholder */}
-              <div className="absolute top-0 right-0 w-48 h-48 bg-accent-blue/5 rounded-full blur-3xl pointer-events-none" />
-              <div className="absolute bottom-0 left-0 w-48 h-48 bg-accent-amber/5 rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute top-0 right-0 w-48 h-48 bg-accent-rust/5 rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute bottom-0 left-0 w-48 h-48 bg-accent-rust/5 rounded-full blur-3xl pointer-events-none" />
 
               <div className="flex items-center justify-between text-xs font-mono text-warm-muted z-10">
-                <span className="text-accent-rust font-bold">01 — identity</span>
+                <span className="text-accent-rust font-bold">01 — about</span>
                 <span className="text-[10px]">VISUAL SPACE</span>
               </div>
 

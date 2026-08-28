@@ -80,7 +80,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
           >
             <div className="flex items-center gap-2">
               <span className="text-accent-rust font-bold tracking-wider">
-                00 — intro
+                NB / 27
               </span>
               <span className="text-warm-muted">&bull;</span>
               <span className="text-warm-white font-semibold tracking-wider">
@@ -138,7 +138,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.48 }}
-            className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm sm:text-base md:text-lg font-mono font-bold tracking-wider text-accent-blue uppercase"
+            className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm sm:text-base md:text-lg font-mono font-bold tracking-wider text-accent-rust uppercase"
           >
             <span>JAVA</span>
             <span className="text-warm-muted">&bull;</span>
@@ -165,7 +165,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             transition={{ duration: 0.55, delay: 0.72 }}
             className="text-warm-stone text-xs sm:text-sm md:text-base max-w-xl leading-relaxed font-sans"
           >
-            Final-year Information Technology engineering student focused on Java, Spring Boot, React, SQL, DSA, and building full-stack applications.
+            I'm a final-year Information Technology student building backend services in Java and Spring Boot, relational database schemas in MySQL, and full-stack web apps in React.
           </motion.p>
 
           {/* Editorial Action Hierarchy */}
@@ -178,7 +178,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             <MagneticButton
               onClick={handleScrollToProjects}
               onMouseEnter={playHover}
-              className="flex items-center gap-2 px-6 py-3.5 rounded-lg bg-warm-white hover:bg-warm-stone text-obsidian font-mono font-bold text-xs uppercase tracking-wider focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue"
+              className="flex items-center gap-2 px-6 py-3.5 rounded-lg bg-warm-white hover:bg-warm-stone text-obsidian font-mono font-bold text-xs uppercase tracking-wider focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-rust cursor-pointer"
             >
               <span>Explore My Work</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -191,16 +191,16 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 onOpenResume();
               }}
               onMouseEnter={playHover}
-              className="flex items-center gap-2 px-5 py-3.5 rounded-lg bg-charcoal hover:bg-charcoal-hover text-warm-white border border-charcoal-border font-mono text-xs uppercase tracking-wider focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue"
+              className="flex items-center gap-2 px-5 py-3.5 rounded-lg bg-charcoal hover:bg-charcoal-hover text-warm-white border border-charcoal-border font-mono text-xs uppercase tracking-wider focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-rust cursor-pointer"
             >
-              <FileText className="w-3.5 h-3.5 text-accent-blue" />
+              <FileText className="w-3.5 h-3.5 text-accent-rust" />
               <span>View Resume</span>
             </MagneticButton>
 
             <MagneticButton
               onClick={handleScrollToContact}
               onMouseEnter={playHover}
-              className="flex items-center gap-1.5 px-4 py-3.5 text-warm-stone hover:text-warm-white font-mono text-xs uppercase tracking-wider transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue"
+              className="flex items-center gap-1.5 px-4 py-3.5 text-warm-stone hover:text-warm-white font-mono text-xs uppercase tracking-wider transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-rust cursor-pointer"
             >
               <Mail className="w-3.5 h-3.5" />
               <span>Contact</span>

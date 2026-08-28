@@ -40,7 +40,7 @@ export const ResumeViewerModal: React.FC<ResumeViewerModalProps> = ({ isOpen, on
         {/* Actions Bar */}
         <div className="bg-obsidian px-6 py-4 border-b border-charcoal-border flex items-center justify-between font-mono">
           <div className="flex items-center gap-2">
-            <GraduationCap className="w-4 h-4 text-accent-blue" />
+            <GraduationCap className="w-4 h-4 text-accent-rust" />
             <h2 id="resume-modal-title" className="text-xs font-bold text-warm-white uppercase">
               Resume Preview &bull; {personalInfo.name} (2027 Pass-Out)
             </h2>
@@ -91,7 +91,7 @@ export const ResumeViewerModal: React.FC<ResumeViewerModalProps> = ({ isOpen, on
               <h1 className="text-2xl sm:text-3xl font-display font-extrabold text-warm-white tracking-tight uppercase">
                 {personalInfo.name}
               </h1>
-              <p className="text-accent-blue font-mono text-xs mt-1 font-semibold">
+              <p className="text-accent-rust font-mono text-xs mt-1 font-semibold">
                 {personalInfo.role} &bull; Java &bull; Spring Boot &bull; Full Stack
               </p>
               <p className="text-xs text-warm-muted mt-1 flex items-center gap-1 font-mono">
@@ -105,7 +105,7 @@ export const ResumeViewerModal: React.FC<ResumeViewerModalProps> = ({ isOpen, on
                 href={personalInfo.social.email}
                 className="flex items-center gap-1.5 hover:text-warm-white transition-colors"
               >
-                <Mail className="w-3.5 h-3.5 text-accent-blue" />
+                <Mail className="w-3.5 h-3.5 text-accent-rust" />
                 {personalInfo.email}
               </a>
               <a
@@ -114,7 +114,7 @@ export const ResumeViewerModal: React.FC<ResumeViewerModalProps> = ({ isOpen, on
                 rel="noopener noreferrer"
                 className="flex items-center gap-1.5 hover:text-warm-white transition-colors"
               >
-                <Github className="w-3.5 h-3.5 text-accent-blue" />
+                <Github className="w-3.5 h-3.5 text-accent-rust" />
                 github.com/Nilay2214
               </a>
               <a
@@ -123,7 +123,7 @@ export const ResumeViewerModal: React.FC<ResumeViewerModalProps> = ({ isOpen, on
                 rel="noopener noreferrer"
                 className="flex items-center gap-1.5 hover:text-warm-white transition-colors"
               >
-                <Linkedin className="w-3.5 h-3.5 text-accent-blue" />
+                <Linkedin className="w-3.5 h-3.5 text-accent-rust" />
                 linkedin.com/in/nilay-bhamare
               </a>
               <a
@@ -132,7 +132,7 @@ export const ResumeViewerModal: React.FC<ResumeViewerModalProps> = ({ isOpen, on
                 rel="noopener noreferrer"
                 className="flex items-center gap-1.5 hover:text-warm-white transition-colors"
               >
-                <Leetcode className="w-3.5 h-3.5 text-accent-blue" />
+                <Leetcode className="w-3.5 h-3.5 text-accent-rust" />
                 leetcode.com/u/nilaybhamare
               </a>
             </div>
@@ -140,7 +140,7 @@ export const ResumeViewerModal: React.FC<ResumeViewerModalProps> = ({ isOpen, on
 
           {/* Education */}
           <div>
-            <div className="flex items-center gap-2 text-accent-blue font-mono font-bold text-xs uppercase tracking-wider mb-3">
+            <div className="flex items-center gap-2 text-accent-rust font-mono font-bold text-xs uppercase tracking-wider mb-3">
               <GraduationCap className="w-3.5 h-3.5" />
               Education &bull; 2027 Pass-Out
             </div>
@@ -148,10 +148,10 @@ export const ResumeViewerModal: React.FC<ResumeViewerModalProps> = ({ isOpen, on
               <div key={edu.id} className="bg-obsidian p-4 rounded-xl border border-charcoal-border">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                   <h3 className="font-bold text-warm-white text-sm">{edu.degree}</h3>
-                  <span className="text-xs font-mono text-accent-amber font-bold">{edu.period}</span>
+                  <span className="text-xs font-mono text-accent-rust font-bold">{edu.period}</span>
                 </div>
                 <p className="text-xs text-warm-stone mt-0.5">{edu.institution} &bull; {edu.location}</p>
-                <p className="text-xs font-mono text-accent-blue mt-1 font-semibold">{edu.university}</p>
+                <p className="text-xs font-mono text-accent-rust mt-1 font-semibold">{edu.university}</p>
                 <div className="mt-3">
                   <p className="text-[11px] font-mono text-warm-muted mb-1">Key Coursework:</p>
                   <div className="flex flex-wrap gap-1.5">
@@ -168,7 +168,7 @@ export const ResumeViewerModal: React.FC<ResumeViewerModalProps> = ({ isOpen, on
 
           {/* Technical Skills */}
           <div>
-            <div className="flex items-center gap-2 text-accent-blue font-mono font-bold text-xs uppercase tracking-wider mb-3">
+            <div className="flex items-center gap-2 text-accent-rust font-mono font-bold text-xs uppercase tracking-wider mb-3">
               <Award className="w-3.5 h-3.5" />
               Technical Skills Matrix
             </div>
@@ -186,7 +186,7 @@ export const ResumeViewerModal: React.FC<ResumeViewerModalProps> = ({ isOpen, on
 
           {/* Experience */}
           <div>
-            <div className="flex items-center gap-2 text-accent-blue font-mono font-bold text-xs uppercase tracking-wider mb-3">
+            <div className="flex items-center gap-2 text-accent-rust font-mono font-bold text-xs uppercase tracking-wider mb-3">
               <Briefcase className="w-3.5 h-3.5" />
               Experience &amp; Engagements
             </div>
@@ -204,7 +204,7 @@ export const ResumeViewerModal: React.FC<ResumeViewerModalProps> = ({ isOpen, on
                 </ul>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {exp.technologies.map((t, i) => (
-                    <span key={i} className="px-2 py-0.5 rounded text-[10px] font-mono bg-charcoal text-accent-blue border border-charcoal-border">
+                    <span key={i} className="px-2 py-0.5 rounded text-[10px] font-mono bg-charcoal text-accent-rust border border-charcoal-border">
                       {t}
                     </span>
                   ))}
@@ -215,7 +215,7 @@ export const ResumeViewerModal: React.FC<ResumeViewerModalProps> = ({ isOpen, on
 
           {/* Key Projects */}
           <div>
-            <div className="flex items-center gap-2 text-accent-blue font-mono font-bold text-xs uppercase tracking-wider mb-3">
+            <div className="flex items-center gap-2 text-accent-rust font-mono font-bold text-xs uppercase tracking-wider mb-3">
               <Award className="w-3.5 h-3.5" />
               Verified Projects
             </div>
@@ -224,7 +224,7 @@ export const ResumeViewerModal: React.FC<ResumeViewerModalProps> = ({ isOpen, on
                 <div key={proj.id} className="bg-obsidian p-4 rounded-xl border border-charcoal-border">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                     <h3 className="font-bold text-warm-white text-xs">{proj.title}</h3>
-                    <span className="text-[11px] font-mono text-accent-amber">{proj.timeline}</span>
+                    <span className="text-[11px] font-mono text-accent-rust">{proj.timeline}</span>
                   </div>
                   <p className="text-xs text-warm-stone mt-1">{proj.tagline}</p>
                   <div className="mt-2.5 flex flex-wrap gap-1.5">

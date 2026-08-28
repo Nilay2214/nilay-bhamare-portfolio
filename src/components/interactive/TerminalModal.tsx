@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Terminal as TerminalIcon, X, Maximize2, Minimize2, CornerDownLeft } from 'lucide-react';
-import { personalInfo, skillCategories, projects, education, codingProfiles } from '../../data/portfolioData';
+import { personalInfo, skillCategories, projects, education } from '../../data/portfolioData';
 import { useSound } from '../../context/SoundContext';
 
 interface TerminalModalProps {
@@ -24,10 +24,10 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, o
       output: (
         <div className="text-warm-stone space-y-1">
           <p className="text-warm-white font-bold">
-            Nilay Bhamare // Developer CLI (v2.4.0)
+            Nilay Bhamare // Developer CLI (v2.4.0) &bull; NB / 27
           </p>
           <p className="text-warm-muted text-xs">
-            Type <span className="text-accent-blue font-mono font-semibold">help</span> to inspect candidate data, or explore commands directly.
+            Type <span className="text-accent-rust font-mono font-semibold">help</span> to inspect candidate data, or explore commands directly.
           </p>
         </div>
       ),
@@ -63,16 +63,16 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, o
           <div className="space-y-1 text-xs text-warm-stone">
             <p className="text-warm-white font-semibold mb-1">Supported Commands:</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1">
-              <div><span className="text-accent-blue font-mono">about</span> &mdash; Candidate summary</div>
-              <div><span className="text-accent-blue font-mono">skills</span> &mdash; Technical matrix</div>
-              <div><span className="text-accent-blue font-mono">projects</span> &mdash; Engineering projects</div>
-              <div><span className="text-accent-blue font-mono">stats</span> &mdash; LeetCode &amp; GitHub</div>
-              <div><span className="text-accent-blue font-mono">education</span> &mdash; Degree &amp; coursework</div>
-              <div><span className="text-accent-blue font-mono">resume</span> &mdash; Open verified resume</div>
-              <div><span className="text-accent-blue font-mono">contact</span> &mdash; Direct email &amp; links</div>
-              <div><span className="text-accent-blue font-mono">sudo hire-me</span> &mdash; Executive evaluation</div>
-              <div><span className="text-accent-blue font-mono">clear</span> &mdash; Clear output</div>
-              <div><span className="text-accent-blue font-mono">exit</span> &mdash; Close terminal</div>
+              <div><span className="text-accent-rust font-mono">about</span> &mdash; Candidate summary</div>
+              <div><span className="text-accent-rust font-mono">skills</span> &mdash; Technical matrix</div>
+              <div><span className="text-accent-rust font-mono">projects</span> &mdash; Engineering projects</div>
+              <div><span className="text-accent-rust font-mono">stats</span> &mdash; LeetCode &amp; GitHub</div>
+              <div><span className="text-accent-rust font-mono">education</span> &mdash; Degree &amp; coursework</div>
+              <div><span className="text-accent-rust font-mono">resume</span> &mdash; Open verified resume</div>
+              <div><span className="text-accent-rust font-mono">contact</span> &mdash; Direct email &amp; links</div>
+              <div><span className="text-accent-rust font-mono">sudo hire-me</span> &mdash; Executive evaluation</div>
+              <div><span className="text-accent-rust font-mono">clear</span> &mdash; Clear output</div>
+              <div><span className="text-accent-rust font-mono">exit</span> &mdash; Close terminal</div>
             </div>
           </div>
         );
@@ -97,8 +97,8 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, o
           <div className="space-y-3 text-xs text-warm-stone">
             {skillCategories.map((cat, idx) => (
               <div key={idx}>
-                <p className="text-accent-blue font-semibold">{cat.title}:</p>
-                <p className="text-warm-stone">{cat.skills.map((s) => s.name).join(', ')}</p>
+                <p className="text-accent-rust font-semibold">{cat.title}:</p>
+                <p className="text-warm-muted">{cat.skills.map((s) => s.name).join(' · ')}</p>
               </div>
             ))}
           </div>
@@ -108,12 +108,12 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, o
       case 'projects':
         output = (
           <div className="space-y-2 text-xs text-warm-stone">
-            <p className="text-warm-white font-semibold">Verified Projects:</p>
+            <p className="text-warm-white font-bold">Featured Projects:</p>
             {projects.map((p, idx) => (
-              <div key={idx} className="p-2.5 rounded bg-charcoal border border-charcoal-border">
-                <p className="text-warm-white font-semibold">{p.title}</p>
-                <p className="text-warm-stone text-[11px]">{p.tagline}</p>
-                <p className="text-warm-muted font-mono text-[10px] mt-1">Tech: {p.technologies.join(', ')}</p>
+              <div key={idx} className="border-l-2 border-charcoal-border pl-2">
+                <span className="text-accent-rust font-semibold">{p.title}</span>
+                <span className="text-warm-muted"> ({p.timeline})</span>
+                <p className="text-warm-stone">{p.tagline}</p>
               </div>
             ))}
           </div>
@@ -122,14 +122,9 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, o
 
       case 'stats':
         output = (
-          <div className="space-y-2 text-xs text-warm-stone">
-            {codingProfiles.map((cp, idx) => (
-              <div key={idx} className="p-2.5 rounded bg-charcoal border border-charcoal-border">
-                <p className="text-accent-amber font-bold">{cp.platform} (@{cp.handle}):</p>
-                <p className="text-warm-white text-[11px] mt-1">{cp.verifiedDetails}</p>
-                <p className="text-warm-muted font-mono text-[10px] mt-1">Focus: {cp.keyTopics.join(', ')}</p>
-              </div>
-            ))}
+          <div className="space-y-1.5 text-xs text-warm-stone font-mono">
+            <p><span className="text-accent-rust font-bold">LeetCode:</span> leetcode.com/u/nilaybhamare (Java &amp; DSA)</p>
+            <p><span className="text-accent-rust font-bold">GitHub:</span> github.com/Nilay2214</p>
           </div>
         );
         break;
@@ -141,7 +136,7 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, o
               <div key={idx}>
                 <p className="text-warm-white font-bold">{edu.degree}</p>
                 <p className="text-warm-stone">{edu.institution} ({edu.period})</p>
-                <p className="text-accent-blue font-mono">{edu.university}</p>
+                <p className="text-accent-rust font-mono">{edu.university}</p>
               </div>
             ))}
           </div>
@@ -150,7 +145,7 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, o
 
       case 'resume':
         output = (
-          <div className="text-xs text-accent-blue font-mono">
+          <div className="text-xs text-accent-rust font-mono">
             Opening resume viewer...
           </div>
         );
@@ -162,10 +157,10 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, o
       case 'contact':
         output = (
           <div className="space-y-1 text-xs text-warm-stone font-mono">
-            <p><span className="text-accent-blue">Email:</span> {personalInfo.email}</p>
-            <p><span className="text-accent-blue">GitHub:</span> {personalInfo.social.github}</p>
-            <p><span className="text-accent-blue">LinkedIn:</span> {personalInfo.social.linkedin}</p>
-            <p><span className="text-accent-blue">LeetCode:</span> {personalInfo.social.leetcode}</p>
+            <p><span className="text-accent-rust">Email:</span> {personalInfo.email}</p>
+            <p><span className="text-accent-rust">GitHub:</span> {personalInfo.social.github}</p>
+            <p><span className="text-accent-rust">LinkedIn:</span> {personalInfo.social.linkedin}</p>
+            <p><span className="text-accent-rust">LeetCode:</span> {personalInfo.social.leetcode}</p>
           </div>
         );
         break;
@@ -174,7 +169,7 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, o
       case 'hire-me':
         output = (
           <div className="p-3.5 rounded-lg bg-charcoal border border-charcoal-border text-xs space-y-1.5 text-warm-stone">
-            <p className="font-bold text-accent-blue font-mono">EVALUATION SUMMARY</p>
+            <p className="font-bold text-accent-rust font-mono">EVALUATION SUMMARY</p>
             <p>Nilay Bhamare is actively interviewing for Full-Stack, Java Backend, and Software Engineering roles.</p>
             <p className="text-warm-stone">Strengths: Solid OOP fundamentals, Spring Boot REST architectures, clean TypeScript/React implementation, and problem-solving discipline.</p>
             <p className="font-mono text-warm-white pt-1">Status: Ready for immediate engineering impact.</p>
@@ -195,7 +190,7 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, o
       default:
         output = (
           <div className="text-xs text-rose-400 font-mono">
-            Command not recognized: {cmd}. Type <span className="text-accent-blue font-semibold">help</span> for supported commands.
+            Command not recognized: {cmd}. Type <span className="text-accent-rust font-semibold">help</span> for supported commands.
           </div>
         );
         break;
@@ -231,7 +226,7 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, o
         {/* Terminal Header */}
         <div className="bg-obsidian px-4 py-3 border-b border-charcoal-border flex items-center justify-between select-none">
           <div className="flex items-center gap-2">
-            <TerminalIcon className="w-3.5 h-3.5 text-accent-blue" />
+            <TerminalIcon className="w-3.5 h-3.5 text-accent-rust" />
             <span id="terminal-modal-title" className="text-xs font-semibold text-warm-white">
               nilay@terminal: ~ (Developer CLI)
             </span>
@@ -269,7 +264,7 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, o
           {history.map((item, i) => (
             <div key={i} className="space-y-1.5">
               <div className="flex items-center gap-2 text-warm-muted font-mono">
-                <span className="text-accent-blue font-bold">nilay@portfolio:~$</span>
+                <span className="text-accent-rust font-bold">nilay@portfolio:~$</span>
                 <span className="text-warm-white font-semibold">{item.command}</span>
               </div>
               <div className="pl-4">{item.output}</div>
@@ -280,7 +275,7 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, o
 
         {/* Input Bar */}
         <div className="p-3 bg-obsidian border-t border-charcoal-border flex items-center gap-2">
-          <span className="text-accent-blue text-xs font-bold font-mono">nilay@portfolio:~$</span>
+          <span className="text-accent-rust text-xs font-bold font-mono">nilay@portfolio:~$</span>
           <input
             ref={inputRef}
             type="text"

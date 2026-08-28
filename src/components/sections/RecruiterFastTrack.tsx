@@ -37,13 +37,13 @@ export const RecruiterFastTrack: React.FC<RecruiterFastTrackProps> = ({ onSelect
         {/* Recruiter Header Bar */}
         <div className="bg-obsidian px-6 py-4 border-b border-charcoal-border flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="p-1.5 rounded-lg bg-charcoal text-accent-blue border border-charcoal-border">
+            <div className="p-1.5 rounded-lg bg-charcoal text-accent-rust border border-charcoal-border">
               <Zap className="w-4 h-4" />
             </div>
             <div>
               <h2 id="recruiter-modal-title" className="text-sm sm:text-base font-display font-bold text-warm-white flex items-center gap-2 uppercase">
                 Recruiter Fast-Track Scan
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-charcoal text-accent-blue border border-charcoal-border font-bold">
+                <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-charcoal text-accent-rust border border-charcoal-border font-bold">
                   2027 CANDIDATE
                 </span>
               </h2>
@@ -87,19 +87,19 @@ export const RecruiterFastTrack: React.FC<RecruiterFastTrackProps> = ({ onSelect
           {/* Candidate Overview Header */}
           <div className="p-4 rounded-xl bg-obsidian border border-charcoal-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <span className="text-[10px] font-mono text-accent-amber font-bold uppercase tracking-wider block">
+              <span className="text-[10px] font-mono text-accent-rust font-bold uppercase tracking-wider block">
                 CANDIDATE PROFILE
               </span>
               <h3 className="text-xl sm:text-2xl font-display font-extrabold text-warm-white uppercase">
                 {personalInfo.name}
               </h3>
-              <p className="text-xs font-mono text-accent-blue font-semibold mt-0.5">
+              <p className="text-xs font-mono text-accent-rust font-semibold mt-0.5">
                 {personalInfo.role} &bull; Java &bull; Spring Boot &bull; React.js &bull; Full Stack
               </p>
             </div>
 
             <div className="flex flex-col gap-1 text-xs font-mono text-warm-stone sm:text-right">
-              <span>Batch: <strong className="text-emerald-400">2027 Pass-Out</strong></span>
+              <span>Batch: <strong className="text-accent-rust">2027 Pass-Out</strong></span>
               <span>Location: {personalInfo.location}</span>
               <span>Availability: {recruiterSnapshot.availabilityDate}</span>
             </div>
@@ -109,7 +109,7 @@ export const RecruiterFastTrack: React.FC<RecruiterFastTrackProps> = ({ onSelect
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
             <div className="p-3.5 rounded-xl bg-obsidian border border-charcoal-border flex flex-col">
               <span className="text-[10px] font-mono text-warm-muted uppercase flex items-center gap-1">
-                <GraduationCap className="w-3 h-3 text-accent-blue" />
+                <GraduationCap className="w-3 h-3 text-accent-rust" />
                 Target Degree
               </span>
               <span className="text-xs font-bold text-warm-white mt-1">{recruiterSnapshot.degreeSummary}</span>
@@ -118,11 +118,11 @@ export const RecruiterFastTrack: React.FC<RecruiterFastTrackProps> = ({ onSelect
 
             <div className="p-3.5 rounded-xl bg-obsidian border border-charcoal-border flex flex-col">
               <span className="text-[10px] font-mono text-warm-muted uppercase flex items-center gap-1">
-                <Briefcase className="w-3 h-3 text-accent-blue" />
+                <Briefcase className="w-3 h-3 text-accent-rust" />
                 Target Roles
               </span>
               <span className="text-xs font-bold text-warm-white mt-1">Software Developer</span>
-              <span className="text-[11px] text-accent-amber font-mono mt-0.5">Java / Backend / Full Stack</span>
+              <span className="text-[11px] text-accent-rust font-mono mt-0.5">Java / Backend / Full Stack</span>
             </div>
 
             <div className="p-3.5 rounded-xl bg-obsidian border border-charcoal-border flex flex-col">
@@ -145,15 +145,15 @@ export const RecruiterFastTrack: React.FC<RecruiterFastTrackProps> = ({ onSelect
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
               <div>
-                <span className="text-accent-blue font-mono font-semibold block mb-1">Languages:</span>
+                <span className="text-accent-rust font-mono font-semibold block mb-1">Languages:</span>
                 <p className="text-warm-white">{recruiterSnapshot.primaryLanguages.join(', ')}</p>
               </div>
               <div>
-                <span className="text-accent-blue font-mono font-semibold block mb-1">Frameworks:</span>
+                <span className="text-accent-rust font-mono font-semibold block mb-1">Frameworks:</span>
                 <p className="text-warm-white">{recruiterSnapshot.primaryFrameworks.join(', ')}</p>
               </div>
               <div>
-                <span className="text-accent-blue font-mono font-semibold block mb-1">Databases &amp; Tools:</span>
+                <span className="text-accent-rust font-mono font-semibold block mb-1">Databases &amp; Tools:</span>
                 <p className="text-warm-white">{recruiterSnapshot.primaryDatabases.join(', ')}</p>
               </div>
             </div>
@@ -167,7 +167,7 @@ export const RecruiterFastTrack: React.FC<RecruiterFastTrackProps> = ({ onSelect
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
               {recruiterSnapshot.coreStrengths.map((str, idx) => (
                 <div key={idx} className="flex items-start gap-2 text-warm-stone">
-                  <CheckCircle className="w-3.5 h-3.5 text-accent-blue shrink-0 mt-0.5" />
+                  <CheckCircle className="w-3.5 h-3.5 text-accent-rust shrink-0 mt-0.5" />
                   <span className="leading-relaxed">{str}</span>
                 </div>
               ))}
@@ -180,7 +180,7 @@ export const RecruiterFastTrack: React.FC<RecruiterFastTrackProps> = ({ onSelect
               <h4 className="text-xs font-mono text-warm-muted uppercase tracking-wider">
                 Top Verified Projects (Click to Inspect)
               </h4>
-              <span className="text-[10px] font-mono text-accent-blue">Case Studies Available</span>
+              <span className="text-[10px] font-mono text-accent-rust">Case Studies Available</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -193,14 +193,14 @@ export const RecruiterFastTrack: React.FC<RecruiterFastTrackProps> = ({ onSelect
                     onSelectProject(proj.id);
                   }}
                   onMouseEnter={playHover}
-                  className="p-3.5 rounded-xl bg-obsidian hover:bg-charcoal border border-charcoal-border hover:border-accent-blue/50 transition-all cursor-pointer group flex flex-col justify-between space-y-2"
+                  className="p-3.5 rounded-xl bg-obsidian hover:bg-charcoal border border-charcoal-border hover:border-accent-rust/50 transition-all cursor-pointer group flex flex-col justify-between space-y-2"
                 >
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-warm-white group-hover:text-accent-blue transition-colors">
+                      <span className="text-xs font-bold text-warm-white group-hover:text-accent-rust transition-colors">
                         {proj.title}
                       </span>
-                      <ExternalLink className="w-3.5 h-3.5 text-warm-muted group-hover:text-accent-blue" />
+                      <ExternalLink className="w-3.5 h-3.5 text-warm-muted group-hover:text-accent-rust" />
                     </div>
                     <p className="text-[11px] text-warm-stone mt-1 line-clamp-2">
                       {proj.tagline}
@@ -240,7 +240,7 @@ export const RecruiterFastTrack: React.FC<RecruiterFastTrackProps> = ({ onSelect
 
           {/* Direct Recruiter Note */}
           <div className="p-3.5 rounded-xl bg-obsidian border border-charcoal-border text-xs text-warm-stone flex items-start gap-2">
-            <span className="font-mono text-accent-amber font-bold shrink-0">SUMMARY:</span>
+            <span className="font-mono text-accent-rust font-bold shrink-0">SUMMARY:</span>
             <span>{recruiterSnapshot.quickNote}</span>
           </div>
         </div>

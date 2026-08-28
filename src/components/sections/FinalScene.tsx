@@ -116,9 +116,9 @@ export const FinalScene: React.FC<FinalSceneProps> = ({ onShowToast }) => {
   return (
     <section id="contact" className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto z-10 relative">
       <SectionHeading
-        chapterNumber="08"
-        chapterTitle="FINAL SCENE"
-        title="THE STORY ISN'T OVER."
+        chapterNumber="07"
+        chapterTitle="contact"
+        title="GET IN TOUCH"
         subtitle="Let's connect for 2027 software engineering roles, technical discussions, or collaboration."
       />
 

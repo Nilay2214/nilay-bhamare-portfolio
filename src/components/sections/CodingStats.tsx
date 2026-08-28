@@ -12,9 +12,9 @@ export const CodingStats: React.FC = () => {
     <section id="stats" className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto z-10 relative">
       <SectionHeading
         chapterNumber="05"
-        chapterTitle="GRIND"
-        title="THE GRIND"
-        subtitle="Data structures & algorithms, problem solving in Java, and version-controlled software engineering."
+        chapterTitle="problem solving"
+        title="PROBLEM SOLVING &amp; ALGORITHMS"
+        subtitle="Data structures &amp; algorithms, problem solving in Java, and version-controlled software engineering."
       />
 
       <div className="space-y-8">

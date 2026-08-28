@@ -14,9 +14,9 @@ export const SkillsMatrix: React.FC = () => {
     <section id="skills" className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto z-10 relative">
       <SectionHeading
         chapterNumber="02"
-        chapterTitle="CRAFT"
-        title="THE CRAFT"
-        subtitle="Structured technical map across backend architectures, systems engineering, and core computer science."
+        chapterTitle="skills"
+        title="CORE TECHNICAL SKILLS"
+        subtitle="Directly applied technologies in Java backend engineering, REST APIs, databases, and problem solving."
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
