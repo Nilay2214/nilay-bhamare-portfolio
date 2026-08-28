@@ -24,15 +24,14 @@ export const NotFound: React.FC<NotFoundProps> = ({ onReturnHome }) => {
       className="min-h-screen bg-obsidian text-warm-white flex flex-col items-center justify-center p-6 sm:p-12 relative overflow-hidden font-sans select-none selection:bg-accent-blue/30 selection:text-warm-white"
     >
       {/* Ambient Lighting Accents */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-accent-blue/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 left-1/2 -translate-x-1/2 translate-y-1/2 w-96 h-96 bg-accent-amber/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-accent-rust/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-xl w-full text-center space-y-8 relative z-10">
         {/* Chapter Indicator */}
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-graphite border border-charcoal-border font-mono text-xs text-warm-stone">
-          <span className="text-accent-amber font-bold">404</span>
+          <span className="text-accent-rust font-bold">404</span>
           <span className="text-warm-muted">//</span>
-          <span className="text-accent-blue font-semibold uppercase tracking-wider">ROUTE NOT FOUND</span>
+          <span className="text-warm-stone font-semibold uppercase tracking-wider">ROUTE NOT FOUND</span>
         </div>
 
         {/* Cinematic Headline */}

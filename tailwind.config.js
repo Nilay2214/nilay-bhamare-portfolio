@@ -9,29 +9,34 @@ export default {
     extend: {
       colors: {
         obsidian: {
-          DEFAULT: '#090A0D',
-          deep: '#060709',
+          DEFAULT: '#0B0B0A',
+          deep: '#070706',
         },
         graphite: {
-          DEFAULT: '#15171C',
-          light: '#1A1D23',
+          DEFAULT: '#141412',
+          light: '#1B1B18',
         },
         charcoal: {
-          DEFAULT: '#1D2026',
-          border: '#282C35',
-          hover: '#232730',
+          DEFAULT: '#1E1E1A',
+          border: '#2A2A24',
+          hover: '#262621',
         },
         warm: {
-          white: '#F3F0E8',
-          stone: '#A7A39A',
-          muted: '#6B6862',
+          white: '#F1EEE7',
+          stone: '#9E9A90',
+          muted: '#636059',
         },
         accent: {
-          blue: '#6E8CFF',
-          'blue-muted': 'rgba(110, 140, 255, 0.15)',
-          amber: '#D6A85F',
-          'amber-muted': 'rgba(214, 168, 95, 0.15)',
-          emerald: '#10B981',
+          terracotta: '#A8563A',
+          rust: '#A8563A',
+          'rust-hover': '#B86145',
+          'rust-muted': 'rgba(168, 86, 58, 0.15)',
+          // Backward compatibility mappings to single terracotta accent to avoid breakage
+          blue: '#A8563A',
+          'blue-muted': 'rgba(168, 86, 58, 0.15)',
+          amber: '#C27453',
+          'amber-muted': 'rgba(194, 116, 83, 0.15)',
+          emerald: '#8E9A70',
         },
       },
       fontFamily: {

@@ -59,7 +59,7 @@ export const CustomCursor: React.FC = () => {
       {/* Outer Sleek Ring / VIEW badge */}
       {isView ? (
         <div
-          className="fixed -translate-x-1/2 -translate-y-1/2 px-3 py-1 rounded-full bg-accent-blue text-obsidian font-mono text-[10px] font-bold tracking-widest shadow-xl flex items-center justify-center pointer-events-none transition-transform duration-100 ease-out scale-100"
+          className="fixed -translate-x-1/2 -translate-y-1/2 px-3 py-1 rounded-full bg-accent-rust text-obsidian font-mono text-[10px] font-bold tracking-widest shadow-xl flex items-center justify-center pointer-events-none transition-transform duration-100 ease-out scale-100"
           style={{ left: `${position.x}px`, top: `${position.y}px` }}
         >
           VIEW
@@ -68,7 +68,7 @@ export const CustomCursor: React.FC = () => {
         <div
           className={`fixed rounded-full border -translate-x-1/2 -translate-y-1/2 transition-all duration-150 ease-out pointer-events-none ${
             isPointer
-              ? 'w-10 h-10 border-accent-blue/80 bg-accent-blue/5 scale-110'
+              ? 'w-10 h-10 border-accent-rust/80 bg-accent-rust/5 scale-110'
               : 'w-7 h-7 border-warm-stone/40 scale-100 opacity-60'
           }`}
           style={{ left: `${position.x}px`, top: `${position.y}px` }}

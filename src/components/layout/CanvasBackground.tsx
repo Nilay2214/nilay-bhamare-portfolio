@@ -44,7 +44,7 @@ export const CanvasBackground: React.FC = () => {
             top: `${mousePos.y}px`,
             width: '450px',
             height: '450px',
-            background: 'radial-gradient(circle, rgba(110, 140, 255, 0.05) 0%, rgba(214, 168, 95, 0.02) 45%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(168, 86, 58, 0.06) 0%, rgba(241, 238, 231, 0.02) 45%, transparent 70%)',
           }}
         />
       )}
