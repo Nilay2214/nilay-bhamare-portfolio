@@ -73,21 +73,21 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
         >
           {/* Top Single Elegant Metadata Line & Quiet Recruiter Scan Trigger */}
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: -8 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-warm-stone"
+            className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-warm-stone pb-2 border-b border-charcoal-border/60 max-w-xl"
           >
             <div className="flex items-center gap-2">
-              <span className="text-accent-amber font-bold tracking-widest uppercase">
-                THE BUILD // 00
+              <span className="text-accent-rust font-bold tracking-wider">
+                00 — intro
               </span>
               <span className="text-warm-muted">&bull;</span>
-              <span className="text-warm-white font-semibold uppercase tracking-wider">
+              <span className="text-warm-white font-semibold tracking-wider">
                 {personalInfo.name}
               </span>
               <span className="text-warm-muted">&bull;</span>
-              <span className="text-accent-blue font-mono font-semibold uppercase tracking-wider">
+              <span className="text-accent-rust font-semibold tracking-wider">
                 2027 PASS-OUT
               </span>
             </div>
@@ -101,9 +101,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               }}
               onMouseEnter={playHover}
               title="30-Second Recruiter Fast-Track Scan"
-              className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono text-warm-stone hover:text-accent-blue bg-graphite/80 border border-charcoal-border hover:border-accent-blue/40 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-[11px] font-mono text-warm-stone hover:text-accent-rust bg-graphite/80 border border-charcoal-border hover:border-accent-rust/40 transition-colors cursor-pointer"
             >
-              <Zap className="w-3 h-3 text-accent-blue" />
+              <Zap className="w-3 h-3 text-accent-rust" />
               <span>Recruiter Scan</span>
             </button>
           </motion.div>
@@ -294,7 +294,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             {/* Subtle Editorial Caption Overlay */}
             <div className="absolute bottom-4 left-4 right-4 z-20 flex items-center justify-between text-[11px] font-mono text-warm-stone/90 bg-obsidian/90 backdrop-blur-md px-3.5 py-2 rounded-xl border border-charcoal-border/80">
               <span className="text-warm-white font-semibold">NILAY BHAMARE</span>
-              <span className="text-accent-amber font-semibold">2027 PASS-OUT</span>
+              <span className="text-accent-rust font-semibold">2027 PASS-OUT</span>
             </div>
           </motion.div>
         </div>
@@ -311,13 +311,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
           href="#about"
           onClick={handleScrollToAbout}
           onMouseEnter={playHover}
-          className="flex items-center gap-1.5 hover:text-warm-white transition-colors cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue rounded px-1"
+          className="flex items-center gap-1.5 hover:text-warm-white transition-colors cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-rust rounded px-1"
         >
           <span>SCROLL TO EXPLORE</span>
           <ChevronDown className="w-3.5 h-3.5 group-hover:translate-y-0.5 transition-transform" />
         </a>
         <span className="text-[11px] text-warm-muted hidden sm:inline">
-          01 // IDENTITY NEXT
+          01 — identity next
         </span>
       </motion.div>
     </section>

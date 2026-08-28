@@ -164,11 +164,11 @@ CREATE TABLE accounts (
                     onMouseEnter={playHover}
                     className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer border ${
                       isActive
-                        ? 'bg-charcoal text-warm-white border-accent-blue/50 font-bold shadow-sm'
+                        ? 'bg-charcoal text-warm-white border-accent-rust/50 font-bold shadow-sm'
                         : 'bg-obsidian text-warm-stone hover:text-warm-white border-charcoal-border hover:bg-graphite'
                     }`}
                   >
-                    <FileCode className={`w-3.5 h-3.5 ${isActive ? 'text-accent-blue' : 'text-warm-muted'}`} />
+                    <FileCode className={`w-3.5 h-3.5 ${isActive ? 'text-accent-rust' : 'text-warm-muted'}`} />
                     <span>{snippet.fileName}</span>
                   </button>
                 );
@@ -177,14 +177,14 @@ CREATE TABLE accounts (
 
             <div className="flex items-center gap-3 font-mono text-xs">
               <span className="px-2 py-0.5 rounded text-[10px] bg-charcoal text-warm-stone border border-charcoal-border uppercase">CODE SAMPLE</span>
-              <span className="text-[11px] text-accent-blue font-semibold uppercase">{currentSnippet.category}</span>
+              <span className="text-[11px] text-accent-rust font-semibold uppercase">{currentSnippet.category}</span>
               <button
                 onClick={handleCopyCode}
                 onMouseEnter={playHover}
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-charcoal hover:bg-charcoal-hover text-warm-stone hover:text-warm-white border border-charcoal-border transition-colors cursor-pointer"
                 title="Copy snippet to clipboard"
               >
-                {isCopied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                {isCopied ? <Check className="w-3.5 h-3.5 text-accent-rust" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{isCopied ? 'Copied' : 'Copy'}</span>
               </button>
             </div>
@@ -201,7 +201,7 @@ CREATE TABLE accounts (
 
             {/* Technical Reasoning Panel */}
             <div className="lg:col-span-5 p-6 sm:p-8 bg-graphite space-y-5 font-mono">
-              <div className="flex items-center gap-2 text-xs text-accent-blue font-bold tracking-wider uppercase border-b border-charcoal-border pb-3">
+              <div className="flex items-center gap-2 text-xs text-accent-rust font-bold tracking-wider uppercase border-b border-charcoal-border pb-3">
                 <Terminal className="w-4 h-4" />
                 <span>Engineering Reasoning</span>
               </div>
@@ -217,7 +217,7 @@ CREATE TABLE accounts (
                 </div>
 
                 <div>
-                  <span className="text-rose-400 uppercase tracking-wider text-[10px] block mb-1">
+                  <span className="text-warm-stone uppercase tracking-wider text-[10px] block mb-1">
                     WHAT PROBLEM DOES IT SOLVE?
                   </span>
                   <p className="text-warm-stone leading-relaxed font-sans text-xs">
@@ -226,7 +226,7 @@ CREATE TABLE accounts (
                 </div>
 
                 <div>
-                  <span className="text-accent-amber uppercase tracking-wider text-[10px] block mb-1">
+                  <span className="text-warm-stone uppercase tracking-wider text-[10px] block mb-1">
                     WHAT TRADE-OFF WAS MADE?
                   </span>
                   <p className="text-warm-stone leading-relaxed font-sans text-xs">
@@ -235,7 +235,7 @@ CREATE TABLE accounts (
                 </div>
 
                 <div>
-                  <span className="text-emerald-400 uppercase tracking-wider text-[10px] block mb-1">
+                  <span className="text-accent-rust uppercase tracking-wider text-[10px] block mb-1">
                     KEY TAKEAWAY:
                   </span>
                   <p className="text-warm-stone leading-relaxed font-sans text-xs">

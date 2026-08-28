@@ -43,14 +43,14 @@ export const About: React.FC = () => {
               <div className="absolute bottom-0 left-0 w-48 h-48 bg-accent-amber/5 rounded-full blur-3xl pointer-events-none" />
 
               <div className="flex items-center justify-between text-xs font-mono text-warm-muted z-10">
-                <span className="text-accent-blue font-bold">01 // IDENTITY</span>
+                <span className="text-accent-rust font-bold">01 — identity</span>
                 <span className="text-[10px]">VISUAL SPACE</span>
               </div>
 
               {/* Central Minimal Graphic */}
               <div className="text-center space-y-3 z-10 my-auto py-8">
-                <div className="inline-flex p-4 rounded-2xl bg-charcoal border border-charcoal-border text-warm-stone group-hover:border-accent-blue/50 transition-colors">
-                  <Layers className="w-8 h-8 text-accent-blue" />
+                <div className="inline-flex p-4 rounded-2xl bg-charcoal border border-charcoal-border text-warm-stone group-hover:border-accent-rust/50 transition-colors">
+                  <Layers className="w-8 h-8 text-accent-rust" />
                 </div>
                 <span className="block text-sm font-display font-bold text-warm-white uppercase tracking-widest">
                   ENGINEERING SPACE
@@ -62,7 +62,7 @@ export const About: React.FC = () => {
 
               <div className="pt-4 border-t border-charcoal-border flex items-center justify-between text-[11px] font-mono text-warm-muted z-10">
                 <span>NILAY BHAMARE</span>
-                <span className="text-accent-amber">2027 PASS-OUT</span>
+                <span className="text-accent-rust">2027 PASS-OUT</span>
               </div>
             </div>
           )}
@@ -88,13 +88,13 @@ export const About: React.FC = () => {
               <span className="text-[11px] text-warm-muted uppercase block">Degree &amp; Status</span>
               <p className="text-xs font-bold text-warm-white">{recruiterSnapshot.degreeSummary}</p>
               <p className="text-[11px] text-warm-stone">{recruiterSnapshot.collegeName}</p>
-              <p className="text-[11px] text-accent-amber">{personalInfo.availability}</p>
+              <p className="text-[11px] text-accent-rust">{personalInfo.availability}</p>
             </div>
 
             <div className="p-4 rounded-xl bg-obsidian border border-charcoal-border space-y-1">
               <span className="text-[11px] text-warm-muted uppercase block">Engineering Focus</span>
               <p className="text-xs font-bold text-warm-white">{personalInfo.currentlyBuilding}</p>
-              <p className="text-[11px] text-accent-blue">{personalInfo.currentlyLearning}</p>
+              <p className="text-[11px] text-accent-rust">{personalInfo.currentlyLearning}</p>
             </div>
           </div>
 
@@ -109,7 +109,7 @@ export const About: React.FC = () => {
                   key={i}
                   className="px-3.5 py-1.5 rounded-lg text-xs font-mono bg-graphite text-warm-stone border border-charcoal-border flex items-center gap-2 hover:border-warm-muted transition-colors"
                 >
-                  <CheckCircle2 className="w-3.5 h-3.5 text-accent-blue" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-accent-rust" />
                   <span>{comp}</span>
                 </span>
               ))}

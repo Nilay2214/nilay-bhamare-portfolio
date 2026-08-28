@@ -28,7 +28,7 @@ export const ScrollProgress: React.FC = () => {
       aria-hidden="true"
     >
       <div
-        className="h-full bg-gradient-to-r from-accent-blue via-accent-amber to-warm-white transition-all duration-75 ease-out"
+        className="h-full bg-accent-rust transition-all duration-75 ease-out"
         style={{ width: `${scrollProgress}%` }}
       />
     </div>

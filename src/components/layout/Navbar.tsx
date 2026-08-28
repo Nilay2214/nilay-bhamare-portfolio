@@ -77,9 +77,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal, onOpenResume }) 
               e.preventDefault();
               handleNavClick('#hero');
             }}
-            className="flex items-center gap-3 text-warm-white group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue rounded-md px-1 py-0.5"
+            className="flex items-center gap-3 text-warm-white group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-rust rounded-md px-1 py-0.5"
           >
-            <span className="font-display font-bold text-sm tracking-wider uppercase group-hover:text-accent-blue transition-colors">
+            <span className="font-display font-bold text-sm tracking-wider uppercase group-hover:text-accent-rust transition-colors">
               {personalInfo.name}
             </span>
             <span className="text-[10px] font-mono text-warm-muted border-l border-charcoal-border pl-3 hidden sm:inline">
@@ -100,15 +100,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal, onOpenResume }) 
                     handleNavClick(item.href);
                   }}
                   onMouseEnter={playHover}
-                  className={`text-xs font-mono tracking-wider uppercase transition-colors relative py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue rounded ${
+                  className={`text-xs font-mono tracking-wider uppercase transition-colors relative py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-rust rounded ${
                     isActive
-                      ? 'text-accent-blue font-semibold'
+                      ? 'text-accent-rust font-semibold'
                       : 'text-warm-stone hover:text-warm-white'
                   }`}
                 >
                   <span>{item.name}</span>
                   {isActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-accent-blue rounded-full" />
+                    <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-accent-rust rounded-full" />
                   )}
                 </a>
               );
@@ -126,9 +126,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal, onOpenResume }) 
               }}
               onMouseEnter={playHover}
               title="Open 30-Second Recruiter Fast-Track Scan"
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono text-warm-stone hover:text-warm-white hover:bg-charcoal border border-transparent hover:border-charcoal-border transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono text-warm-stone hover:text-warm-white hover:bg-charcoal border border-transparent hover:border-charcoal-border transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-rust"
             >
-              <Zap className="w-3.5 h-3.5 text-accent-blue" />
+              <Zap className="w-3.5 h-3.5 text-accent-rust" />
               <span className="hidden lg:inline text-[11px]">Recruiter View</span>
             </button>
 
@@ -141,7 +141,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal, onOpenResume }) 
               onMouseEnter={playHover}
               title="Open Developer Terminal (>_)"
               aria-label="Open developer terminal"
-              className="p-2 rounded-lg text-warm-stone hover:text-accent-blue hover:bg-charcoal transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue"
+              className="p-2 rounded-lg text-warm-stone hover:text-accent-rust hover:bg-charcoal transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-rust"
             >
               <Terminal className="w-3.5 h-3.5" />
             </button>
@@ -155,9 +155,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal, onOpenResume }) 
               onMouseEnter={playHover}
               title={isMuted ? 'Enable Web Audio Effects' : 'Mute Audio Effects'}
               aria-label={isMuted ? 'Enable audio effects' : 'Mute audio effects'}
-              className="p-2 rounded-lg text-warm-stone hover:text-warm-white hover:bg-charcoal transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue"
+              className="p-2 rounded-lg text-warm-stone hover:text-warm-white hover:bg-charcoal transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-rust"
             >
-              {isMuted ? <VolumeX className="w-3.5 h-3.5 text-warm-muted" /> : <Volume2 className="w-3.5 h-3.5 text-accent-blue" />}
+              {isMuted ? <VolumeX className="w-3.5 h-3.5 text-warm-muted" /> : <Volume2 className="w-3.5 h-3.5 text-accent-rust" />}
             </button>
 
             {/* Resume Primary Action */}
@@ -168,7 +168,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal, onOpenResume }) 
                 onOpenResume();
               }}
               onMouseEnter={playHover}
-              className="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-warm-white text-obsidian hover:bg-warm-stone transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue"
+              className="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-warm-white text-obsidian hover:bg-warm-stone transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-rust"
             >
               <FileText className="w-3.5 h-3.5" />
               <span>Resume</span>
@@ -201,7 +201,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal, onOpenResume }) 
         >
           <nav className="flex flex-col gap-2" aria-label="Mobile Menu Links">
             <span className="text-[10px] font-mono text-warm-muted uppercase tracking-widest block mb-2">
-              CHAPTERS //
+              SECTIONS —
             </span>
             {navItems.map((item) => (
               <a
@@ -228,7 +228,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal, onOpenResume }) 
               }}
               className="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-xs font-mono text-warm-white bg-charcoal border border-charcoal-border cursor-pointer"
             >
-              <Zap className="w-4 h-4 text-accent-blue" />
+              <Zap className="w-4 h-4 text-accent-rust" />
               <span>30-Second Recruiter View</span>
             </button>
 

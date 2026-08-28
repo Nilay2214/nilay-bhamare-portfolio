@@ -33,9 +33,9 @@ export const CodingStats: React.FC = () => {
                     <div className="flex items-center gap-3">
                       <div className="p-2.5 rounded-xl bg-obsidian border border-charcoal-border">
                         {isLeetCode ? (
-                          <Leetcode className="w-5 h-5 text-accent-amber" />
+                          <Leetcode className="w-5 h-5 text-accent-rust" />
                         ) : (
-                          <Github className="w-5 h-5 text-accent-blue" />
+                          <Github className="w-5 h-5 text-accent-rust" />
                         )}
                       </div>
                       <div>
@@ -95,7 +95,7 @@ export const CodingStats: React.FC = () => {
                 {/* Bottom Verification Link */}
                 <div className="pt-4 border-t border-charcoal-border flex items-center justify-between text-xs font-mono">
                   <span className="flex items-center gap-1.5 text-warm-stone">
-                    <ShieldCheck className={`w-4 h-4 ${isLeetCode ? 'text-accent-amber' : 'text-accent-blue'}`} />
+                    <ShieldCheck className="w-4 h-4 text-accent-rust" />
                     <span>Verified Profile Link</span>
                   </span>
                   <a
@@ -104,11 +104,7 @@ export const CodingStats: React.FC = () => {
                     rel="noopener noreferrer"
                     onClick={playClick}
                     onMouseEnter={playHover}
-                    className={`font-bold tracking-wide uppercase transition-colors flex items-center gap-1 ${
-                      isLeetCode
-                        ? 'text-accent-amber hover:text-warm-white'
-                        : 'text-accent-blue hover:text-warm-white'
-                    }`}
+                    className="font-bold tracking-wide uppercase transition-colors flex items-center gap-1 text-accent-rust hover:text-warm-white"
                   >
                     {isLeetCode ? 'VIEW LEETCODE →' : 'VIEW GITHUB →'}
                   </a>
@@ -121,7 +117,7 @@ export const CodingStats: React.FC = () => {
         {/* Verified Highlights Strip */}
         <div className="p-6 rounded-2xl bg-graphite border border-charcoal-border space-y-4">
           <span className="text-xs font-mono text-warm-muted uppercase tracking-wider flex items-center gap-2">
-            <Award className="w-4 h-4 text-accent-amber" />
+            <Award className="w-4 h-4 text-accent-rust" />
             <span>Problem Solving &amp; Engineering Highlights</span>
           </span>
 
@@ -131,7 +127,7 @@ export const CodingStats: React.FC = () => {
                 <div className="flex items-center justify-between">
                   <h4 className="text-xs font-bold text-warm-white font-mono">{ach.title}</h4>
                   {ach.highlightBadge && (
-                    <span className="px-2 py-0.5 rounded text-[9px] font-mono bg-charcoal text-accent-amber border border-charcoal-border font-bold">
+                    <span className="px-2 py-0.5 rounded text-[9px] font-mono bg-charcoal text-accent-rust border border-charcoal-border font-bold">
                       {ach.highlightBadge}
                     </span>
                   )}

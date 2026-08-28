@@ -46,31 +46,31 @@ export const Experience: React.FC = () => {
           {/* Visual Milestone Track */}
           <div className="surface-card p-6 sm:p-7 space-y-6">
             <h3 className="text-xs font-mono text-warm-muted uppercase tracking-wider flex items-center gap-2">
-              <Compass className="w-3.5 h-3.5 text-accent-amber" />
+              <Compass className="w-3.5 h-3.5 text-accent-rust" />
               <span>Engineering Milestone Progression</span>
             </h3>
 
-            <div className="relative pl-6 space-y-8 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-[2px] before:bg-gradient-to-b before:from-charcoal-border before:via-accent-blue/40 before:to-accent-amber">
+            <div className="relative pl-6 space-y-8 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-[2px] before:bg-gradient-to-b before:from-charcoal-border before:to-accent-rust">
               {journeyTimeline.map((item, idx) => (
                 <div key={idx} className="relative group">
                   {/* Timeline Node Dot */}
                   <span
                     className={`absolute -left-6 top-1.5 w-3 h-3 rounded-full border-2 transition-all ${
                       item.isCurrent
-                        ? 'bg-accent-amber border-obsidian ring-4 ring-accent-amber/20 scale-125'
-                        : 'bg-obsidian border-warm-stone/60 group-hover:border-accent-blue'
+                        ? 'bg-accent-rust border-obsidian ring-4 ring-accent-rust/20 scale-125'
+                        : 'bg-obsidian border-warm-stone/60 group-hover:border-accent-rust'
                     }`}
                   />
                   <div className="flex items-center gap-2">
                     <span
                       className={`text-xs font-mono font-bold ${
-                        item.isCurrent ? 'text-accent-amber' : 'text-warm-stone'
+                        item.isCurrent ? 'text-accent-rust' : 'text-warm-stone'
                       }`}
                     >
                       {item.year}
                     </span>
                     {item.isCurrent && (
-                      <span className="px-2 py-0.5 rounded text-[9px] font-mono bg-accent-amber/10 border border-accent-amber/30 text-accent-amber font-bold uppercase">
+                      <span className="px-2 py-0.5 rounded text-[9px] font-mono bg-accent-rust/10 border border-accent-rust/30 text-accent-rust font-bold uppercase">
                         FINAL YEAR &bull; 2027 PASS-OUT
                       </span>
                     )}
@@ -89,7 +89,7 @@ export const Experience: React.FC = () => {
           {/* Work / Internship Section */}
           <div className="space-y-4">
             <h3 className="text-xs font-mono text-warm-muted uppercase tracking-wider flex items-center gap-2">
-              <Briefcase className="w-3.5 h-3.5 text-accent-blue" />
+              <Briefcase className="w-3.5 h-3.5 text-accent-rust" />
               <span>Work Experience &bull; Verified</span>
             </h3>
 
@@ -98,7 +98,7 @@ export const Experience: React.FC = () => {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-3 border-b border-charcoal-border">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-charcoal text-accent-blue border border-charcoal-border font-bold uppercase">
+                      <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-charcoal text-accent-rust border border-charcoal-border font-bold uppercase">
                         {exp.type}
                       </span>
                       <h4 className="text-base font-display font-bold text-warm-white">
@@ -113,7 +113,7 @@ export const Experience: React.FC = () => {
                 <ul className="space-y-2 text-xs sm:text-sm text-warm-stone">
                   {exp.description.map((b, i) => (
                     <li key={i} className="flex items-start gap-2.5 leading-relaxed">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-accent-blue shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-accent-rust shrink-0 mt-0.5" />
                       <span>{b}</span>
                     </li>
                   ))}
@@ -133,7 +133,7 @@ export const Experience: React.FC = () => {
           {/* Education Block */}
           <div className="space-y-4">
             <h3 className="text-xs font-mono text-warm-muted uppercase tracking-wider flex items-center gap-2">
-              <GraduationCap className="w-3.5 h-3.5 text-accent-amber" />
+              <GraduationCap className="w-3.5 h-3.5 text-accent-rust" />
               <span>Academic Engineering Foundations</span>
             </h3>
 

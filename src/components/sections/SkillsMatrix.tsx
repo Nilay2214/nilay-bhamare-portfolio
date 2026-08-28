@@ -37,17 +37,17 @@ export const SkillsMatrix: React.FC = () => {
                 onMouseEnter={playHover}
                 className={`w-full text-left p-4 rounded-xl transition-all duration-200 flex items-center justify-between cursor-pointer border ${
                   isActive
-                    ? 'bg-graphite border-accent-blue/60 text-warm-white shadow-lg'
+                    ? 'bg-graphite border-accent-rust/60 text-warm-white shadow-lg'
                     : 'bg-obsidian hover:bg-graphite/60 border-charcoal-border text-warm-stone'
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <span className={`text-xs ${isActive ? 'text-accent-blue font-bold' : 'text-warm-muted'}`}>
+                  <span className={`text-xs ${isActive ? 'text-accent-rust font-bold' : 'text-warm-muted'}`}>
                     0{idx + 1}
                   </span>
                   <span className="text-xs font-semibold uppercase">{cat.title}</span>
                 </div>
-                <ChevronRight className={`w-4 h-4 transition-transform ${isActive ? 'text-accent-blue translate-x-1' : 'text-warm-muted'}`} />
+                <ChevronRight className={`w-4 h-4 transition-transform ${isActive ? 'text-accent-rust translate-x-1' : 'text-warm-muted'}`} />
               </button>
             );
           })}
@@ -58,8 +58,8 @@ export const SkillsMatrix: React.FC = () => {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-charcoal-border">
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono text-accent-blue font-bold">
-                  CHAPTER 02.{activeCategory.chapterNumber} //
+                <span className="text-xs font-mono text-accent-rust font-bold">
+                  02.{activeCategory.chapterNumber} —
                 </span>
                 <h3 className="text-lg sm:text-xl font-display font-bold text-warm-white uppercase">
                   {activeCategory.title}
@@ -69,7 +69,7 @@ export const SkillsMatrix: React.FC = () => {
                 {activeCategory.description}
               </p>
             </div>
-            <span className="px-2.5 py-1 rounded bg-obsidian border border-charcoal-border text-[10px] font-mono text-accent-amber shrink-0">
+            <span className="px-2.5 py-1 rounded bg-obsidian border border-charcoal-border text-[10px] font-mono text-warm-stone shrink-0">
               {activeCategory.skills.length} VERIFIED MODULES
             </span>
           </div>
@@ -83,7 +83,7 @@ export const SkillsMatrix: React.FC = () => {
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                   <div className="flex items-center gap-2.5">
-                    <span className="w-2 h-2 rounded-full bg-accent-blue" />
+                    <span className="w-2 h-2 rounded-full bg-accent-rust" />
                     <h4 className="text-sm font-bold text-warm-white font-mono">
                       {skill.name}
                     </h4>
@@ -105,7 +105,7 @@ export const SkillsMatrix: React.FC = () => {
                       {skill.subConcepts.map((concept, cIdx) => (
                         <span
                           key={cIdx}
-                          className="px-2.5 py-1 rounded text-[10px] font-mono bg-charcoal text-warm-stone border border-charcoal-border hover:border-accent-blue/40 transition-colors"
+                          className="px-2.5 py-1 rounded text-[10px] font-mono bg-charcoal text-warm-stone border border-charcoal-border hover:border-accent-rust/40 transition-colors"
                         >
                           {concept}
                         </span>
@@ -118,7 +118,7 @@ export const SkillsMatrix: React.FC = () => {
                 {skill.usedIn && (
                   <div className="pt-2.5 border-t border-charcoal-border/70 flex items-center justify-between text-[11px] font-mono">
                     <span className="text-warm-muted uppercase text-[10px] tracking-wider">USED IN:</span>
-                    <span className="text-accent-blue font-semibold">{skill.usedIn}</span>
+                    <span className="text-accent-rust font-semibold">{skill.usedIn}</span>
                   </div>
                 )}
               </div>

@@ -75,7 +75,7 @@ export const Footer: React.FC = () => {
         {/* Bottom Tag */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-warm-muted text-center sm:text-left">
           <span>&copy; 2027 {personalInfo.name}. All rights reserved.</span>
-          <span className="text-accent-blue uppercase tracking-wider">THE BUILD &bull; A DEVELOPER'S STORY</span>
+          <span className="text-accent-rust uppercase tracking-wider">THE BUILD &bull; A DEVELOPER'S STORY</span>
         </div>
       </div>
     </footer>

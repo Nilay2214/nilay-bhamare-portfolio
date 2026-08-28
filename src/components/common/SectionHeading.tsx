@@ -19,12 +19,12 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
 }) => {
   return (
     <div className={`mb-14 ${align === 'center' ? 'text-center' : 'text-left'}`}>
-      {/* Chapter Marker */}
+      {/* Section Marker */}
       {(chapterNumber || chapterTitle || badge) && (
         <div className="mb-3">
-          <span className="chapter-tag">
-            {chapterNumber && <span className="text-accent-blue font-bold">{chapterNumber} //</span>}
-            <span>{chapterTitle || badge}</span>
+          <span className="inline-flex items-center gap-2 font-mono text-xs tracking-wider">
+            {chapterNumber && <span className="text-accent-rust font-bold">{chapterNumber} —</span>}
+            <span className="text-warm-stone lowercase font-medium">{chapterTitle || badge}</span>
           </span>
         </div>
       )}

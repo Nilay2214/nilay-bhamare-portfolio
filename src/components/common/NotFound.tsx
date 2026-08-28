@@ -48,10 +48,10 @@ export const NotFound: React.FC<NotFoundProps> = ({ onReturnHome }) => {
         {/* Minimal Stepped Direction Indicator */}
         <div className="py-2 flex flex-col items-center gap-1.5 font-mono text-xs text-warm-muted">
           <span className="text-warm-stone">404</span>
-          <span className="text-accent-blue">↓</span>
+          <span className="text-accent-rust">↓</span>
           <span className="text-warm-stone">ROUTE NOT FOUND</span>
-          <span className="text-accent-blue">↓</span>
-          <span className="text-accent-amber">RETURN TO THE STORY</span>
+          <span className="text-accent-rust">↓</span>
+          <span className="text-accent-rust font-semibold">RETURN TO THE STORY</span>
         </div>
 
         {/* Primary Action Button */}
@@ -59,7 +59,7 @@ export const NotFound: React.FC<NotFoundProps> = ({ onReturnHome }) => {
           <a
             href="/"
             onClick={handleReturn}
-            className={`inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl font-mono text-xs font-bold uppercase tracking-wider bg-warm-white text-obsidian hover:bg-warm-stone transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue cursor-pointer shadow-lg ${
+            className={`inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl font-mono text-xs font-bold uppercase tracking-wider bg-warm-white text-obsidian hover:bg-warm-stone transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-rust cursor-pointer shadow-lg ${
               prefersReducedMotion ? '' : 'hover:-translate-y-0.5'
             }`}
           >
@@ -70,7 +70,7 @@ export const NotFound: React.FC<NotFoundProps> = ({ onReturnHome }) => {
 
         {/* Subtitle / Footer Reference */}
         <div className="pt-8 border-t border-charcoal-border flex items-center justify-center gap-2 text-xs font-mono text-warm-muted">
-          <Compass className="w-3.5 h-3.5 text-accent-blue" />
+          <Compass className="w-3.5 h-3.5 text-accent-rust" />
           <span>NILAY BHAMARE &bull; SOFTWARE DEVELOPER &bull; 2027 PASS-OUT</span>
         </div>
       </div>

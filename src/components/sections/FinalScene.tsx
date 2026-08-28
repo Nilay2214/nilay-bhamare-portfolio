@@ -124,11 +124,11 @@ export const FinalScene: React.FC<FinalSceneProps> = ({ onShowToast }) => {
 
       {/* Cinematic Callout Banner */}
       <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-        <span className="text-xs font-mono text-accent-blue font-bold tracking-widest uppercase block">
-          SOFTWARE DEVELOPER &bull; 2027 PASS-OUT
+        <span className="text-xs font-mono text-accent-rust font-bold tracking-widest uppercase block">
+          still building &bull; software developer &bull; 2027 pass-out
         </span>
         <h3 className="text-3xl sm:text-5xl font-display font-bold text-warm-white tracking-tight uppercase leading-tight">
-          LET'S BUILD SOMETHING WORTH REMEMBERING.
+          LET'S TALK.
         </h3>
         <p className="text-sm sm:text-base text-warm-stone max-w-xl mx-auto leading-relaxed">
           Open to full-time Software Developer positions, Java &amp; Spring Boot backend roles, and internship opportunities for the 2027 pass-out batch.
@@ -151,7 +151,7 @@ export const FinalScene: React.FC<FinalSceneProps> = ({ onShowToast }) => {
             {/* Email Copy Card */}
             <div className="p-4 rounded-xl bg-obsidian border border-charcoal-border flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 overflow-hidden">
-                <div className="p-2 rounded bg-charcoal text-accent-blue shrink-0">
+                <div className="p-2 rounded bg-charcoal text-accent-rust shrink-0">
                   <Mail className="w-4 h-4" />
                 </div>
                 <div className="truncate">
@@ -169,7 +169,7 @@ export const FinalScene: React.FC<FinalSceneProps> = ({ onShowToast }) => {
                 title="Copy Email"
                 className="p-2 rounded-lg bg-charcoal hover:bg-charcoal-hover text-warm-stone hover:text-warm-white transition-colors shrink-0 cursor-pointer"
               >
-                {isCopied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                {isCopied ? <Check className="w-4 h-4 text-accent-rust" /> : <Copy className="w-4 h-4" />}
               </button>
             </div>
 
@@ -188,7 +188,7 @@ export const FinalScene: React.FC<FinalSceneProps> = ({ onShowToast }) => {
                   className="flex items-center justify-between p-3 rounded-lg bg-obsidian hover:bg-charcoal border border-charcoal-border text-xs text-warm-stone hover:text-warm-white transition-colors"
                 >
                   <span className="flex items-center gap-2.5">
-                    <Linkedin className="w-4 h-4 text-accent-blue" />
+                    <Linkedin className="w-4 h-4 text-accent-rust" />
                     LinkedIn &bull; Nilay Bhamare
                   </span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-warm-muted" />
@@ -203,7 +203,7 @@ export const FinalScene: React.FC<FinalSceneProps> = ({ onShowToast }) => {
                   className="flex items-center justify-between p-3 rounded-lg bg-obsidian hover:bg-charcoal border border-charcoal-border text-xs text-warm-stone hover:text-warm-white transition-colors"
                 >
                   <span className="flex items-center gap-2.5">
-                    <Github className="w-4 h-4 text-accent-blue" />
+                    <Github className="w-4 h-4 text-accent-rust" />
                     GitHub &bull; @Nilay2214
                   </span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-warm-muted" />
@@ -218,7 +218,7 @@ export const FinalScene: React.FC<FinalSceneProps> = ({ onShowToast }) => {
                   className="flex items-center justify-between p-3 rounded-lg bg-obsidian hover:bg-charcoal border border-charcoal-border text-xs text-warm-stone hover:text-warm-white transition-colors"
                 >
                   <span className="flex items-center gap-2.5">
-                    <Leetcode className="w-4 h-4 text-accent-amber" />
+                    <Leetcode className="w-4 h-4 text-accent-rust" />
                     LeetCode Profile
                   </span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-warm-muted" />
@@ -234,7 +234,7 @@ export const FinalScene: React.FC<FinalSceneProps> = ({ onShowToast }) => {
                   className="flex items-center justify-between p-3 rounded-lg bg-obsidian hover:bg-charcoal border border-charcoal-border text-xs text-warm-stone hover:text-warm-white transition-colors cursor-pointer"
                 >
                   <span className="flex items-center gap-2.5">
-                    <span className="w-4 h-4 text-accent-blue font-bold text-xs flex items-center justify-center">PDF</span>
+                    <span className="w-4 h-4 text-accent-rust font-bold text-xs flex items-center justify-center">PDF</span>
                     Resume &bull; 2027 Pass-Out
                   </span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-warm-muted" />
@@ -281,7 +281,7 @@ export const FinalScene: React.FC<FinalSceneProps> = ({ onShowToast }) => {
                     placeholder="e.g. Jane Doe"
                     disabled={isSubmitting}
                     className={`w-full px-3.5 py-2.5 rounded-lg bg-obsidian border text-xs sm:text-sm text-warm-white placeholder-warm-muted focus:outline-none transition-colors ${
-                      errors.name ? 'border-rose-500' : 'border-charcoal-border focus:border-accent-blue'
+                      errors.name ? 'border-rose-500' : 'border-charcoal-border focus:border-accent-rust'
                     }`}
                   />
                   {errors.name && (
@@ -305,7 +305,7 @@ export const FinalScene: React.FC<FinalSceneProps> = ({ onShowToast }) => {
                     placeholder="e.g. jane@company.com"
                     disabled={isSubmitting}
                     className={`w-full px-3.5 py-2.5 rounded-lg bg-obsidian border text-xs sm:text-sm text-warm-white placeholder-warm-muted focus:outline-none transition-colors ${
-                      errors.email ? 'border-rose-500' : 'border-charcoal-border focus:border-accent-blue'
+                      errors.email ? 'border-rose-500' : 'border-charcoal-border focus:border-accent-rust'
                     }`}
                   />
                   {errors.email && (
@@ -331,7 +331,7 @@ export const FinalScene: React.FC<FinalSceneProps> = ({ onShowToast }) => {
                   placeholder="e.g. 2027 Software Engineering Role / Discussion"
                   disabled={isSubmitting}
                   className={`w-full px-3.5 py-2.5 rounded-lg bg-obsidian border text-xs sm:text-sm text-warm-white placeholder-warm-muted focus:outline-none transition-colors ${
-                    errors.subject ? 'border-rose-500' : 'border-charcoal-border focus:border-accent-blue'
+                    errors.subject ? 'border-rose-500' : 'border-charcoal-border focus:border-accent-rust'
                   }`}
                 />
                 {errors.subject && (
@@ -356,7 +356,7 @@ export const FinalScene: React.FC<FinalSceneProps> = ({ onShowToast }) => {
                   placeholder="Provide context regarding your team, role, or inquiry..."
                   disabled={isSubmitting}
                   className={`w-full px-3.5 py-2.5 rounded-lg bg-obsidian border text-xs sm:text-sm text-warm-white placeholder-warm-muted focus:outline-none transition-colors resize-none ${
-                    errors.message ? 'border-rose-500' : 'border-charcoal-border focus:border-accent-blue'
+                    errors.message ? 'border-rose-500' : 'border-charcoal-border focus:border-accent-rust'
                   }`}
                 />
                 {errors.message && (

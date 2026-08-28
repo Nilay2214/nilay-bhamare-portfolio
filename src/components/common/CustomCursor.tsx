@@ -49,31 +49,20 @@ export const CustomCursor: React.FC = () => {
   return (
     <div className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden" aria-hidden="true">
       {/* Central Precision Dot */}
-      {!isView && (
-        <div
-          className="fixed w-1.5 h-1.5 rounded-full bg-warm-white -translate-x-1/2 -translate-y-1/2 transition-transform duration-75 ease-out pointer-events-none"
-          style={{ left: `${position.x}px`, top: `${position.y}px` }}
-        />
-      )}
+      <div
+        className="fixed w-1.5 h-1.5 rounded-full bg-warm-white -translate-x-1/2 -translate-y-1/2 transition-transform duration-75 ease-out pointer-events-none"
+        style={{ left: `${position.x}px`, top: `${position.y}px` }}
+      />
 
-      {/* Outer Sleek Ring / VIEW badge */}
-      {isView ? (
-        <div
-          className="fixed -translate-x-1/2 -translate-y-1/2 px-3 py-1 rounded-full bg-accent-rust text-obsidian font-mono text-[10px] font-bold tracking-widest shadow-xl flex items-center justify-center pointer-events-none transition-transform duration-100 ease-out scale-100"
-          style={{ left: `${position.x}px`, top: `${position.y}px` }}
-        >
-          VIEW
-        </div>
-      ) : (
-        <div
-          className={`fixed rounded-full border -translate-x-1/2 -translate-y-1/2 transition-all duration-150 ease-out pointer-events-none ${
-            isPointer
-              ? 'w-10 h-10 border-accent-rust/80 bg-accent-rust/5 scale-110'
-              : 'w-7 h-7 border-warm-stone/40 scale-100 opacity-60'
-          }`}
-          style={{ left: `${position.x}px`, top: `${position.y}px` }}
-        />
-      )}
+      {/* Outer Subtle Ring */}
+      <div
+        className={`fixed rounded-full border -translate-x-1/2 -translate-y-1/2 transition-all duration-150 ease-out pointer-events-none ${
+          isPointer || isView
+            ? 'w-8 h-8 border-accent-rust/70 bg-accent-rust/5 scale-105'
+            : 'w-6 h-6 border-warm-stone/30 scale-100 opacity-50'
+        }`}
+        style={{ left: `${position.x}px`, top: `${position.y}px` }}
+      />
     </div>
   );
 };

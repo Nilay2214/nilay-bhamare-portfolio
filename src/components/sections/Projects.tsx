@@ -62,18 +62,18 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
             {/* Project Header Bar with Quick Stack Metadata & Proof of Work */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 border-b border-charcoal-border">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="px-3 py-1 rounded bg-obsidian border border-charcoal-border text-accent-blue font-mono font-bold text-xs">
-                  PROJECT {project.projectNumber}
+                <span className="font-mono font-bold text-xs text-accent-rust">
+                  0{project.projectNumber} — {project.title}
                 </span>
-                <span className="text-xs font-mono text-warm-muted uppercase">
-                  {project.category} &bull; {project.timeline}
+                <span className="text-xs font-mono text-warm-muted">
+                  &bull; {project.category} &bull; {project.timeline}
                 </span>
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-[10px] font-mono bg-charcoal text-accent-blue border border-charcoal-border">
-                  <ShieldCheck className="w-3 h-3" />
-                  TECHNICAL BREAKDOWN
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono bg-charcoal text-warm-stone border border-charcoal-border">
+                  <ShieldCheck className="w-3 h-3 text-accent-rust" />
+                  CASE STUDY
                 </span>
               </div>
-              <span className="text-xs font-mono text-accent-amber font-semibold">
+              <span className="text-xs font-mono text-accent-rust font-semibold">
                 ROLE: {project.role}
               </span>
             </div>
@@ -96,13 +96,13 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
               </div>
               <div>
                 <span className="text-warm-muted text-[10px] uppercase block">ARCHITECTURE TYPE:</span>
-                <span className="text-accent-blue font-bold">
+                <span className="text-accent-rust font-bold">
                   {project.category === 'Full-Stack' ? 'Spring Boot REST + MySQL' : project.category === 'AI & Backend' ? 'FastAPI RAG + FAISS' : 'React.js Component System'}
                 </span>
               </div>
               <div className="sm:col-span-2 lg:col-span-1">
                 <span className="text-warm-muted text-[10px] uppercase block">KEY OUTCOME:</span>
-                <span className="text-accent-amber font-bold">{project.measurableOutcomes[0]}</span>
+                <span className="text-warm-stone font-bold">{project.measurableOutcomes[0]}</span>
               </div>
             </div>
 
@@ -115,10 +115,10 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
                   playClick();
                   onSelectProject(project);
                 }}
-                className="lg:col-span-7 bg-obsidian rounded-2xl border border-charcoal-border p-6 sm:p-8 space-y-6 cursor-pointer hover:border-accent-blue/50 transition-colors group"
+                className="lg:col-span-7 bg-obsidian rounded-2xl border border-charcoal-border p-6 sm:p-8 space-y-6 cursor-pointer hover:border-accent-rust/50 transition-colors group"
               >
                 <div className="flex items-center justify-between pb-3 border-b border-charcoal-border text-xs font-mono">
-                  <span className="flex items-center gap-2 text-accent-blue font-semibold">
+                  <span className="flex items-center gap-2 text-accent-rust font-semibold">
                     <Layers className="w-4 h-4" />
                     SYSTEM ARCHITECTURE &bull; EXECUTION FLOW
                   </span>
@@ -132,7 +132,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
                   {project.architectureFlow ? (
                     project.architectureFlow.map((step, sIdx) => (
                       <div key={sIdx} className="flex items-start gap-3 text-warm-stone group-hover:text-warm-white transition-colors">
-                        <span className="text-accent-blue font-bold">0{sIdx + 1}.</span>
+                        <span className="text-accent-rust font-bold">0{sIdx + 1}.</span>
                         <span className="leading-relaxed">{step}</span>
                       </div>
                     ))
@@ -143,7 +143,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
 
                 <div className="pt-4 border-t border-charcoal-border flex items-center justify-between text-[11px] font-mono text-warm-muted">
                   <span>REPOSITORY: {project.repoName || 'github.com/Nilay2214'}</span>
-                  <span className="text-accent-blue">1-Click Inspect &rarr;</span>
+                  <span className="text-accent-rust">1-Click Inspect &rarr;</span>
                 </div>
               </div>
 
@@ -151,7 +151,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
               <div className="lg:col-span-5 space-y-4">
                 {/* The Problem */}
                 <div className="p-5 rounded-2xl bg-obsidian border border-charcoal-border space-y-1.5">
-                  <span className="text-xs font-mono text-rose-400 font-bold uppercase block">
+                  <span className="text-xs font-mono text-warm-muted font-bold uppercase block">
                     THE PROBLEM SOLVED:
                   </span>
                   <p className="text-xs sm:text-sm text-warm-stone leading-relaxed">
@@ -161,7 +161,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
 
                 {/* Why This Approach / The Approach */}
                 <div className="p-5 rounded-2xl bg-obsidian border border-charcoal-border space-y-1.5">
-                  <span className="text-xs font-mono text-accent-blue font-bold uppercase block">
+                  <span className="text-xs font-mono text-accent-rust font-bold uppercase block">
                     WHY THIS APPROACH:
                   </span>
                   <p className="text-xs sm:text-sm text-warm-stone leading-relaxed">
@@ -172,7 +172,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
                 {/* Key Challenge Highlight */}
                 {project.keyChallenges.length > 0 && (
                   <div className="p-5 rounded-2xl bg-obsidian border border-charcoal-border space-y-1.5">
-                    <span className="text-xs font-mono text-accent-amber font-bold uppercase block">
+                    <span className="text-xs font-mono text-warm-white font-bold uppercase block">
                       KEY CHALLENGE &amp; SOLUTION:
                     </span>
                     <p className="text-xs text-warm-stone leading-relaxed">
