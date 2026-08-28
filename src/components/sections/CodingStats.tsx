@@ -14,7 +14,7 @@ export const CodingStats: React.FC = () => {
         chapterNumber="05"
         chapterTitle="GRIND"
         title="THE GRIND"
-        subtitle="Problem solving consistency in Java and version-controlled software development."
+        subtitle="Data structures & algorithms, problem solving in Java, and version-controlled software engineering."
       />
 
       <div className="space-y-8">
@@ -93,18 +93,24 @@ export const CodingStats: React.FC = () => {
                 </div>
 
                 {/* Bottom Verification Link */}
-                <div className="pt-4 border-t border-charcoal-border flex items-center justify-between text-xs text-warm-stone font-mono">
-                  <span className="flex items-center gap-1.5 text-accent-blue">
-                    <ShieldCheck className="w-4 h-4" />
-                    Verified Profile Link
+                <div className="pt-4 border-t border-charcoal-border flex items-center justify-between text-xs font-mono">
+                  <span className="flex items-center gap-1.5 text-warm-stone">
+                    <ShieldCheck className={`w-4 h-4 ${isLeetCode ? 'text-accent-amber' : 'text-accent-blue'}`} />
+                    <span>Verified Profile Link</span>
                   </span>
                   <a
                     href={profile.profileUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-warm-white transition-colors underline underline-offset-4"
+                    onClick={playClick}
+                    onMouseEnter={playHover}
+                    className={`font-bold tracking-wide uppercase transition-colors flex items-center gap-1 ${
+                      isLeetCode
+                        ? 'text-accent-amber hover:text-warm-white'
+                        : 'text-accent-blue hover:text-warm-white'
+                    }`}
                   >
-                    View on {profile.platform} &rarr;
+                    {isLeetCode ? 'VIEW LEETCODE →' : 'VIEW GITHUB →'}
                   </a>
                 </div>
               </div>

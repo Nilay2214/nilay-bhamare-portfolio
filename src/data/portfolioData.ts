@@ -102,9 +102,10 @@ export const recruiterSnapshot: RecruiterSnapshot = {
   primaryDatabases: ["MySQL", "PostgreSQL", "MongoDB"],
   coreCompetencies: [
     "RESTful API Development & Integration",
-    "Relational Database Modeling & CRUD Operations",
+    "Relational Database Modeling & MySQL",
     "Component-Based Frontend Architecture",
     "Object-Oriented Programming (OOP)",
+    "Data Structures & Algorithms (DSA)",
     "Git Version Control & Agile Collaboration"
   ],
   quickNote: "2027 IT engineering undergraduate with 6 months internship experience, solid Java/Spring Boot backend skills, and active DSA problem-solving discipline."
