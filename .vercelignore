@@ -24,3 +24,9 @@ capture-*.mjs
 node_modules/
 dist/
 .git/
+
+# Test outputs
+tests/
+playwright.config.ts
+test-results/
+playwright-report/

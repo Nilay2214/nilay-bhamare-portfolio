@@ -1,4 +1,4 @@
-name: CI - Lint, Build & Production Smoke Verification
+name: CI - Lint, Build, Assets & Playwright E2E
 
 on:
   pull_request:
@@ -6,10 +6,14 @@ on:
   push:
     branches: [main]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     steps:
       - name: Checkout repository
@@ -42,3 +46,27 @@ jobs:
           done
           node scripts/verify-production.mjs http://127.0.0.1:4173
           kill $PREVIEW_PID || true
+
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright E2E & Mobile Regression Suite
+        run: npx playwright test
+
+      - name: Upload Playwright report & failure artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-e2e-artifacts
+          path: |
+            playwright-report/
+            test-results/
+            artifacts/portfolio-phase6/e2e-results.json
+          retention-days: 14
