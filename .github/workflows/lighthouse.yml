@@ -4,17 +4,18 @@ on:
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened]
+  workflow_dispatch:
 
 permissions:
   contents: read
-  issues: read
-  pull-requests: read
 
 jobs:
   lighthouse:
-    name: Desktop & Mobile Lighthouse — 5 routes
+    name: Desktop & Mobile Lighthouse — 5 production routes
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    env:
+      LH_BASE_URL: https://nilay-bhamare-portfolio.vercel.app
 
     steps:
       - name: Checkout repository
@@ -32,59 +33,25 @@ jobs:
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Resolve Vercel preview URL
-        id: preview
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const issue_number = context.issue.number;
-            const pattern = /https:\/\/[a-z0-9.-]+\.vercel\.app/gi;
-
-            for (let attempt = 0; attempt < 24; attempt += 1) {
-              const { data: comments } = await github.rest.issues.listComments({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number,
-                per_page: 100,
-              });
-
-              const vercelComments = comments
-                .filter((comment) => /vercel/i.test(comment.user?.login ?? ''))
-                .reverse();
-
-              for (const comment of vercelComments) {
-                const candidates = [...(comment.body ?? '').matchAll(pattern)]
-                  .map((match) => match[0])
-                  .filter((url) => url.includes('nilay-bhamare-portfolio'));
-
-                if (candidates.length > 0) {
-                  core.setOutput('base_url', candidates[0].replace(/\/$/, ''));
-                  return;
-                }
-              }
-
-              await new Promise((resolve) => setTimeout(resolve, 10000));
-            }
-
-            core.setFailed('Vercel preview URL was not found in the pull request comments.');
-
-      - name: Wait for preview deployment to respond
-        env:
-          LH_BASE_URL: ${{ steps.preview.outputs.base_url }}
+      - name: Verify the public production site (not a protected preview)
         run: |
           set -euo pipefail
-          if [ -z "$LH_BASE_URL" ]; then
-            echo "No Vercel preview URL was resolved."
-            exit 1
-          fi
-          for attempt in $(seq 1 60); do
-            if curl --fail --silent "$LH_BASE_URL/" > /dev/null; then
-              echo "Preview is responding: $LH_BASE_URL"
+          for attempt in $(seq 1 12); do
+            RESPONSE="$(curl --silent --show-error --location --output /tmp/portfolio-home.html --write-out '%{http_code}\n%{url_effective}' "$LH_BASE_URL/")" || true
+            HTTP_STATUS="$(printf '%s\n' "$RESPONSE" | sed -n '1p')"
+            FINAL_URL="$(printf '%s\n' "$RESPONSE" | sed -n '2p')"
+
+            if [ "$HTTP_STATUS" = "200" ] && [[ "$FINAL_URL" == "$LH_BASE_URL"* ]] && grep -qi '<title>Nilay Bhamare' /tmp/portfolio-home.html; then
+              echo "Verified public production portfolio: $FINAL_URL"
               exit 0
             fi
+
+            echo "Production site not ready or redirected outside the public domain (HTTP $HTTP_STATUS, final URL: $FINAL_URL). Attempt $attempt/12."
             sleep 5
           done
-          echo "Preview did not become available: $LH_BASE_URL"
+
+          echo "The production URL did not serve the expected public portfolio HTML."
+          cat /tmp/portfolio-home.html
           exit 1
 
       - name: Install pinned Lighthouse CLI
@@ -97,9 +64,8 @@ jobs:
           test -x "$CHROME_PATH"
           echo "path=$CHROME_PATH" >> "$GITHUB_OUTPUT"
 
-      - name: Run 10 Lighthouse audits
+      - name: Run 10 Lighthouse audits against public production
         env:
-          LH_BASE_URL: ${{ steps.preview.outputs.base_url }}
           CHROME_PATH: ${{ steps.chrome.outputs.path }}
         run: node scripts/run-lighthouse.mjs
 
