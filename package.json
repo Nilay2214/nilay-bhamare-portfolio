@@ -8,8 +8,10 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test:e2e": "playwright test",
-    "test:e2e:smoke": "playwright test tests/e2e/routes.spec.ts tests/e2e/case-studies.spec.ts tests/e2e/mobile.spec.ts"
+    "test:e2e": "playwright test --project=chromium",
+    "test:e2e:firefox": "playwright test --project=firefox",
+    "test:e2e:webkit": "playwright test --project=webkit",
+    "test:e2e:smoke": "playwright test --project=chromium tests/e2e/routes.spec.ts tests/e2e/case-studies.spec.ts tests/e2e/mobile.spec.ts"
   },
   "dependencies": {
     "@types/three": "^0.188.0",

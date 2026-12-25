@@ -15,21 +15,13 @@ export default defineConfig({
   reporter: [
     ['list'],
     ['html', { outputFolder: 'playwright-report', open: 'never' }],
-    ['json', { outputFile: 'artifacts/portfolio-phase6/e2e-results.json' }],
+    ['json', { outputFile: 'artifacts/portfolio-phase7/e2e-results.json' }],
   ],
   use: {
     baseURL: 'http://127.0.0.1:4173',
     viewport: { width: 1440, height: 900 },
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
-    launchOptions: {
-      args: [
-        '--enable-webgl',
-        '--ignore-gpu-blocklist',
-        '--use-gl=angle',
-        isCI ? '--use-angle=swiftshader' : '--use-angle=d3d11',
-      ],
-    },
   },
   projects: [
     {
@@ -37,6 +29,28 @@ export default defineConfig({
       use: {
         browserName: 'chromium',
         ...(isCI ? {} : { channel: 'chrome' }),
+        launchOptions: {
+          args: [
+            '--enable-webgl',
+            '--ignore-gpu-blocklist',
+            '--use-gl=angle',
+            isCI ? '--use-angle=swiftshader' : '--use-angle=d3d11',
+          ],
+        },
+      },
+    },
+    {
+      name: 'firefox',
+      testIgnore: /spider-man\.spec\.ts|mobile\.spec\.ts/,
+      use: {
+        browserName: 'firefox',
+      },
+    },
+    {
+      name: 'webkit',
+      testIgnore: /spider-man\.spec\.ts|recruiter-developer-explore\.spec\.ts/,
+      use: {
+        browserName: 'webkit',
       },
     },
   ],
