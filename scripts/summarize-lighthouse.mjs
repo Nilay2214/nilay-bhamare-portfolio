@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 
 const dir = resolve('artifacts/lighthouse');
 if (!existsSync(dir)) {
-  process.stdout.write('No Lighthouse report directory found; skipping summary.\\n');
+  process.stdout.write('No Lighthouse report directory found; skipping summary.\n');
   process.exit(0);
 }
 
@@ -47,7 +47,7 @@ for (const file of files) {
       cells: [...scoreCells, ...metricCells],
     });
   } catch (error) {
-    process.stderr.write(`Could not parse ${file}: ${error.message}\\n`);
+    process.stderr.write(`Could not parse ${file}: ${error.message}\n`);
   }
 }
 
@@ -68,7 +68,7 @@ const summary = [
   '',
   'Full JSON reports are stored alongside this summary in the workflow artifact.',
   '',
-].join('\\n');
+].join('\n');
 
 writeFileSync(resolve(dir, 'SUMMARY.md'), summary);
 process.stdout.write(summary);
