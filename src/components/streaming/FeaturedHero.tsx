@@ -217,9 +217,8 @@ export const FeaturedHero: React.FC<FeaturedHeroProps> = ({ onOpenResume, videoS
         <div className="lg:col-span-5 relative flex items-end justify-center lg:justify-end order-1 lg:order-2">
           <motion.div
             style={prefersReducedMotion ? undefined : { y: portraitY }}
-            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
+            initial={false}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="relative w-full max-w-[300px] sm:max-w-[380px] lg:max-w-[500px] flex items-end justify-center"
           >
             {!imgError ? (
