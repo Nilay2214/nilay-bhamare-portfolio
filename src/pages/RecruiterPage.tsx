@@ -377,7 +377,10 @@ export const RecruiterPage: React.FC<RecruiterPageProps> = ({
                       <img
                         src={campusJobs.previewImages?.[0]?.src || '/images/campusjobs-home.png'}
                         alt={campusJobs.previewImages?.[0]?.alt || 'CampusJobs landing interface'}
+                        width={16}
+                        height={9}
                         loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                       />
                     </div>
