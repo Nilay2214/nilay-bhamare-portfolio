@@ -46,7 +46,7 @@ for (const route of routes) {
     // Lighthouse defaults to mobile emulation. Use the desktop preset for desktop runs.
     if (device === 'desktop') args.push('--preset=desktop');
 
-    process.stdout.write(`\\n[ L H ] ${device.toUpperCase()} ${url}\\n`);
+    process.stdout.write(`\n[ L H ] ${device.toUpperCase()} ${url}\n`);
     const result = spawnSync(lighthouseBin, args, {
       stdio: 'inherit',
       env: process.env,
@@ -55,7 +55,7 @@ for (const route of routes) {
 
     if (result.error || result.status !== 0) {
       failures += 1;
-      process.stderr.write(`Lighthouse failed for ${device} ${url}: ${result.error?.message ?? `exit ${result.status}`}\\n`);
+      process.stderr.write(`Lighthouse failed for ${device} ${url}: ${result.error?.message ?? `exit ${result.status}`}\n`);
     }
   }
 }
@@ -64,4 +64,4 @@ if (failures > 0) {
   throw new Error(`${failures} Lighthouse audit(s) failed to execute. Successful reports remain in artifacts/lighthouse/.`);
 }
 
-process.stdout.write('\\nAll 10 Lighthouse audits completed.\\n');
+process.stdout.write('\nAll 10 Lighthouse audits completed.\n');
