@@ -1,8 +1,9 @@
 import React, { useRef, useState } from 'react';
-import { X, ExternalLink, CheckCircle2, Layers, ShieldCheck, Database, ArrowLeft, Users } from 'lucide-react';
+import { X, ExternalLink, CheckCircle2, Layers, ShieldCheck, Database, ArrowLeft, Users, Wrench } from 'lucide-react';
 import { Github } from '../common/Icons';
 import { ProjectCaseStudy } from '../../types/portfolio';
 import { useModalBehavior } from '../../hooks/useModalBehavior';
+import { CaseStudyArchitecture } from './CaseStudyArchitecture';
 
 interface ProjectDetailOverlayProps {
   project: ProjectCaseStudy | null;
@@ -139,6 +140,22 @@ export const ProjectDetailOverlay: React.FC<ProjectDetailOverlayProps> = ({
             </div>
           </div>
 
+          {/* Problem & Engineering Approach */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="p-5 rounded-xl bg-stream-card border border-stream-border space-y-2">
+              <p className="font-mono font-bold text-xs uppercase tracking-wider text-stream-red">
+                Problem Statement
+              </p>
+              <p className="text-xs sm:text-sm text-stream-muted leading-relaxed">{project.problem}</p>
+            </div>
+            <div className="p-5 rounded-xl bg-stream-card border border-stream-border space-y-2">
+              <p className="font-mono font-bold text-xs uppercase tracking-wider text-stream-text">
+                Implemented Solution
+              </p>
+              <p className="text-xs sm:text-sm text-stream-muted leading-relaxed">{project.approach}</p>
+            </div>
+          </div>
+
           {/* Contribution & Architecture */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div className="p-5 rounded-xl bg-stream-card border border-stream-border space-y-2">
@@ -184,6 +201,27 @@ export const ProjectDetailOverlay: React.FC<ProjectDetailOverlayProps> = ({
               ))}
             </div>
           </div>
+
+          {/* Interactive Architecture & Synthetic Demonstrations */}
+          <CaseStudyArchitecture key={project.id} projectId={project.id} />
+
+          {/* Engineering Challenges & Solutions */}
+          {project.keyChallenges.length > 0 && (
+            <div className="space-y-3">
+              <h3 className="flex items-center gap-2 text-xs font-mono font-bold text-stream-text uppercase tracking-wider">
+                <Wrench className="w-4 h-4 text-stream-red" aria-hidden="true" />
+                <span>Engineering Challenges &amp; Solutions</span>
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {project.keyChallenges.map((item, idx) => (
+                  <div key={idx} className="p-4 rounded-xl bg-stream-card border border-stream-border space-y-2">
+                    <p className="text-xs font-semibold text-stream-text">{item.challenge}</p>
+                    <p className="text-xs text-stream-muted leading-relaxed">{item.solution}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Architecture Flow */}
           <div className="p-5 rounded-xl bg-stream-card border border-stream-border space-y-3">
