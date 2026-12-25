@@ -136,8 +136,8 @@ export const SpiderManScene: React.FC<SpiderManSceneProps> = ({
     const isMobile = w < 768;
 
     if (isMobile) {
-      // Compact safe perch in bottom-right corner on mobile so hero text is never covered
-      return { x: Math.max(44, w - 58), y: Math.max(110, h - 230) };
+      // Compact safe perch in bottom-right corner above SpiderInfoCard so hero text & CTAs stay unobstructed
+      return { x: Math.max(40, w - 42), y: Math.max(110, h - 148) };
     }
 
     if (id === 'spider-hero') {

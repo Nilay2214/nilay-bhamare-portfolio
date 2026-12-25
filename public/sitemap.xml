@@ -2,6 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nilay-bhamare-portfolio.vercel.app/</loc>
-    <lastmod>2026-08-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://nilay-bhamare-portfolio.vercel.app/profiles</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://nilay-bhamare-portfolio.vercel.app/recruiter</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://nilay-bhamare-portfolio.vercel.app/developer</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://nilay-bhamare-portfolio.vercel.app/explore</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
 </urlset>
