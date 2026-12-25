@@ -4,6 +4,8 @@ on:
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -11,11 +13,9 @@ permissions:
 
 jobs:
   lighthouse:
-    name: Desktop & Mobile Lighthouse — 5 production routes
+    name: Desktop & Mobile Lighthouse — 5 built routes
     runs-on: ubuntu-latest
-    timeout-minutes: 25
-    env:
-      LH_BASE_URL: https://nilay-bhamare-portfolio.vercel.app
+    timeout-minutes: 35
 
     steps:
       - name: Checkout repository
@@ -30,29 +30,11 @@ jobs:
       - name: Install project dependencies
         run: npm ci
 
+      - name: Build the exact commit under test
+        run: npm run build
+
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
-
-      - name: Verify the public production site (not a protected preview)
-        run: |
-          set -euo pipefail
-          for attempt in $(seq 1 12); do
-            RESPONSE="$(curl --silent --show-error --location --output /tmp/portfolio-home.html --write-out '%{http_code}\n%{url_effective}' "$LH_BASE_URL/")" || true
-            HTTP_STATUS="$(printf '%s\n' "$RESPONSE" | sed -n '1p')"
-            FINAL_URL="$(printf '%s\n' "$RESPONSE" | sed -n '2p')"
-
-            if [ "$HTTP_STATUS" = "200" ] && [[ "$FINAL_URL" == "$LH_BASE_URL"* ]] && grep -qi '<title>Nilay Bhamare' /tmp/portfolio-home.html; then
-              echo "Verified public production portfolio: $FINAL_URL"
-              exit 0
-            fi
-
-            echo "Production site not ready or redirected outside the public domain (HTTP $HTTP_STATUS, final URL: $FINAL_URL). Attempt $attempt/12."
-            sleep 5
-          done
-
-          echo "The production URL did not serve the expected public portfolio HTML."
-          cat /tmp/portfolio-home.html
-          exit 1
 
       - name: Install pinned Lighthouse CLI
         run: npm install --no-save --package-lock=false lighthouse@13.9.1
@@ -64,10 +46,33 @@ jobs:
           test -x "$CHROME_PATH"
           echo "path=$CHROME_PATH" >> "$GITHUB_OUTPUT"
 
-      - name: Run 10 Lighthouse audits against public production
+      - name: Run 10 Lighthouse audits against the commit's local production build
         env:
           CHROME_PATH: ${{ steps.chrome.outputs.path }}
-        run: node scripts/run-lighthouse.mjs
+        run: |
+          set -euo pipefail
+          ./node_modules/.bin/vite preview --port 4175 --host 127.0.0.1 > /tmp/portfolio-lh-preview.log 2>&1 &
+          PREVIEW_PID=$!
+          cleanup() {
+            kill "$PREVIEW_PID" 2>/dev/null || true
+            wait "$PREVIEW_PID" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4175/ > /dev/null; then
+              echo "Local production build is responding on port 4175."
+              break
+            fi
+            sleep 1
+          done
+
+          if ! curl --fail --silent http://127.0.0.1:4175/ > /dev/null; then
+            cat /tmp/portfolio-lh-preview.log
+            exit 1
+          fi
+
+          LH_BASE_URL=http://127.0.0.1:4175 node scripts/run-lighthouse.mjs
 
       - name: Build Lighthouse score and Core Web Vitals summary
         if: always()
