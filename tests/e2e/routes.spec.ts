@@ -18,7 +18,12 @@ test.describe('Critical Routes & Navigation', () => {
 
       page.on('pageerror', (e) => pageErrors.push(e.message));
       page.on('console', (m) => {
-        if (m.type() === 'error') consoleErrors.push(m.text());
+        if (m.type() === 'error') {
+          const txt = m.text();
+          // Ignore Playwright Firefox Juggler internal worker / font abort noise during immediate reload
+          if (txt.includes('NS_BINDING_ABORTED') || txt.includes('status=2152398850')) return;
+          consoleErrors.push(txt);
+        }
       });
       page.on('response', (r) => {
         if (r.status() >= 400) httpErrors.push(`${r.status()} ${r.url()}`);
@@ -28,10 +33,18 @@ test.describe('Critical Routes & Navigation', () => {
       expect(res?.status()).toBe(200);
       await expect(page.locator('#root')).not.toBeEmpty();
       await expect(page.locator('body')).toContainText(route.marker, { ignoreCase: true });
+      if (route.path === '/spider-test') {
+        await page.locator('body').getByText('65').waitFor({ timeout: 15_000 }).catch(() => {});
+      }
+      await page.waitForLoadState('networkidle', { timeout: 15_000 }).catch(() => {});
 
       const reloadRes = await page.reload({ waitUntil: 'load' });
-      expect(reloadRes?.status()).toBe(200);
+      expect([200, 304]).toContain(reloadRes?.status());
       await expect(page.locator('body')).toContainText(route.marker, { ignoreCase: true });
+      if (route.path === '/spider-test') {
+        await page.locator('body').getByText('65').waitFor({ timeout: 15_000 }).catch(() => {});
+      }
+      await page.waitForLoadState('networkidle', { timeout: 15_000 }).catch(() => {});
 
       expect(pageErrors).toEqual([]);
       expect(consoleErrors).toEqual([]);

@@ -54,10 +54,10 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
 
-      - name: Install Playwright Chromium
-        run: npx playwright install --with-deps chromium
+      - name: Install Playwright Browsers (Chromium, Firefox, WebKit)
+        run: npx playwright install --with-deps chromium firefox webkit
 
-      - name: Run Playwright E2E & Mobile Regression Suite
+      - name: Run Playwright Cross-Browser E2E Suite (Chromium, Firefox, WebKit)
         run: npx playwright test
 
       - name: Upload Playwright report & failure artifacts
@@ -68,5 +68,5 @@ jobs:
           path: |
             playwright-report/
             test-results/
-            artifacts/portfolio-phase6/e2e-results.json
+            artifacts/portfolio-phase7/e2e-results.json
           retention-days: 14
