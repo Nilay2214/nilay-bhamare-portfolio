@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
@@ -51,6 +51,11 @@ export const SpiderManScene: React.FC<SpiderManSceneProps> = ({
   const mountRef = useRef<HTMLDivElement | null>(null);
   const onLandingRef = useRef(onLandingComplete);
   onLandingRef.current = onLandingComplete;
+  const latestPropsRef = useRef({ targetId, targetPose, travelMode });
+  latestPropsRef.current = { targetId, targetPose, travelMode };
+  const [sceneStatus, setSceneStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [sceneLoadProgress, setSceneLoadProgress] = useState(0);
+  const [sceneLoadError, setSceneLoadError] = useState('');
 
   const engineRef = useRef<{
     scene?: THREE.Scene;
@@ -132,7 +137,7 @@ export const SpiderManScene: React.FC<SpiderManSceneProps> = ({
 
     if (isMobile) {
       // Compact safe perch in bottom-right corner on mobile so hero text is never covered
-      return { x: w - 52, y: h - 78 };
+      return { x: Math.max(44, w - 58), y: Math.max(110, h - 230) };
     }
 
     if (id === 'spider-hero') {
@@ -166,11 +171,20 @@ export const SpiderManScene: React.FC<SpiderManSceneProps> = ({
     const camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 100);
     camera.position.set(0, 0, 12.5);
 
-    const renderer = new THREE.WebGLRenderer({
-      alpha: true,
-      antialias: true,
-      powerPreference: 'high-performance',
-    });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: true,
+        powerPreference: 'high-performance',
+      });
+    } catch (error) {
+      setSceneStatus('error');
+      setSceneLoadError(
+        error instanceof Error ? error.message : 'WebGL is unavailable in this browser.'
+      );
+      return;
+    }
     const isMobile = w < 768;
     configureSpiderRenderer(renderer, isMobile, 1.18);
     renderer.setSize(w, h);
@@ -237,7 +251,9 @@ export const SpiderManScene: React.FC<SpiderManSceneProps> = ({
 
     const modelConfig = SPIDER_MODELS.ffh;
 
-    loader.load(modelConfig.url, (gltf) => {
+    loader.load(
+      modelConfig.url,
+      (gltf) => {
       if (disposed) return;
       const model = gltf.scene;
       // Scale for screen-space clarity across wide desktop, laptop, and mobile
@@ -284,7 +300,9 @@ export const SpiderManScene: React.FC<SpiderManSceneProps> = ({
       engineRef.current.actions = actions;
 
       // Initial landing entry
-      const safe = computeSafeScreenTarget(engineRef.current.anchoredTargetId);
+      const latest = latestPropsRef.current;
+      const activeTargetId = engineRef.current.anchoredTargetId || latest.targetId;
+      const safe = computeSafeScreenTarget(activeTargetId);
       const dest = screenToWorld(safe.x, safe.y);
       engineRef.current.anchoredWorld.copy(dest);
       pathRoot.position.set(dest.x, dest.y + 1.8, 0);
@@ -296,10 +314,25 @@ export const SpiderManScene: React.FC<SpiderManSceneProps> = ({
         to: dest.clone(),
         anchor: dest.clone(),
         stageClip: '',
-        endPose: 'Greeting',
+        endPose: latest.targetPose,
       };
 
+      setSceneLoadProgress(100);
+      setSceneStatus('ready');
       onLoaded?.();
+    },
+    (event) => {
+      if (disposed) return;
+      if (event.total > 0) {
+        setSceneLoadProgress(Math.min(99, Math.round((event.loaded / event.total) * 100)));
+      }
+    },
+    (error) => {
+      if (disposed) return;
+      setSceneStatus('error');
+      setSceneLoadError(
+        error instanceof Error ? error.message : 'Could not load the Spider-Man GLB or Draco decoder.'
+      );
     });
 
     const handleResize = () => {
@@ -542,6 +575,7 @@ export const SpiderManScene: React.FC<SpiderManSceneProps> = ({
       window.cancelAnimationFrame(animId);
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('scroll', handleScroll);
+      if (scrollRaf) window.cancelAnimationFrame(scrollRaf);
       studioRig.dispose();
       shadowTex.dispose();
       contactShadow.geometry.dispose();
@@ -555,27 +589,33 @@ export const SpiderManScene: React.FC<SpiderManSceneProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // React to tour / target changes
+  // React to target changes. The page performs the scroll; this scene waits for
+  // that scroll to settle before converting the final screen position to world space.
   useEffect(() => {
     const st = engineRef.current;
     st.anchoredTargetId = targetId;
+    st.pendulum = null;
+    st.flight = null;
+    st.webShooter?.hide();
 
-    const el =
-      document.querySelector(`[data-spider-id="${targetId}"]`) ||
-      document.getElementById(targetId);
-    if (el && travelMode !== 'entry') {
-      el.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
-    }
+    let settleFrame = 0;
+    let timer = 0;
+    let attempts = 0;
+    let stableFrames = 0;
+    let lastTop: number | null = null;
 
-    const timer = window.setTimeout(() => {
+    const beginTravel = () => {
       const safe = computeSafeScreenTarget(targetId);
       const dest = screenToWorld(safe.x, safe.y);
       st.anchoredWorld.copy(dest);
 
+      // If navigation occurs before the model downloads, its initial entry animation
+      // will use this latest target and pose once the GLB finishes loading.
       if (!st.model || !st.pathRoot || !st.isLoaded) return;
 
       if (prefersReducedMotion) {
         st.pendulum = null;
+        st.flight = null;
         st.pathRoot.position.copy(dest);
         st.webShooter?.hide();
         playClip(targetPose, 0.1);
@@ -584,7 +624,6 @@ export const SpiderManScene: React.FC<SpiderManSceneProps> = ({
       }
 
       if (travelMode === 'swing') {
-        st.flight = null;
         const isMob = window.innerWidth < 768;
         const startPos = st.pathRoot.position.clone();
         if (Math.abs(startPos.x - dest.x) < 0.7) {
@@ -602,7 +641,6 @@ export const SpiderManScene: React.FC<SpiderManSceneProps> = ({
         return;
       }
 
-      st.pendulum = null;
       const midX = (st.pathRoot.position.x + dest.x) * 0.5;
       const topY = Math.max(st.pathRoot.position.y, dest.y) + 2.6;
       st.flight = {
@@ -615,19 +653,74 @@ export const SpiderManScene: React.FC<SpiderManSceneProps> = ({
         stageClip: '',
         endPose: targetPose,
       };
-    }, 280);
+    };
 
-    return () => window.clearTimeout(timer);
+    const waitForScrollToSettle = () => {
+      const el =
+        document.querySelector(`[data-spider-id="${targetId}"]`) ||
+        document.getElementById(targetId);
+      if (!el) {
+        beginTravel();
+        return;
+      }
+
+      const top = el.getBoundingClientRect().top;
+      if (lastTop !== null && Math.abs(top - lastTop) < 0.75) stableFrames += 1;
+      else stableFrames = 0;
+      lastTop = top;
+      attempts += 1;
+
+      if (stableFrames >= 2 || attempts >= 90) {
+        beginTravel();
+      } else {
+        settleFrame = window.requestAnimationFrame(waitForScrollToSettle);
+      }
+    };
+
+    timer = window.setTimeout(waitForScrollToSettle, 70);
+    return () => {
+      window.clearTimeout(timer);
+      if (settleFrame) window.cancelAnimationFrame(settleFrame);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [targetId, targetPose, travelMode, prefersReducedMotion]);
 
   if (isMinimized) return null;
 
   return (
-    <div
-      ref={mountRef}
-      className="fixed inset-0 pointer-events-none z-30 overflow-hidden"
-      aria-hidden="true"
-    />
+    <>
+      <div
+        ref={mountRef}
+        className="fixed inset-0 pointer-events-none z-30 overflow-hidden"
+        aria-hidden="true"
+      />
+      {sceneStatus === 'loading' && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-4 left-4 z-40 pointer-events-none rounded-md border border-stream-border bg-stream-surface/90 px-3 py-2 font-mono text-[10px] text-stream-muted shadow-lg"
+        >
+          Loading Spider-Man… {sceneLoadProgress}%
+        </div>
+      )}
+      {sceneStatus === 'error' && (
+        <div
+          role="alert"
+          className="fixed bottom-4 left-4 z-50 max-w-[min(92vw,420px)] rounded-lg border border-stream-red/60 bg-stream-surface px-4 py-3 text-xs text-stream-text shadow-2xl"
+        >
+          <p className="font-semibold text-stream-red">Spider-Man could not load</p>
+          <p className="mt-1 text-stream-muted">
+            {sceneLoadError || 'Check WebGL support and the model/decoder network requests.'}
+          </p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="mt-2 rounded border border-stream-border px-2.5 py-1.5 font-semibold hover:bg-stream-card"
+          >
+            Reload scene
+          </button>
+        </div>
+      )}
+    </>
   );
 };

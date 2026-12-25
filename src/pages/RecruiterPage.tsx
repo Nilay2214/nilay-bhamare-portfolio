@@ -66,9 +66,8 @@ export const RecruiterPage: React.FC<RecruiterPageProps> = ({
   const campusJobs = projects[0];
   const onlineExam = projects[1];
 
-  const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-  };
+  const scrollTo = (id: string) =>
+    window.dispatchEvent(new CustomEvent('spider:navigate-section', { detail: { href: `#${id}` } }));
 
   return (
     <div className="pt-20 sm:pt-24">

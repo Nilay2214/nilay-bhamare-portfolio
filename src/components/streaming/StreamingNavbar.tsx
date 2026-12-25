@@ -87,10 +87,11 @@ export const StreamingNavbar: React.FC<StreamingNavbarProps> = ({
 
   const handleNavClick = (href: string) => {
     setIsMobileMenuOpen(false);
-    onNavigateSection?.(href);
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+    if (onNavigateSection) {
+      onNavigateSection(href);
+    } else {
+      const element = document.querySelector(href);
+      element?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 

@@ -75,7 +75,7 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
       </ErrorBoundary>
 
       <ErrorBoundary fallbackTitle="About Section Error">
-        <div id="spider-about" data-spider-id="spider-about">
+        <div data-spider-id="spider-about">
           <About />
         </div>
       </ErrorBoundary>

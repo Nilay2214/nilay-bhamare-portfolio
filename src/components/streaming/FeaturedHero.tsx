@@ -23,7 +23,7 @@ export const FeaturedHero: React.FC<FeaturedHeroProps> = ({ onOpenResume, videoS
   const handleExplore = (e: React.MouseEvent) => {
     e.preventDefault();
     trackEvent('project_open', { source: 'featured_hero_play' });
-    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+    window.dispatchEvent(new CustomEvent('spider:navigate-section', { detail: { href: '#projects' } }));
   };
 
   return (

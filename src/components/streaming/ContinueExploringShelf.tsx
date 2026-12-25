@@ -26,7 +26,8 @@ export const ContinueExploringShelf: React.FC<ContinueExploringShelfProps> = ({
   onSelectProject,
 }) => {
   const campusJobs = projects[0];
-  const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  const scrollTo = (id: string) =>
+    window.dispatchEvent(new CustomEvent('spider:navigate-section', { detail: { href: `#${id}` } }));
 
   const recruiterCards: QuickCard[] = [
     {
@@ -51,7 +52,7 @@ export const ContinueExploringShelf: React.FC<ContinueExploringShelfProps> = ({
       title: 'Kiran Academy & Zeal College',
       desc: '6-month Full-Stack Java program and B.E. Information Technology (2023–2027).',
       icon: <GraduationCap className="w-4 h-4 text-stream-red" />,
-      action: () => scrollTo('journey'),
+      action: () => scrollTo(profile === 'recruiter' ? 'spider-education' : 'journey'),
     },
     {
       id: 'contact',
@@ -86,7 +87,7 @@ export const ContinueExploringShelf: React.FC<ContinueExploringShelfProps> = ({
       title: 'Java, Spring Boot & MySQL',
       desc: 'Core Java, Spring Security, Hibernate/JPA, REST APIs & React TypeScript.',
       icon: <Terminal className="w-4 h-4 text-stream-red" />,
-      action: () => scrollTo('skills'),
+      action: () => scrollTo('spider-constellation'),
     },
     {
       id: 'resume',
@@ -113,6 +114,7 @@ export const ContinueExploringShelf: React.FC<ContinueExploringShelfProps> = ({
       : 'Quick-jump highlights across projects, backend architecture, experience, and resume.';
 
   return (
+    <div data-spider-id="spider-continue-exploring">
     <ContentShelf
       id="continue-exploring"
       rowLabel="Continue Exploring"
@@ -148,5 +150,6 @@ export const ContinueExploringShelf: React.FC<ContinueExploringShelfProps> = ({
         </button>
       ))}
     </ContentShelf>
+    </div>
   );
 };

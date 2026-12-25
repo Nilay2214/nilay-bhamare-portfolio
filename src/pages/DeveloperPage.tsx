@@ -208,15 +208,15 @@ export const DeveloperPage: React.FC<DeveloperPageProps> = ({
   const activeLayer =
     CAMPUSJOBS_LAYERS.find((l) => l.id === activeLayerId) || CAMPUSJOBS_LAYERS[0];
 
-  const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-  };
+  const scrollTo = (id: string) =>
+    window.dispatchEvent(new CustomEvent('spider:navigate-section', { detail: { href: `#${id}` } }));
 
   return (
     <div className="pt-20 sm:pt-24">
       {/* HERO — ENGINEERING FOCUS */}
       <section
         id="engineering"
+        data-spider-id="spider-engineering"
         className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16 border-b border-stream-border"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -607,7 +607,7 @@ export const DeveloperPage: React.FC<DeveloperPageProps> = ({
       </section>
 
       {/* SECTION C — CODE AND DEVELOPMENT (GITHUB REPOS + CODE SHOWCASE) */}
-      <section id="github" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16 border-b border-stream-border space-y-8">
+      <section id="github" data-spider-id="spider-github" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16 border-b border-stream-border space-y-8">
         <div className="space-y-1.5">
           <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-stream-red font-semibold block">
             Section C &bull; Source Repositories &amp; Implementation
@@ -662,7 +662,7 @@ export const DeveloperPage: React.FC<DeveloperPageProps> = ({
 
       {/* SECTION D — ONLINE EXAMINATION SYSTEM CASE STUDY */}
       {onlineExam && (
-        <section id="projects" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16 border-b border-stream-border">
+        <section id="projects" data-spider-id="spider-projects" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16 border-b border-stream-border">
           <div className="mb-8 space-y-1.5">
             <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-stream-red font-semibold block">
               Section D &bull; Core Java Case Study

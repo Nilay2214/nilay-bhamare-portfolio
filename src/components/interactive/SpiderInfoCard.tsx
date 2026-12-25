@@ -73,6 +73,34 @@ const INFO_CARDS: Record<string, InfoCardContent> = {
     title: 'DEVELOPER JOURNEY',
     description: 'Explore education, technical training and project development.',
   },
+  'spider-continue-exploring': {
+    title: 'CONTINUE EXPLORING',
+    description: 'Jump into projects, engineering details, education and resume highlights.',
+  },
+  'spider-projects': {
+    title: 'PROJECT CASE STUDIES',
+    description: 'Explore CampusJobs and the Online Examination System, including their implementation details.',
+  },
+  'spider-code': {
+    title: 'BEHIND THE CODE',
+    description: 'Inspect selected Java, Spring Boot, SQL and frontend implementation examples.',
+  },
+  'spider-contact': {
+    title: 'LET’S CONNECT',
+    description: 'Reach out about Java backend, Spring Boot or full-stack developer opportunities.',
+  },
+  'spider-about': {
+    title: 'ABOUT NILAY',
+    description: 'A 2027 Information Technology engineering student focused on building practical software.',
+  },
+  'spider-github': {
+    title: 'SOURCE REPOSITORIES',
+    description: 'Explore project repositories and implementation work on GitHub.',
+  },
+  'spider-engineering': {
+    title: 'ENGINEERING OVERVIEW',
+    description: 'Explore the technical architecture, developer terminal and engineering projects.',
+  },
 };
 
 interface SpiderInfoCardProps {

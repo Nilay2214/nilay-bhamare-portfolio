@@ -84,7 +84,11 @@ export const App: React.FC = () => {
   const spiderState =
     spiderReaction && spiderReaction.profile === activeProfile
       ? spiderReaction
-      : { targetId: 'spider-hero', targetPose: 'Idle' as const, travelMode: 'entry' as const };
+      : {
+          targetId: activeProfile === 'developer' ? 'spider-engineering' : 'spider-hero',
+          targetPose: 'Idle' as const,
+          travelMode: 'entry' as const,
+        };
   const [landedTarget, setLandedTarget] = useState<{ profile: ViewerProfile; targetId: string } | null>(null);
   const visibleInfoTargetId =
     landedTarget && landedTarget.profile === activeProfile ? landedTarget.targetId : null;
@@ -101,40 +105,65 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('keydown', handleGlobalKey);
   }, []);
 
-  const triggerSectionSwing = (hashOrHref: string) => {
-    const HASH_TO_SPIDER: Record<string, { id: string; pose: 'Idle' | 'Pointing' | 'Sitting' }> = {
-      '#hero': { id: 'spider-hero', pose: 'Idle' },
-      '#engineering': { id: 'spider-terminal', pose: 'Pointing' },
-      '#skills': { id: activeProfile === 'explore' ? 'spider-tech-marquee' : 'spider-skills', pose: 'Pointing' },
-      '#projects': { id: activeProfile === 'recruiter' ? 'spider-campusjobs' : 'spider-projects', pose: 'Sitting' },
-      '#resume': { id: 'spider-resume', pose: 'Pointing' },
-      '#education': { id: 'spider-education', pose: 'Pointing' },
-      '#terminal': { id: 'spider-terminal', pose: 'Pointing' },
-      '#constellation': { id: 'spider-constellation', pose: 'Pointing' },
-      '#architecture': { id: 'spider-architecture', pose: 'Pointing' },
-      '#originals': { id: 'spider-featured-originals', pose: 'Sitting' },
-      '#continue-exploring': { id: 'spider-featured-originals', pose: 'Sitting' },
-      '#journey': { id: 'spider-journey', pose: 'Pointing' },
-      '#contact': { id: 'spider-contact', pose: 'Idle' },
+  const handleNavigateSection = (hashOrId: string) => {
+    const hash = hashOrId.startsWith('#') ? hashOrId : `#${hashOrId}`;
+    const routeTargets: Record<ViewerProfile, Record<string, { id: string; pose: 'Idle' | 'Pointing' | 'Sitting' }>> = {
+      explore: {
+        '#hero': { id: 'spider-hero', pose: 'Idle' },
+        '#continue-exploring': { id: 'spider-continue-exploring', pose: 'Pointing' },
+        '#projects': { id: 'spider-featured-originals', pose: 'Sitting' },
+        '#skills': { id: 'spider-skills', pose: 'Pointing' },
+        '#journey': { id: 'spider-journey', pose: 'Pointing' },
+        '#contact': { id: 'spider-contact', pose: 'Idle' },
+        '#about': { id: 'spider-about', pose: 'Pointing' },
+        '#code': { id: 'spider-code', pose: 'Pointing' },
+      },
+      recruiter: {
+        '#overview': { id: 'spider-hero', pose: 'Idle' },
+        '#skills': { id: 'spider-skills', pose: 'Pointing' },
+        '#projects': { id: 'spider-projects', pose: 'Sitting' },
+        '#resume': { id: 'spider-resume', pose: 'Pointing' },
+        '#contact': { id: 'spider-contact', pose: 'Idle' },
+        '#spider-education': { id: 'spider-education', pose: 'Pointing' },
+      },
+      developer: {
+        '#engineering': { id: 'spider-engineering', pose: 'Idle' },
+        '#architecture': { id: 'spider-architecture', pose: 'Pointing' },
+        '#projects': { id: 'spider-projects', pose: 'Sitting' },
+        '#github': { id: 'spider-github', pose: 'Pointing' },
+        '#contact': { id: 'spider-contact', pose: 'Idle' },
+        '#terminal': { id: 'spider-terminal', pose: 'Pointing' },
+        '#constellation': { id: 'spider-constellation', pose: 'Pointing' },
+        '#spider-constellation': { id: 'spider-constellation', pose: 'Pointing' },
+        '#code': { id: 'spider-code', pose: 'Pointing' },
+      },
     };
-    const match = HASH_TO_SPIDER[hashOrHref];
+
+    const match = routeTargets[activeProfile][hash];
+    const section =
+      document.querySelector(hash) ||
+      (match ? document.querySelector(`[data-spider-id="${match.id}"]`) : null);
+    section?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+
     if (!match) return;
     setLandedTarget(null);
-    setSpiderReaction({
-      profile: activeProfile,
-      targetId: match.id,
-      targetPose: match.pose,
-      travelMode: 'swing',
-    });
+    setSpiderReaction({ profile: activeProfile, targetId: match.id, targetPose: match.pose, travelMode: 'swing' });
   };
-
-  // Trigger controlled web-swing when user deliberately navigates via section hash links
+  // Keep navbar buttons, quick links and hero actions on one navigation path.
   useEffect(() => {
-    const onHash = () => triggerSectionSwing(window.location.hash);
+    const onHash = () => handleNavigateSection(window.location.hash);
+    const onSectionNavigate = (event: Event) => {
+      const detail = (event as CustomEvent<{ href?: string }>).detail;
+      if (detail?.href) handleNavigateSection(detail.href);
+    };
     window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
+    window.addEventListener('spider:navigate-section', onSectionNavigate);
+    return () => {
+      window.removeEventListener('hashchange', onHash);
+      window.removeEventListener('spider:navigate-section', onSectionNavigate);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeProfile]);
+  }, [activeProfile, prefersReducedMotion]);
 
   const handleSelectProject = (project: ProjectCaseStudy) => {
     setSelectedProject(project);
@@ -190,14 +219,14 @@ export const App: React.FC = () => {
     );
   }
 
-  // Standalone 3D Spider-Kid Rig & Animation Lab (/spider-test)
+  // Standalone Spider-Man 3D Inspection Studio (/spider-test)
   if (resolved.kind === 'route' && resolved.route === '/spider-test') {
     return (
       <ErrorBoundary fallbackTitle="3D Preview Error">
         <Suspense
           fallback={
             <div className="min-h-screen bg-stream-bg text-stream-muted flex items-center justify-center font-mono text-xs">
-              Loading 3D Spider-Kid Lab...
+              Loading Spider-Man Inspection Studio...
             </div>
           }
         >
@@ -243,7 +272,7 @@ export const App: React.FC = () => {
           activeProfile={activeProfile}
           onOpenProfiles={() => navigate('/profiles')}
           onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
-          onNavigateSection={(href) => triggerSectionSwing(href)}
+          onNavigateSection={handleNavigateSection}
         />
 
         <AnimatePresence mode="wait">
