@@ -428,7 +428,7 @@ export const DeveloperPage: React.FC<DeveloperPageProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsFlowPlaying((p) => !p)}
-                  aria-label={isFlowPlaying ? 'Pause architecture packet animation' : 'Play architecture packet animation'}
+                  aria-label={isFlowPlaying ? 'Pause Flow — architecture packet animation' : 'Play Flow — architecture packet animation'}
                   className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-stream-surface hover:bg-stream-card border border-stream-border font-mono text-[10px] text-stream-muted hover:text-stream-text cursor-pointer"
                 >
                   {isFlowPlaying ? <Pause className="w-3 h-3 text-stream-red" aria-hidden="true" /> : <Play className="w-3 h-3 text-stream-red" aria-hidden="true" />}

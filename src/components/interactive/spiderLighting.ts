@@ -51,7 +51,6 @@ export function setupSpiderLighting(
   preset: LightingPreset = 'cinematic'
 ): StudioRig {
   const pmrem = new THREE.PMREMGenerator(renderer);
-  pmrem.compileEquirectangularShader();
   const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environment = envTex;
   scene.environmentIntensity = preset === 'studio' ? 0.8 : 0.62;
