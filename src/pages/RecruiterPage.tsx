@@ -79,7 +79,7 @@ export const RecruiterPage: React.FC<RecruiterPageProps> = ({
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
             className="lg:col-span-7 space-y-5"
