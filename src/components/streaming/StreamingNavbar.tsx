@@ -162,7 +162,7 @@ export const StreamingNavbar: React.FC<StreamingNavbarProps> = ({
               <button
                 type="button"
                 onClick={onOpenCommandPalette}
-                aria-label="Open Command Palette"
+                aria-label="Ctrl+K Command Palette"
                 title="Command Palette (Ctrl+K)"
                 className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-md text-xs font-mono text-stream-muted hover:text-stream-text bg-stream-card hover:bg-stream-card-hover border border-stream-border transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-stream-red"
               >
@@ -174,7 +174,7 @@ export const StreamingNavbar: React.FC<StreamingNavbarProps> = ({
             <button
               type="button"
               onClick={onOpenProfiles}
-              aria-label="Switch viewer profile"
+              aria-label="Switch Profile"
               title="Switch Profile"
               className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-mono text-stream-muted hover:text-stream-text bg-stream-card hover:bg-stream-card-hover border border-stream-border transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-stream-red"
             >

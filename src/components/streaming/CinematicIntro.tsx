@@ -283,7 +283,6 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
                       delay: isActivating ? 0 : idx * 0.08,
                       ease: [0.16, 1, 0.3, 1],
                     }}
-                    aria-label={`${profile.title} — ${profile.label}`}
                     className={`relative h-full text-center px-4 py-5 sm:px-5 sm:py-6 rounded-xl border transition-colors cursor-pointer overflow-hidden flex flex-col items-center justify-center bg-stream-card/85 focus:outline-none focus-visible:ring-2 focus-visible:ring-stream-red group ${
                       isActivating
                         ? 'border-stream-red shadow-[0_0_24px_rgba(229,9,20,0.22)]'

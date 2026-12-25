@@ -14,7 +14,7 @@ export default {
           'card-hover': '#17243A',
           text: '#F7F8FC',
           muted: '#A5B3C7',
-          dim: '#6E829D',
+          dim: '#8397B2',
           red: '#C92135',
           'red-hover': '#F04452',
           blue: '#1260A5',

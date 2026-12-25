@@ -76,4 +76,7 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+  .text-stream-red {
+    color: #F2525E;
+  }
 }
