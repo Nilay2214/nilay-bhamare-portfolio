@@ -1,0 +1,44 @@
+name: CI - Lint, Build & Production Smoke Verification
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies from lockfile
+        run: npm ci
+
+      - name: Run linter
+        run: npm run lint
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Verify routes and critical runtime assets against Vite preview
+        run: |
+          npm run preview -- --port 4173 --host 127.0.0.1 &
+          PREVIEW_PID=$!
+          for i in $(seq 1 20); do
+            if curl -sf http://127.0.0.1:4173/ > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          node scripts/verify-production.mjs http://127.0.0.1:4173
+          kill $PREVIEW_PID || true
