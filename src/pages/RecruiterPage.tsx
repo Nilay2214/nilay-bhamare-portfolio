@@ -217,6 +217,8 @@ export const RecruiterPage: React.FC<RecruiterPageProps> = ({
                 alt="Nilay Bhamare — Java Backend and Full-Stack Developer"
                 width={1060}
                 height={984}
+                fetchPriority="high"
+                decoding="async"
                 className="relative z-10 w-full h-auto max-h-[340px] object-contain object-bottom mx-auto select-none"
                 style={{ filter: 'drop-shadow(0 18px 36px rgba(0, 0, 0, 0.85))' }}
               />
