@@ -570,7 +570,10 @@ export const DeveloperPage: React.FC<DeveloperPageProps> = ({
                       <img
                         src={img.src}
                         alt={img.alt}
+                        width={16}
+                        height={9}
                         loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover object-top"
                       />
                     </div>
