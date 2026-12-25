@@ -43,25 +43,31 @@ for (const route of routes) {
       '--quiet',
     ];
 
-    // Lighthouse defaults to mobile emulation. Use the desktop preset for desktop runs.
     if (device === 'desktop') args.push('--preset=desktop');
 
-    process.stdout.write(`\n[ L H ] ${device.toUpperCase()} ${url}\n`);
-    const result = spawnSync(lighthouseBin, args, {
-      stdio: 'inherit',
-      env: process.env,
-      timeout: 180_000,
-    });
+    let result;
+    for (let attempt = 1; attempt <= 2; attempt += 1) {
+      process.stdout.write(`\\n[ LH ] ${device.toUpperCase()} ${url} (attempt ${attempt}/2)\\n`);
+      result = spawnSync(lighthouseBin, args, {
+        stdio: 'inherit',
+        env: process.env,
+        timeout: 180_000,
+      });
 
-    if (result.error || result.status !== 0) {
-      failures += 1;
-      process.stderr.write(`Lighthouse failed for ${device} ${url}: ${result.error?.message ?? `exit ${result.status}`}\n`);
+      if (!result.error && result.status === 0) break;
+      const reason = result.error?.message ?? `exit ${result.status}`;
+      if (attempt < 2) {
+        process.stderr.write(`Lighthouse failed for ${device} ${url}: ${reason}. Retrying once.\\n`);
+      } else {
+        failures += 1;
+        process.stderr.write(`Lighthouse failed for ${device} ${url} after retry: ${reason}\\n`);
+      }
     }
   }
 }
 
 if (failures > 0) {
-  throw new Error(`${failures} Lighthouse audit(s) failed to execute. Successful reports remain in artifacts/lighthouse/.`);
+  throw new Error(`${failures} Lighthouse audit(s) failed after retry. Successful reports remain in artifacts/lighthouse/.`);
 }
 
-process.stdout.write('\nAll 10 Lighthouse audits completed.\n');
+process.stdout.write('\\nAll 10 production Lighthouse audits completed.\\n');
