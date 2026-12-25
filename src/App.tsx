@@ -11,6 +11,9 @@ import { Toast, ToastType } from './components/ui/Toast';
 import { NotFound } from './components/common/NotFound';
 import { CommandPalette } from './components/interactive/CommandPalette';
 import { SpiderInfoCard } from './components/interactive/SpiderInfoCard';
+import { RecruiterPage } from './pages/RecruiterPage';
+import { DeveloperPage } from './pages/DeveloperPage';
+import { ExplorePage } from './pages/ExplorePage';
 import { ProjectCaseStudy } from './types/portfolio';
 import { ViewerProfile, profileToRoute, routeToProfile } from './types/profile';
 import {
@@ -29,15 +32,6 @@ const ProjectDetailOverlay = lazy(() =>
 );
 const SpiderTestPage = lazy(() =>
   import('./pages/SpiderTestPage').then((m) => ({ default: m.SpiderTestPage }))
-);
-const RecruiterPage = lazy(() =>
-  import('./pages/RecruiterPage').then((m) => ({ default: m.RecruiterPage }))
-);
-const DeveloperPage = lazy(() =>
-  import('./pages/DeveloperPage').then((m) => ({ default: m.DeveloperPage }))
-);
-const ExplorePage = lazy(() =>
-  import('./pages/ExplorePage').then((m) => ({ default: m.ExplorePage }))
 );
 const SpiderManScene = lazy(() =>
   import('./components/interactive/SpiderManScene').then((m) => ({ default: m.SpiderManScene }))
@@ -326,7 +320,6 @@ export const App: React.FC = () => {
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
             className="flex-1 z-10"
           >
-            <Suspense fallback={<div aria-hidden="true" className="min-h-[60vh]" />}>
             {activeProfile === 'recruiter' && (
               <RecruiterPage
                 onOpenResume={() => setIsResumeOpen(true)}
@@ -357,7 +350,6 @@ export const App: React.FC = () => {
                 onShowToast={showToast}
               />
             )}
-            </Suspense>
           </motion.main>
         </AnimatePresence>
 
