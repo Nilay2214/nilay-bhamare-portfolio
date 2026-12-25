@@ -188,7 +188,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
               </motion.p>
 
               <motion.h2
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
                 className="font-display font-extrabold uppercase tracking-tight text-stream-text leading-[0.94] text-[clamp(2.5rem,5.5vw,4.75rem)]"
@@ -248,7 +248,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
         {/* SCENE B — COMPACT STREAMING-STYLE PROFILE SELECTION */}
         {scene === 'profiles' && (
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-10 flex-1 max-w-4xl w-full mx-auto px-4 sm:px-8 py-8 flex flex-col justify-center"

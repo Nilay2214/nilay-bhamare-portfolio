@@ -43,6 +43,8 @@ export const ProjectPosterCard: React.FC<ProjectPosterCardProps> = ({
           <img
             src={mainPreview.src}
             alt={mainPreview.alt}
+            width={16}
+            height={9}
             loading="lazy"
             decoding="async"
             className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"

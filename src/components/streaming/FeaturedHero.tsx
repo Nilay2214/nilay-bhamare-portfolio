@@ -47,22 +47,19 @@ export const FeaturedHero: React.FC<FeaturedHeroProps> = ({ onOpenResume, videoS
         </video>
       )}
 
-      {/* Subtle Animated Featured-Project Backdrop (CampusJobs preview at low atmospheric opacity) */}
-      {!prefersReducedMotion && (
-        <motion.div
-          initial={{ opacity: 0, scale: 1.06 }}
-          animate={{ opacity: 0.055, scale: 1 }}
-          transition={{ duration: 1.6, ease: 'easeOut' }}
-          className="absolute inset-0 pointer-events-none z-0 overflow-hidden"
-          aria-hidden="true"
-        >
-          <img
-            src="/images/campusjobs-home.png"
-            alt=""
-            className="w-full h-full object-cover object-top grayscale contrast-125"
-          />
-        </motion.div>
-      )}
+      {/* Atmospheric project glow without a full-viewport raster image competing with the hero text. */}
+      <div
+        className="absolute inset-0 pointer-events-none z-0 overflow-hidden"
+        aria-hidden="true"
+      >
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 58% 72% at 74% 34%, rgba(201, 33, 53, 0.12) 0%, rgba(16, 27, 45, 0.22) 42%, transparent 74%)',
+          }}
+        />
+      </div>
 
       {/* Cinematic Atmospheric Backdrop & Studio Spotlight */}
       <div className="absolute inset-0 pointer-events-none z-0" aria-hidden="true">
@@ -99,7 +96,7 @@ export const FeaturedHero: React.FC<FeaturedHeroProps> = ({ onOpenResume, videoS
           {/* Staggered Identity & Role */}
           <div className="space-y-2">
             <motion.h1
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
               className="font-display font-extrabold tracking-tight text-stream-text uppercase leading-[0.96] text-[clamp(2.4rem,5.4vw,4.75rem)]"
@@ -220,9 +217,8 @@ export const FeaturedHero: React.FC<FeaturedHeroProps> = ({ onOpenResume, videoS
         <div className="lg:col-span-5 relative flex items-end justify-center lg:justify-end order-1 lg:order-2">
           <motion.div
             style={prefersReducedMotion ? undefined : { y: portraitY }}
-            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
+            initial={false}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="relative w-full max-w-[300px] sm:max-w-[380px] lg:max-w-[500px] flex items-end justify-center"
           >
             {!imgError ? (

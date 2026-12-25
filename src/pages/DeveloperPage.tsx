@@ -221,7 +221,7 @@ export const DeveloperPage: React.FC<DeveloperPageProps> = ({
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
             className="lg:col-span-8 space-y-5"
@@ -570,7 +570,10 @@ export const DeveloperPage: React.FC<DeveloperPageProps> = ({
                       <img
                         src={img.src}
                         alt={img.alt}
+                        width={16}
+                        height={9}
                         loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover object-top"
                       />
                     </div>

@@ -1,0 +1,88 @@
+name: Lighthouse Performance & Accessibility Audit
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    name: Desktop & Mobile Lighthouse — 5 built routes
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install project dependencies
+        run: npm ci
+
+      - name: Build the exact commit under test
+        run: npm run build
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Install pinned Lighthouse CLI
+        run: npm install --no-save --package-lock=false lighthouse@13.9.1
+
+      - name: Resolve Chromium executable
+        id: chrome
+        run: |
+          CHROME_PATH="$(node -e "const { chromium } = require('playwright'); process.stdout.write(chromium.executablePath());")"
+          test -x "$CHROME_PATH"
+          echo "path=$CHROME_PATH" >> "$GITHUB_OUTPUT"
+
+      - name: Run 10 Lighthouse audits against the commit's local production build
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.path }}
+        run: |
+          set -euo pipefail
+          ./node_modules/.bin/vite preview --port 4175 --host 127.0.0.1 > /tmp/portfolio-lh-preview.log 2>&1 &
+          PREVIEW_PID=$!
+          cleanup() {
+            kill "$PREVIEW_PID" 2>/dev/null || true
+            wait "$PREVIEW_PID" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4175/ > /dev/null; then
+              echo "Local production build is responding on port 4175."
+              break
+            fi
+            sleep 1
+          done
+
+          if ! curl --fail --silent http://127.0.0.1:4175/ > /dev/null; then
+            cat /tmp/portfolio-lh-preview.log
+            exit 1
+          fi
+
+          LH_BASE_URL=http://127.0.0.1:4175 node scripts/run-lighthouse.mjs
+
+      - name: Build Lighthouse score and Core Web Vitals summary
+        if: always()
+        run: node scripts/summarize-lighthouse.mjs
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-performance-accessibility
+          path: artifacts/lighthouse/
+          if-no-files-found: warn
+          retention-days: 14

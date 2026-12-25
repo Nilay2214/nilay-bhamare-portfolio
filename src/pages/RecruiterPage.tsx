@@ -79,7 +79,7 @@ export const RecruiterPage: React.FC<RecruiterPageProps> = ({
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
             className="lg:col-span-7 space-y-5"
@@ -217,6 +217,8 @@ export const RecruiterPage: React.FC<RecruiterPageProps> = ({
                 alt="Nilay Bhamare — Java Backend and Full-Stack Developer"
                 width={1060}
                 height={984}
+                fetchPriority="high"
+                decoding="async"
                 className="relative z-10 w-full h-auto max-h-[340px] object-contain object-bottom mx-auto select-none"
                 style={{ filter: 'drop-shadow(0 18px 36px rgba(0, 0, 0, 0.85))' }}
               />
@@ -377,7 +379,10 @@ export const RecruiterPage: React.FC<RecruiterPageProps> = ({
                       <img
                         src={campusJobs.previewImages?.[0]?.src || '/images/campusjobs-home.png'}
                         alt={campusJobs.previewImages?.[0]?.alt || 'CampusJobs landing interface'}
+                        width={16}
+                        height={9}
                         loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                       />
                     </div>
