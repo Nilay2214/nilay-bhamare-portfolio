@@ -96,7 +96,6 @@ export const App: React.FC = () => {
         const canvas = document.createElement('canvas');
         const context = canvas.getContext('webgl2');
         if (!context) return;
-        context.getExtension('WEBGL_lose_context')?.loseContext();
         setCanMountSpiderScene(true);
       } catch {
         // Keep the static portfolio experience when WebGL2 is unavailable.
