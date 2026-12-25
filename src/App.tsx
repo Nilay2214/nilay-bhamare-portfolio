@@ -11,9 +11,6 @@ import { Toast, ToastType } from './components/ui/Toast';
 import { NotFound } from './components/common/NotFound';
 import { CommandPalette } from './components/interactive/CommandPalette';
 import { SpiderInfoCard } from './components/interactive/SpiderInfoCard';
-import { RecruiterPage } from './pages/RecruiterPage';
-import { DeveloperPage } from './pages/DeveloperPage';
-import { ExplorePage } from './pages/ExplorePage';
 import { ProjectCaseStudy } from './types/portfolio';
 import { ViewerProfile, profileToRoute, routeToProfile } from './types/profile';
 import {
@@ -32,6 +29,15 @@ const ProjectDetailOverlay = lazy(() =>
 );
 const SpiderTestPage = lazy(() =>
   import('./pages/SpiderTestPage').then((m) => ({ default: m.SpiderTestPage }))
+);
+const RecruiterPage = lazy(() =>
+  import('./pages/RecruiterPage').then((m) => ({ default: m.RecruiterPage }))
+);
+const DeveloperPage = lazy(() =>
+  import('./pages/DeveloperPage').then((m) => ({ default: m.DeveloperPage }))
+);
+const ExplorePage = lazy(() =>
+  import('./pages/ExplorePage').then((m) => ({ default: m.ExplorePage }))
 );
 const SpiderManScene = lazy(() =>
   import('./components/interactive/SpiderManScene').then((m) => ({ default: m.SpiderManScene }))
@@ -71,6 +77,42 @@ export const App: React.FC = () => {
     message: '',
     type: 'info',
   });
+  const [canMountSpiderScene, setCanMountSpiderScene] = useState(false);
+
+  // Let the first screen paint before importing the Three.js scene. If WebGL2 is
+  // unavailable, keep the complete 2D portfolio usable without a renderer error.
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+
+    let attempted = false;
+    let timeoutId: number | undefined;
+
+    const tryEnableSpiderScene = () => {
+      if (attempted) return;
+      attempted = true;
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+
+      try {
+        const canvas = document.createElement('canvas');
+        const context = canvas.getContext('webgl2');
+        if (!context) return;
+        context.getExtension('WEBGL_lose_context')?.loseContext();
+        setCanMountSpiderScene(true);
+      } catch {
+        // Keep the static portfolio experience when WebGL2 is unavailable.
+      }
+    };
+
+    timeoutId = window.setTimeout(tryEnableSpiderScene, 3500);
+    window.addEventListener('pointerdown', tryEnableSpiderScene, { once: true, passive: true });
+    window.addEventListener('keydown', tryEnableSpiderScene, { once: true });
+
+    return () => {
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+      window.removeEventListener('pointerdown', tryEnableSpiderScene);
+      window.removeEventListener('keydown', tryEnableSpiderScene);
+    };
+  }, [prefersReducedMotion]);
 
   const currentRoute = resolved.kind === 'route' ? resolved.route : profileToRoute(getSavedProfile());
   const activeProfile: ViewerProfile = routeToProfile(currentRoute) ?? getSavedProfile();
@@ -279,12 +321,13 @@ export const App: React.FC = () => {
           <motion.main
             key={activeProfile}
             id="main-content"
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
             className="flex-1 z-10"
           >
+            <Suspense fallback={<div aria-hidden="true" className="min-h-[60vh]" />}>
             {activeProfile === 'recruiter' && (
               <RecruiterPage
                 onOpenResume={() => setIsResumeOpen(true)}
@@ -315,6 +358,7 @@ export const App: React.FC = () => {
                 onShowToast={showToast}
               />
             )}
+            </Suspense>
           </motion.main>
         </AnimatePresence>
 
@@ -332,14 +376,16 @@ export const App: React.FC = () => {
             onClose={() => setSelectedProject(null)}
           />
 
-          <SpiderManScene
-            targetId={spiderState.targetId}
-            targetPose={spiderState.targetPose}
-            travelMode={spiderState.travelMode}
-            isMinimized={false}
-            isPaused={prefersReducedMotion}
-            onLandingComplete={(tid) => setLandedTarget({ profile: activeProfile, targetId: tid })}
-          />
+          {canMountSpiderScene && (
+            <SpiderManScene
+              targetId={spiderState.targetId}
+              targetPose={spiderState.targetPose}
+              travelMode={spiderState.travelMode}
+              isMinimized={false}
+              isPaused={prefersReducedMotion}
+              onLandingComplete={(tid) => setLandedTarget({ profile: activeProfile, targetId: tid })}
+            />
+          )}
         </Suspense>
 
         <SpiderInfoCard
