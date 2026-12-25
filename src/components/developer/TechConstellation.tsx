@@ -122,7 +122,7 @@ export const TechConstellation: React.FC = () => {
               </div>
 
               <div className="flex flex-wrap gap-2">
-                {groupNodes.map((node, idx) => {
+                {groupNodes.map((node) => {
                   const isSelected = node.id === selected.id;
                   const isConnected = selected.connectedTo.includes(node.id);
                   return (
@@ -130,17 +130,10 @@ export const TechConstellation: React.FC = () => {
                       key={node.id}
                       type="button"
                       onClick={() => setSelectedId(node.id)}
-                      animate={
-                        prefersReducedMotion
-                          ? undefined
-                          : { y: [0, idx % 2 === 0 ? -2.5 : 2.5, 0] }
-                      }
-                      transition={
-                        prefersReducedMotion
-                          ? undefined
-                          : { duration: 3.4 + idx * 0.4, repeat: Infinity, ease: 'easeInOut' }
-                      }
-                      className={`px-3 py-1.5 rounded-lg text-xs font-mono border transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-stream-red ${
+                      whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+                      whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
+                      transition={{ duration: 0.18, ease: 'easeOut' }}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-stream-red ${
                         isSelected
                           ? 'bg-stream-red text-stream-text border-stream-red shadow-[0_0_16px_rgba(229,9,20,0.3)] font-semibold'
                           : isConnected
