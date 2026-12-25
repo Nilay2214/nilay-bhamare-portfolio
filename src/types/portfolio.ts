@@ -1,4 +1,4 @@
-export type ProjectCategory = 'Full-Stack' | 'AI & Backend' | 'Frontend & Tools' | 'All';
+export type ProjectCategory = 'All' | 'Full-Stack' | 'Core Java';
 
 export interface SocialLinks {
   github: string;
@@ -9,31 +9,23 @@ export interface SocialLinks {
   resumeUrl: string;
 }
 
-export interface SecondaryImageSlot {
-  src: string;
-  enabled: boolean;
-  alt?: string;
-}
-
 export interface ImageConfig {
   hero: string;
-  secondary: SecondaryImageSlot;
 }
 
 export interface PersonalInfo {
   name: string;
   preferredName?: string;
   role: string;
-  rolePills: string[];
-  tagline: string;
-  statementWords: string[];
-  storyHeadline: string;
+  headlinePrimary: string;
+  headlineSecondary: string;
+  supportingCopy: string;
   bio: string[];
+  principles: string[];
   location: string;
   email: string;
   phone: string;
   availability: string;
-  statusBadge: string;
   graduationYear: string;
   degreeSummary: string;
   social: SocialLinks;
@@ -41,9 +33,8 @@ export interface PersonalInfo {
   resumeDownloadName: string;
   currentlyBuilding: string;
   currentlyLearning: string;
-  currentFocus?: string;
-  careerGoal: string;
-  careerTarget?: string;
+  currentFocus: string;
+  careerTarget: string;
 }
 
 export interface RecruiterSnapshot {
@@ -57,48 +48,48 @@ export interface RecruiterSnapshot {
   primaryLanguages: string[];
   primaryFrameworks: string[];
   primaryDatabases: string[];
-  coreCompetencies: string[];
   quickNote: string;
+}
+
+export interface ProjectWorkflow {
+  actor: string;
+  capabilities: string[];
+}
+
+export interface ProjectPreviewImage {
+  src: string;
+  alt: string;
+  label: string;
 }
 
 export interface ProjectCaseStudy {
   id: string;
   projectNumber: string;
   title: string;
+  subtitle: string;
   tagline: string;
-  category: 'Full-Stack' | 'AI & Backend' | 'Frontend & Tools';
+  category: 'Full-Stack' | 'Core Java';
   featured: boolean;
   role: string;
   timeline: string;
   liveUrl?: string;
-  githubUrl?: string;
-  repoName?: string;
-  isConceptualVisual?: boolean;
+  githubUrl: string;
+  repoName: string;
+  previewImages?: ProjectPreviewImage[];
   technologies: string[];
   problem: string;
   approach: string;
-  whyApproach?: string;
-  engineeringChallenge?: string;
+  myContribution: string;
   architectureDescription: string;
-  architectureFlow?: string[];
+  architectureFlow: string[];
+  workflows: ProjectWorkflow[];
   keyChallenges: { challenge: string; solution: string }[];
-  measurableOutcomes: string[];
   keyLearnings: string[];
-  codeHighlight?: {
-    language: string;
-    title: string;
-    description: string;
-    code: string;
-  };
 }
 
 export interface SkillItem {
   name: string;
-  level?: 'Proficient' | 'Familiar' | 'Working Knowledge';
-  usageContext?: string;
-  isPrimary?: boolean;
-  subConcepts?: string[];
-  usedIn?: string;
+  context: string;
 }
 
 export interface SkillCategory {
@@ -113,11 +104,10 @@ export interface WorkExperienceItem {
   role: string;
   company: string;
   location: string;
-  type: 'Full-time' | 'Internship' | 'Project / Academic' | 'Freelance';
+  type: 'Training & Project Program' | 'Internship' | 'Full-time';
   period: string;
   description: string[];
   technologies: string[];
-  verified: boolean;
 }
 
 export interface EducationItem {
@@ -132,7 +122,7 @@ export interface EducationItem {
 }
 
 export interface CodingProfileStats {
-  platform: 'LeetCode' | 'GitHub' | 'HackerRank' | 'GeeksforGeeks';
+  platform: 'LeetCode' | 'GitHub';
   handle: string;
   profileUrl: string;
   verifiedDetails: string;
@@ -144,12 +134,4 @@ export interface CertificationItem {
   title: string;
   issuer: string;
   skills: string[];
-}
-
-export interface AchievementItem {
-  id: string;
-  title: string;
-  issuer: string;
-  description: string;
-  highlightBadge?: string;
 }

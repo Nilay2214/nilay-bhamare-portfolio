@@ -7,6 +7,8 @@
 
 export type AnalyticsEventName =
   | 'resume_click'
+  | 'resume_download'
+  | 'resume_open_tab'
   | 'github_click'
   | 'linkedin_click'
   | 'leetcode_click'

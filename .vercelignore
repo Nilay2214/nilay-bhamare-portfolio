@@ -1,0 +1,26 @@
+# Blender & 3D source backups
+*.blend
+*.blend1
+*.fbx
+*.obj
+*.zip
+
+# Development documentation & notes
+docs/
+README.md
+
+# Local verification scripts, recordings & screenshots
+artifacts/
+verify-*.mjs
+capture-*.mjs
+*.webm
+*.mp4
+
+# Local environment & secrets
+.env
+.env.*
+
+# Build & VCS artifacts
+node_modules/
+dist/
+.git/

@@ -1,205 +1,342 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { SkipToContent } from './components/common/SkipToContent';
-import { CustomCursor } from './components/common/CustomCursor';
 import { ScrollProgress } from './components/common/ScrollProgress';
-import { OpeningScene } from './components/interactive/OpeningScene';
-import { SoundProvider } from './context/SoundContext';
-import { RecruiterProvider } from './context/RecruiterContext';
 import { CanvasBackground } from './components/layout/CanvasBackground';
-import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
-import { Hero } from './components/sections/Hero';
-import { About } from './components/sections/About';
-import { SkillsMatrix } from './components/sections/SkillsMatrix';
-import { Projects } from './components/sections/Projects';
-import { BehindTheCode } from './components/sections/BehindTheCode';
-import { CodingStats } from './components/sections/CodingStats';
-import { Experience } from './components/sections/Experience';
-import { FinalScene } from './components/sections/FinalScene';
+import { StreamingNavbar } from './components/streaming/StreamingNavbar';
+import { CinematicIntro } from './components/streaming/CinematicIntro';
 import { Toast, ToastType } from './components/ui/Toast';
 import { NotFound } from './components/common/NotFound';
+import { CommandPalette } from './components/interactive/CommandPalette';
+import { SpiderInfoCard } from './components/interactive/SpiderInfoCard';
+import { RecruiterPage } from './pages/RecruiterPage';
+import { DeveloperPage } from './pages/DeveloperPage';
+import { ExplorePage } from './pages/ExplorePage';
 import { ProjectCaseStudy } from './types/portfolio';
-import { projects } from './data/portfolioData';
+import { ViewerProfile, profileToRoute, routeToProfile } from './types/profile';
+import {
+  useAppRoute,
+  getSavedProfile,
+  hasSeenIntro,
+  markIntroSeen,
+} from './hooks/useAppRoute';
+import { useReducedMotion } from './hooks/useReducedMotion';
 
-// Code-split interactive modals to reduce initial critical JS payload
-const RecruiterFastTrack = lazy(() =>
-  import('./components/sections/RecruiterFastTrack').then((m) => ({ default: m.RecruiterFastTrack }))
-);
-const TerminalModal = lazy(() =>
-  import('./components/interactive/TerminalModal').then((m) => ({ default: m.TerminalModal }))
-);
 const ResumeViewerModal = lazy(() =>
   import('./components/interactive/ResumeViewerModal').then((m) => ({ default: m.ResumeViewerModal }))
 );
-const ProjectDetailModal = lazy(() =>
-  import('./components/sections/ProjectDetailModal').then((m) => ({ default: m.ProjectDetailModal }))
+const ProjectDetailOverlay = lazy(() =>
+  import('./components/streaming/ProjectDetailOverlay').then((m) => ({ default: m.ProjectDetailOverlay }))
+);
+const SpiderTestPage = lazy(() =>
+  import('./pages/SpiderTestPage').then((m) => ({ default: m.SpiderTestPage }))
+);
+const SpiderManScene = lazy(() =>
+  import('./components/interactive/SpiderManScene').then((m) => ({ default: m.SpiderManScene }))
 );
 
-const isCustomPath = (): boolean => {
-  if (typeof window === 'undefined') return false;
-  const path = window.location.pathname;
-  return path !== '/' && path !== '' && path !== '/index.html';
+const ROUTE_SEO: Record<string, { title: string; description: string; path: string }> = {
+  '/profiles': {
+    title: "Select Profile | Nilay Originals — Nilay Bhamare",
+    description: "Choose your viewing experience: Recruiter Overview, Developer Engineering Deep Dive, or Complete Portfolio.",
+    path: '/profiles',
+  },
+  '/recruiter': {
+    title: "Recruiter Overview | Nilay Bhamare — Java Backend & Full Stack Developer",
+    description: "Recruiter-focused overview of Nilay Bhamare (B.E. IT 2027): Java, Spring Boot, Spring Security, React, MySQL, CampusJobs, and direct PDF resume.",
+    path: '/recruiter',
+  },
+  '/developer': {
+    title: "Developer Engineering | Nilay Bhamare — Systems & Architecture",
+    description: "Interactive engineering deep dive into CampusJobs Spring Boot + JWT architecture, Core Java JDBC DAO patterns, and backend system design by Nilay Bhamare.",
+    path: '/developer',
+  },
+  '/explore': {
+    title: "Nilay Bhamare | Software Developer — Java, Spring Boot & React",
+    description: "Complete Nilay Originals portfolio: featured projects, Java & Spring Boot stack, engineering journey, source code showcase, and contact.",
+    path: '/explore',
+  },
 };
 
 export const App: React.FC = () => {
-  // 404 Route state
-  const [isNotFound, setIsNotFound] = useState<boolean>(isCustomPath);
-
-  // Modal states
-  const [isTerminalOpen, setIsTerminalOpen] = useState<boolean>(false);
+  const { resolved, navigate, navigateToProfile } = useAppRoute();
+  const prefersReducedMotion = useReducedMotion();
   const [isResumeOpen, setIsResumeOpen] = useState<boolean>(false);
+  const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState<boolean>(false);
   const [selectedProject, setSelectedProject] = useState<ProjectCaseStudy | null>(null);
-  const [isOpeningDone, setIsOpeningDone] = useState<boolean>(false);
-
-  useEffect(() => {
-    const handlePopState = () => {
-      setIsNotFound(isCustomPath());
-    };
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
-
-  // Toast state
   const [toast, setToast] = useState<{ isOpen: boolean; message: string; type: ToastType }>({
     isOpen: false,
     message: '',
     type: 'info',
   });
 
+  const currentRoute = resolved.kind === 'route' ? resolved.route : profileToRoute(getSavedProfile());
+  const activeProfile: ViewerProfile = routeToProfile(currentRoute) ?? getSavedProfile();
+  const [spiderReaction, setSpiderReaction] = useState<{
+    profile: ViewerProfile;
+    targetId: string;
+    targetPose: 'Idle' | 'Greeting' | 'Pointing' | 'Sitting' | 'Landing';
+    travelMode: 'entry' | 'swing' | 'jump';
+  } | null>(null);
+
+  const spiderState =
+    spiderReaction && spiderReaction.profile === activeProfile
+      ? spiderReaction
+      : { targetId: 'spider-hero', targetPose: 'Idle' as const, travelMode: 'entry' as const };
+  const [landedTarget, setLandedTarget] = useState<{ profile: ViewerProfile; targetId: string } | null>(null);
+  const visibleInfoTargetId =
+    landedTarget && landedTarget.profile === activeProfile ? landedTarget.targetId : null;
+
+  // Global Ctrl+K / Cmd+K shortcut for Command Palette
+  useEffect(() => {
+    const handleGlobalKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsCommandPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleGlobalKey);
+    return () => window.removeEventListener('keydown', handleGlobalKey);
+  }, []);
+
+  const triggerSectionSwing = (hashOrHref: string) => {
+    const HASH_TO_SPIDER: Record<string, { id: string; pose: 'Idle' | 'Pointing' | 'Sitting' }> = {
+      '#hero': { id: 'spider-hero', pose: 'Idle' },
+      '#engineering': { id: 'spider-terminal', pose: 'Pointing' },
+      '#skills': { id: activeProfile === 'explore' ? 'spider-tech-marquee' : 'spider-skills', pose: 'Pointing' },
+      '#projects': { id: activeProfile === 'recruiter' ? 'spider-campusjobs' : 'spider-projects', pose: 'Sitting' },
+      '#resume': { id: 'spider-resume', pose: 'Pointing' },
+      '#education': { id: 'spider-education', pose: 'Pointing' },
+      '#terminal': { id: 'spider-terminal', pose: 'Pointing' },
+      '#constellation': { id: 'spider-constellation', pose: 'Pointing' },
+      '#architecture': { id: 'spider-architecture', pose: 'Pointing' },
+      '#originals': { id: 'spider-featured-originals', pose: 'Sitting' },
+      '#continue-exploring': { id: 'spider-featured-originals', pose: 'Sitting' },
+      '#journey': { id: 'spider-journey', pose: 'Pointing' },
+      '#contact': { id: 'spider-contact', pose: 'Idle' },
+    };
+    const match = HASH_TO_SPIDER[hashOrHref];
+    if (!match) return;
+    setLandedTarget(null);
+    setSpiderReaction({
+      profile: activeProfile,
+      targetId: match.id,
+      targetPose: match.pose,
+      travelMode: 'swing',
+    });
+  };
+
+  // Trigger controlled web-swing when user deliberately navigates via section hash links
+  useEffect(() => {
+    const onHash = () => triggerSectionSwing(window.location.hash);
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeProfile]);
+
+  const handleSelectProject = (project: ProjectCaseStudy) => {
+    setSelectedProject(project);
+    setLandedTarget(null);
+    const isCampus = project.id === 'campusjobs';
+    const targetId =
+      activeProfile === 'recruiter'
+        ? isCampus
+          ? 'spider-campusjobs'
+          : 'spider-online-exam'
+        : activeProfile === 'developer'
+        ? 'spider-architecture'
+        : 'spider-featured-originals';
+    setSpiderReaction({
+      profile: activeProfile,
+      targetId,
+      targetPose: 'Sitting',
+      travelMode: 'swing',
+    });
+  };
+
   const showToast = (message: string, type: ToastType = 'info') => {
     setToast({ isOpen: true, message, type });
   };
 
-  const handleSelectProjectId = (projectId: string) => {
-    const proj = projects.find((p) => p.id === projectId);
-    if (proj) {
-      setSelectedProject(proj);
+  // If visiting `/` after intro has already been seen in this session, redirect to saved profile route
+  useEffect(() => {
+    if (resolved.kind === 'root' && hasSeenIntro()) {
+      navigate(profileToRoute(getSavedProfile()), { replace: true });
     }
-  };
+  }, [resolved.kind, navigate]);
 
-  if (isNotFound) {
+  // Update route-specific title, meta description, and canonical URL
+  useEffect(() => {
+    if (resolved.kind !== 'route') return;
+    const meta = ROUTE_SEO[resolved.route] || ROUTE_SEO['/explore'];
+    document.title = meta.title;
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl) descEl.setAttribute('content', meta.description);
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) {
+      canonicalEl.setAttribute('href', `https://nilay-bhamare-portfolio.vercel.app${meta.path}`);
+    }
+  }, [resolved]);
+
+  if (resolved.kind === 'not-found') {
     return (
       <NotFound
         onReturnHome={() => {
-          window.history.pushState({}, '', '/');
-          setIsNotFound(false);
+          navigateToProfile(getSavedProfile());
         }}
       />
     );
   }
 
+  // Standalone 3D Spider-Kid Rig & Animation Lab (/spider-test)
+  if (resolved.kind === 'route' && resolved.route === '/spider-test') {
+    return (
+      <ErrorBoundary fallbackTitle="3D Preview Error">
+        <Suspense
+          fallback={
+            <div className="min-h-screen bg-stream-bg text-stream-muted flex items-center justify-center font-mono text-xs">
+              Loading 3D Spider-Kid Lab...
+            </div>
+          }
+        >
+          <SpiderTestPage onReturnPortfolio={() => navigateToProfile(getSavedProfile())} />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
+
+  // Show CinematicIntro on `/` (fresh session) or `/profiles` (direct profile selector)
+  const isProfilesRoute = resolved.kind === 'route' && resolved.route === '/profiles';
+  const isRootIntro = resolved.kind === 'root' && !hasSeenIntro();
+
+  if (isProfilesRoute || isRootIntro) {
+    return (
+      <ErrorBoundary fallbackTitle="Profile Selection Error">
+        <CinematicIntro
+          key={isProfilesRoute ? 'profiles' : 'reveal'}
+          isOpen
+          initialScene={isProfilesRoute ? 'profiles' : 'reveal'}
+          onSelectProfile={(profile) => {
+            navigateToProfile(profile);
+          }}
+          onSkip={() => {
+            markIntroSeen();
+            navigateToProfile(getSavedProfile(), { replace: isRootIntro });
+          }}
+        />
+      </ErrorBoundary>
+    );
+  }
+
   return (
     <ErrorBoundary fallbackTitle="Portfolio Application Error">
-      <SoundProvider>
-        <RecruiterProvider>
-          {/* Subtle Story Scroll Progress */}
-          <ScrollProgress />
+      <ScrollProgress profile={activeProfile} />
 
-          {/* Opening Cinematic Initialization (1-2s) */}
-          {!isOpeningDone && <OpeningScene onComplete={() => setIsOpeningDone(true)} />}
+      <div className="relative min-h-screen bg-stream-bg text-stream-text flex flex-col font-sans selection:bg-stream-red/30 selection:text-stream-text">
+        <SkipToContent />
+        <CanvasBackground />
 
-          {/* Desktop Precision Custom Cursor */}
-          <CustomCursor />
+        <StreamingNavbar
+          onOpenResume={() => setIsResumeOpen(true)}
+          activeProfile={activeProfile}
+          onOpenProfiles={() => navigate('/profiles')}
+          onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
+          onNavigateSection={(href) => triggerSectionSwing(href)}
+        />
 
-          <div className="relative min-h-screen bg-obsidian text-warm-white flex flex-col font-sans selection:bg-accent-blue/30 selection:text-warm-white">
-            {/* Accessible Skip Link */}
-            <SkipToContent />
-
-            {/* Atmosphere & Film Grain Overlay */}
-            <CanvasBackground />
-
-            {/* Minimalist Editorial Sticky Navigation */}
-            <Navbar
-              onOpenTerminal={() => setIsTerminalOpen(true)}
-              onOpenResume={() => setIsResumeOpen(true)}
-            />
-
-            {/* Narrative Film Chapter Flow */}
-            <main id="main-content" className="flex-1 z-10">
-              {/* Scene 00: Opening Hero Scene */}
-              <Hero
-                onOpenTerminal={() => setIsTerminalOpen(true)}
+        <AnimatePresence mode="wait">
+          <motion.main
+            key={activeProfile}
+            id="main-content"
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
+            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            className="flex-1 z-10"
+          >
+            {activeProfile === 'recruiter' && (
+              <RecruiterPage
                 onOpenResume={() => setIsResumeOpen(true)}
+                onSelectProject={handleSelectProject}
+                onShowToast={showToast}
               />
+            )}
 
-              {/* Scene 01: IDENTITY — WHO AM I? */}
-              <ErrorBoundary fallbackTitle="Identity Scene Error">
-                <About />
-              </ErrorBoundary>
+            {activeProfile === 'developer' && (
+              <DeveloperPage
+                onSelectProject={handleSelectProject}
+                onShowToast={showToast}
+                onSpiderReact={(tid, _speech, pose) =>
+                  setSpiderReaction({
+                    profile: 'developer',
+                    targetId: tid,
+                    targetPose: pose ?? 'Idle',
+                    travelMode: 'swing',
+                  })
+                }
+              />
+            )}
 
-              {/* Scene 02: CRAFT — THE CRAFT */}
-              <ErrorBoundary fallbackTitle="Craft Scene Error">
-                <SkillsMatrix />
-              </ErrorBoundary>
-
-              {/* Scene 03: BUILD — WHAT I BUILD */}
-              <ErrorBoundary fallbackTitle="Build Scene Error">
-                <Projects onSelectProject={(project) => setSelectedProject(project)} />
-              </ErrorBoundary>
-
-              {/* Scene 04: CODE — BEHIND THE CODE */}
-              <ErrorBoundary fallbackTitle="Behind the Code Scene Error">
-                <BehindTheCode />
-              </ErrorBoundary>
-
-              {/* Scene 05: GRIND — THE GRIND */}
-              <ErrorBoundary fallbackTitle="Grind Scene Error">
-                <CodingStats />
-              </ErrorBoundary>
-
-              {/* Scene 06 & 07: JOURNEY & FOUNDATIONS */}
-              <ErrorBoundary fallbackTitle="Journey Scene Error">
-                <Experience />
-              </ErrorBoundary>
-
-              {/* Scene 08: FINAL SCENE — THE STORY ISN'T OVER */}
-              <ErrorBoundary fallbackTitle="Final Scene Error">
-                <FinalScene onShowToast={showToast} />
-              </ErrorBoundary>
-            </main>
-
-            {/* Minimal Footer */}
-            <Footer />
-
-            {/* Global Interactive Modals (Code-Split / Lazy Loaded) */}
-            <Suspense fallback={null}>
-              <RecruiterFastTrack
+            {activeProfile === 'explore' && (
+              <ExplorePage
                 onOpenResume={() => setIsResumeOpen(true)}
-                onSelectProject={handleSelectProjectId}
+                onSelectProject={handleSelectProject}
+                onShowToast={showToast}
               />
+            )}
+          </motion.main>
+        </AnimatePresence>
 
-              <TerminalModal
-                isOpen={isTerminalOpen}
-                onClose={() => setIsTerminalOpen(false)}
-                onOpenResume={() => {
-                  setIsTerminalOpen(false);
-                  setIsResumeOpen(true);
-                }}
-              />
+        <Footer />
 
-              <ResumeViewerModal
-                isOpen={isResumeOpen}
-                onClose={() => setIsResumeOpen(false)}
-              />
+        <Suspense fallback={null}>
+          <ResumeViewerModal
+            isOpen={isResumeOpen}
+            onClose={() => setIsResumeOpen(false)}
+          />
 
-              <ProjectDetailModal
-                project={selectedProject}
-                isOpen={selectedProject !== null}
-                onClose={() => setSelectedProject(null)}
-              />
-            </Suspense>
+          <ProjectDetailOverlay
+            project={selectedProject}
+            isOpen={selectedProject !== null}
+            onClose={() => setSelectedProject(null)}
+          />
 
-            {/* Feedback Toast */}
-            <Toast
-              isOpen={toast.isOpen}
-              message={toast.message}
-              type={toast.type}
-              onClose={() => setToast((prev) => ({ ...prev, isOpen: false }))}
-            />
-          </div>
-        </RecruiterProvider>
-      </SoundProvider>
+          <SpiderManScene
+            targetId={spiderState.targetId}
+            targetPose={spiderState.targetPose}
+            travelMode={spiderState.travelMode}
+            isMinimized={false}
+            isPaused={prefersReducedMotion}
+            onLandingComplete={(tid) => setLandedTarget({ profile: activeProfile, targetId: tid })}
+          />
+        </Suspense>
+
+        <SpiderInfoCard
+          targetId={visibleInfoTargetId}
+          profile={activeProfile}
+          onDismiss={() => setLandedTarget(null)}
+          onOpenResume={() => setIsResumeOpen(true)}
+          onSelectProject={(p) => setSelectedProject(p)}
+        />
+
+        <CommandPalette
+          key={isCommandPaletteOpen ? 'cmd-open' : 'cmd-closed'}
+          isOpen={isCommandPaletteOpen}
+          onClose={() => setIsCommandPaletteOpen(false)}
+          onNavigate={(route) => navigate(route)}
+          onOpenResume={() => setIsResumeOpen(true)}
+          onShowToast={showToast}
+        />
+
+        <Toast
+          isOpen={toast.isOpen}
+          message={toast.message}
+          type={toast.type}
+          onClose={() => setToast((prev) => ({ ...prev, isOpen: false }))}
+        />
+      </div>
     </ErrorBoundary>
   );
 };

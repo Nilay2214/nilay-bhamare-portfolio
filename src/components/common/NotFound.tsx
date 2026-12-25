@@ -21,57 +21,41 @@ export const NotFound: React.FC<NotFoundProps> = ({ onReturnHome }) => {
   return (
     <main
       id="main-content"
-      className="min-h-screen bg-obsidian text-warm-white flex flex-col items-center justify-center p-6 sm:p-12 relative overflow-hidden font-sans select-none selection:bg-accent-blue/30 selection:text-warm-white"
+      className="min-h-screen bg-stream-bg text-stream-text flex flex-col items-center justify-center p-6 sm:p-12 relative overflow-hidden font-sans select-none"
     >
-      {/* Ambient Lighting Accents */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-accent-rust/10 rounded-full blur-3xl pointer-events-none" />
-
       <div className="max-w-xl w-full text-center space-y-8 relative z-10">
-        {/* Chapter Indicator */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-graphite border border-charcoal-border font-mono text-xs text-warm-stone">
-          <span className="text-accent-rust font-bold">404</span>
-          <span className="text-warm-muted">//</span>
-          <span className="text-warm-stone font-semibold uppercase tracking-wider">ROUTE NOT FOUND</span>
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-stream-card border border-stream-border font-mono text-xs text-stream-muted">
+          <span className="text-stream-red font-bold">404</span>
+          <span className="text-stream-dim">//</span>
+          <span className="text-stream-text font-semibold uppercase tracking-wider">Title Not Available</span>
         </div>
 
-        {/* Cinematic Headline */}
         <div className="space-y-3">
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-display font-extrabold text-warm-white tracking-tight uppercase leading-none">
-            THIS PAGE ISN'T PART
-            <span className="block text-warm-stone">OF THE BUILD.</span>
+          <h1 className="text-4xl sm:text-6xl font-display font-extrabold text-stream-text tracking-tight leading-none">
+            Page not in
+            <span className="block text-stream-muted">this catalog.</span>
           </h1>
-          <p className="text-sm sm:text-base font-mono text-warm-muted max-w-md mx-auto leading-relaxed">
-            The requested path does not exist in Nilay Bhamare's software developer portfolio.
+          <p className="text-sm sm:text-base text-stream-muted max-w-md mx-auto leading-relaxed">
+            The requested path does not exist in Nilay Originals.
           </p>
         </div>
 
-        {/* Minimal Stepped Direction Indicator */}
-        <div className="py-2 flex flex-col items-center gap-1.5 font-mono text-xs text-warm-muted">
-          <span className="text-warm-stone">404</span>
-          <span className="text-accent-rust">↓</span>
-          <span className="text-warm-stone">ROUTE NOT FOUND</span>
-          <span className="text-accent-rust">↓</span>
-          <span className="text-accent-rust font-semibold">RETURN TO THE STORY</span>
-        </div>
-
-        {/* Primary Action Button */}
-        <div className="pt-4 flex items-center justify-center gap-4">
+        <div className="pt-4 flex items-center justify-center">
           <a
             href="/"
             onClick={handleReturn}
-            className={`inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl font-mono text-xs font-bold uppercase tracking-wider bg-warm-white text-obsidian hover:bg-warm-stone transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-rust cursor-pointer shadow-lg ${
+            className={`inline-flex items-center gap-2.5 px-6 py-3.5 rounded-md font-sans text-xs sm:text-sm font-bold bg-stream-red text-stream-text hover:bg-stream-red-hover transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-stream-red cursor-pointer ${
               prefersReducedMotion ? '' : 'hover:-translate-y-0.5'
             }`}
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>RETURN TO THE STORY &rarr;</span>
+            <span>Return Home</span>
           </a>
         </div>
 
-        {/* Subtitle / Footer Reference */}
-        <div className="pt-8 border-t border-charcoal-border flex items-center justify-center gap-2 text-xs font-mono text-warm-muted">
-          <Compass className="w-3.5 h-3.5 text-accent-rust" />
-          <span>NILAY BHAMARE &bull; SOFTWARE DEVELOPER &bull; 2027 PASS-OUT</span>
+        <div className="pt-8 border-t border-stream-border flex items-center justify-center gap-2 text-xs font-mono text-stream-dim">
+          <Compass className="w-3.5 h-3.5 text-stream-red" />
+          <span>Nilay Bhamare &middot; Nilay Originals</span>
         </div>
       </div>
     </main>

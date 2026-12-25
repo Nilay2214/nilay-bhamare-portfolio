@@ -4,20 +4,22 @@
 
 @layer base {
   :root {
-    --color-obsidian: #0B0B0A;
-    --color-graphite: #141412;
-    --color-charcoal: #1E1E1A;
-    --color-warm-white: #F1EEE7;
-    --color-warm-stone: #9E9A90;
-    --color-accent-rust: #A8563A;
-    --color-accent-blue: #A8563A;
-    --color-accent-amber: #C27453;
+    --stream-bg: #080D18;
+    --stream-surface: #101B2D;
+    --stream-card: #17243A;
+    --stream-text: #F7F8FC;
+    --stream-muted: #A5B3C7;
+    --stream-red: #C92135;
+    --stream-red-highlight: #F04452;
+    --stream-blue: #1260A5;
+    --stream-blue-highlight: #3289D3;
+    --stream-border: #293B53;
   }
 
   html {
     scroll-behavior: smooth;
-    background-color: var(--color-obsidian);
-    color: var(--color-warm-white);
+    background-color: var(--stream-bg);
+    color: var(--stream-text);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -35,117 +37,42 @@
   }
 
   body {
-    background-color: var(--color-obsidian);
-    color: var(--color-warm-white);
+    background-color: var(--stream-bg);
+    color: var(--stream-text);
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
     margin: 0;
     padding: 0;
   }
 
-  /* Accessible Focus States */
   :focus-visible {
-    outline: 2px solid var(--color-accent-rust);
+    outline: 2px solid var(--stream-red);
     outline-offset: 3px;
     border-radius: 4px;
   }
 
-  /* Custom Clean Scrollbar */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: var(--color-obsidian);
+    background: var(--stream-bg);
   }
   ::-webkit-scrollbar-thumb {
-    background: #282823;
+    background: var(--stream-border);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-warm-stone);
+    background: var(--stream-red);
   }
 }
 
-@layer components {
-  /* Film Grain Non-blocking Texture */
-  .film-grain {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 1;
-    opacity: 0.025;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
-
-  /* Solid Architectural Surface */
-  .surface-card {
-    background-color: #141412;
-    border: 1px solid #282823;
-    border-radius: 1rem;
-    transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
-  }
-
-  .surface-card:hover {
-    border-color: #383832;
-    background-color: #1B1B18;
-  }
-
-  /* Chapter Tag Badge */
-  .chapter-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.25rem 0.75rem;
-    border-radius: 9999px;
-    background-color: #1E1E1A;
-    border: 1px solid #2A2A24;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--color-warm-stone);
-  }
-
-  /* Photographic Gradient Masks */
-  .mask-radial-vignette {
-    mask-image: radial-gradient(circle at center, black 55%, transparent 100%);
-    -webkit-mask-image: radial-gradient(circle at center, black 55%, transparent 100%);
-  }
-
-  .mask-bottom-fade {
-    mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
-  }
-
-  /* Warm Cinematic Atmospheric Lighting Bloom */
-  .ambient-glow-top {
-    position: absolute;
-    top: -150px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 600px;
-    height: 400px;
-    background: radial-gradient(circle, rgba(168, 86, 58, 0.07) 0%, transparent 70%);
-    pointer-events: none;
-  }
-
-  .ambient-glow-bottom {
-    position: absolute;
-    bottom: -150px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 600px;
-    height: 400px;
-    background: radial-gradient(circle, rgba(241, 238, 231, 0.03) 0%, transparent 70%);
-    pointer-events: none;
-  }
-
-  /* Masked Text Reveals */
-  .text-reveal-mask {
-    overflow: hidden;
-    display: inline-block;
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }

@@ -16,7 +16,7 @@ export const Toast: React.FC<ToastProps> = ({
   type = 'success',
   isOpen,
   onClose,
-  duration = 4000,
+  duration = 4500,
 }) => {
   useEffect(() => {
     if (isOpen && duration > 0) {
@@ -30,29 +30,30 @@ export const Toast: React.FC<ToastProps> = ({
   if (!isOpen) return null;
 
   const icons = {
-    success: <CheckCircle2 className="w-5 h-5 text-emerald-400" />,
-    error: <AlertCircle className="w-5 h-5 text-rose-400" />,
-    info: <Info className="w-5 h-5 text-primary-400" />,
+    success: <CheckCircle2 className="w-5 h-5 text-stream-red shrink-0" />,
+    error: <AlertCircle className="w-5 h-5 text-stream-red shrink-0" />,
+    info: <Info className="w-5 h-5 text-stream-muted shrink-0" />,
   };
 
   const borders = {
-    success: 'border-emerald-500/30 bg-emerald-950/80 text-emerald-100',
-    error: 'border-rose-500/30 bg-rose-950/80 text-rose-100',
-    info: 'border-primary-500/30 bg-slate-900/90 text-slate-100',
+    success: 'border-stream-red/50 bg-stream-card text-stream-text',
+    error: 'border-stream-red bg-stream-card text-stream-text',
+    info: 'border-stream-border bg-stream-card text-stream-text',
   };
 
   return (
     <div
       role="status"
       aria-live="polite"
-      className={`fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-xl border shadow-2xl backdrop-blur-md transition-all duration-300 transform translate-y-0 ${borders[type]}`}
+      className={`fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-xl border shadow-2xl transition-all duration-300 ${borders[type]}`}
     >
       {icons[type]}
       <span className="text-sm font-medium">{message}</span>
       <button
+        type="button"
         onClick={onClose}
         aria-label="Dismiss notification"
-        className="p-1 text-slate-400 hover:text-white transition-colors"
+        className="p-1 text-stream-muted hover:text-stream-text transition-colors cursor-pointer"
       >
         <X className="w-4 h-4" />
       </button>
