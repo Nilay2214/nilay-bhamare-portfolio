@@ -60,9 +60,11 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
         </ErrorBoundary>
       </div>
 
-      <ErrorBoundary fallbackTitle="Tech Stack Error">
-        <SkillCategoryRow />
-      </ErrorBoundary>
+      <div data-spider-id="spider-skills">
+        <ErrorBoundary fallbackTitle="Tech Stack Error">
+          <SkillCategoryRow />
+        </ErrorBoundary>
+      </div>
 
       <div id="spider-journey" data-spider-id="spider-journey">
         <ErrorBoundary fallbackTitle="Journey Shelf Error">
@@ -70,9 +72,11 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
         </ErrorBoundary>
       </div>
 
-      <ErrorBoundary fallbackTitle="Code Showcase Error">
-        <CodeShowcase />
-      </ErrorBoundary>
+      <div data-spider-id="spider-code">
+        <ErrorBoundary fallbackTitle="Code Showcase Error">
+          <CodeShowcase />
+        </ErrorBoundary>
+      </div>
 
       <ErrorBoundary fallbackTitle="About Section Error">
         <div data-spider-id="spider-about">
