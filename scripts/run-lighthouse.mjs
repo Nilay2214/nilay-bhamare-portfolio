@@ -7,8 +7,11 @@ const chromePath = process.env.CHROME_PATH;
 const lighthouseBin = resolve('node_modules/.bin/lighthouse');
 const outputDir = resolve('artifacts/lighthouse');
 
-if (!baseUrl || !/^https:\/\//i.test(baseUrl)) {
-  throw new Error('LH_BASE_URL must be a deployed HTTPS URL.');
+const isHttpsUrl = /^https:\/\//i.test(baseUrl ?? '');
+const isLocalPreview = /^http:\/\/(?:127\.0\.0\.1|localhost):\d+(?:\/|$)/i.test(baseUrl ?? '');
+
+if (!baseUrl || (!isHttpsUrl && !isLocalPreview)) {
+  throw new Error('LH_BASE_URL must be HTTPS or a localhost Vite production preview.');
 }
 if (!chromePath || !existsSync(chromePath)) {
   throw new Error('CHROME_PATH must point to the installed Playwright Chromium executable.');
