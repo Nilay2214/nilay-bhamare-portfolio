@@ -89,9 +89,9 @@ export const App: React.FC = () => {
           targetPose: 'Idle' as const,
           travelMode: 'entry' as const,
         };
-  const [landedTarget, setLandedTarget] = useState<{ profile: ViewerProfile; targetId: string } | null>(null);
+  const [activeInfoCard, setActiveInfoCard] = useState<{ profile: ViewerProfile; targetId: string } | null>(null);
   const visibleInfoTargetId =
-    landedTarget && landedTarget.profile === activeProfile ? landedTarget.targetId : null;
+    activeInfoCard && activeInfoCard.profile === activeProfile ? activeInfoCard.targetId : null;
 
   // Global Ctrl+K / Cmd+K shortcut for Command Palette
   useEffect(() => {
@@ -105,7 +105,7 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('keydown', handleGlobalKey);
   }, []);
 
-  const handleNavigateSection = (hashOrId: string) => {
+  const handleNavigateSection = (hashOrId: string, options?: { updateHistory?: boolean }) => {
     const hash = hashOrId.startsWith('#') ? hashOrId : `#${hashOrId}`;
     const routeTargets: Record<ViewerProfile, Record<string, { id: string; pose: 'Idle' | 'Pointing' | 'Sitting' }>> = {
       explore: {
@@ -146,20 +146,39 @@ export const App: React.FC = () => {
     section?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
 
     if (!match) return;
-    setLandedTarget(null);
+    const isHomeTarget = hash === '#overview' || hash === '#hero' || hash === '#engineering';
+    if (options?.updateHistory !== false) {
+      const nextUrl = isHomeTarget
+        ? window.location.pathname
+        : `${window.location.pathname}${hash}`;
+      if (`${window.location.pathname}${window.location.hash}` !== nextUrl) {
+        window.history.pushState(null, '', nextUrl);
+      }
+    }
+    setActiveInfoCard(isHomeTarget ? null : { profile: activeProfile, targetId: match.id });
     setSpiderReaction({ profile: activeProfile, targetId: match.id, targetPose: match.pose, travelMode: 'swing' });
   };
-  // Keep navbar buttons, quick links and hero actions on one navigation path.
+  // Keep navbar buttons, quick links and hero actions on one navigation path,
+  // and sync contextual card state with browser back/forward (popstate) and hashchange.
   useEffect(() => {
-    const onHash = () => handleNavigateSection(window.location.hash);
+    const syncFromLocation = () => {
+      if (window.location.hash) {
+        handleNavigateSection(window.location.hash, { updateHistory: false });
+      } else {
+        setActiveInfoCard(null);
+        setSpiderReaction(null);
+      }
+    };
     const onSectionNavigate = (event: Event) => {
       const detail = (event as CustomEvent<{ href?: string }>).detail;
       if (detail?.href) handleNavigateSection(detail.href);
     };
-    window.addEventListener('hashchange', onHash);
+    window.addEventListener('hashchange', syncFromLocation);
+    window.addEventListener('popstate', syncFromLocation);
     window.addEventListener('spider:navigate-section', onSectionNavigate);
     return () => {
-      window.removeEventListener('hashchange', onHash);
+      window.removeEventListener('hashchange', syncFromLocation);
+      window.removeEventListener('popstate', syncFromLocation);
       window.removeEventListener('spider:navigate-section', onSectionNavigate);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -167,7 +186,6 @@ export const App: React.FC = () => {
 
   const handleSelectProject = (project: ProjectCaseStudy) => {
     setSelectedProject(project);
-    setLandedTarget(null);
     const isCampus = project.id === 'campusjobs';
     const targetId =
       activeProfile === 'recruiter'
@@ -177,6 +195,7 @@ export const App: React.FC = () => {
         : activeProfile === 'developer'
         ? 'spider-architecture'
         : 'spider-featured-originals';
+    setActiveInfoCard({ profile: activeProfile, targetId });
     setSpiderReaction({
       profile: activeProfile,
       targetId,
@@ -297,14 +316,15 @@ export const App: React.FC = () => {
               <DeveloperPage
                 onSelectProject={handleSelectProject}
                 onShowToast={showToast}
-                onSpiderReact={(tid, _speech, pose) =>
+                onSpiderReact={(tid, _speech, pose) => {
+                  setActiveInfoCard({ profile: 'developer', targetId: tid });
                   setSpiderReaction({
                     profile: 'developer',
                     targetId: tid,
                     targetPose: pose ?? 'Idle',
                     travelMode: 'swing',
-                  })
-                }
+                  });
+                }}
               />
             )}
 
@@ -338,14 +358,13 @@ export const App: React.FC = () => {
             travelMode={spiderState.travelMode}
             isMinimized={false}
             isPaused={prefersReducedMotion}
-            onLandingComplete={(tid) => setLandedTarget({ profile: activeProfile, targetId: tid })}
           />
         </Suspense>
 
         <SpiderInfoCard
           targetId={visibleInfoTargetId}
           profile={activeProfile}
-          onDismiss={() => setLandedTarget(null)}
+          onDismiss={() => setActiveInfoCard(null)}
           onOpenResume={() => setIsResumeOpen(true)}
           onSelectProject={(p) => setSelectedProject(p)}
         />

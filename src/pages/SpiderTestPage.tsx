@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import {
   Play,
   Pause,
@@ -68,6 +68,31 @@ export const SpiderTestPage: React.FC<{ onReturnPortfolio: () => void }> = ({
 
   const activeModel = SPIDER_MODELS.ffh;
 
+  const handleModelLoaded = useCallback((info: { clips: string[]; boneCount: number; meshCount: number }) => {
+    setModelMeta(info);
+    controllerRef.current?.setCameraView('threeQuarter');
+  }, []);
+
+  const handlePhaseChange = useCallback((phase: SpiderMotionPhase) => {
+    setMotionPhase(phase);
+  }, []);
+
+  const handleClipChange = useCallback((clip: SpiderAnimationClip) => {
+    setActiveClip(clip);
+  }, []);
+
+  const handleProgress = useCallback((ratio: number, time: number, duration: number) => {
+    setPlaybackProgress({ ratio, time, duration });
+  }, []);
+
+  const handleTelemetry = useCallback((t: StudioTelemetry) => {
+    setTelemetry(t);
+  }, []);
+
+  const handleError = useCallback((err: string) => {
+    setLoadError(err);
+  }, []);
+
   return (
     <div className="min-h-screen bg-stream-bg text-stream-text flex flex-col font-sans">
       {/* Header */}
@@ -116,15 +141,12 @@ export const SpiderTestPage: React.FC<{ onReturnPortfolio: () => void }> = ({
             showDebugMarkers={showDebugMarkers}
             enableOrbit
             className="w-full h-full min-h-[420px] sm:min-h-[540px]"
-            onModelLoaded={(info) => {
-              setModelMeta(info);
-              controllerRef.current?.setCameraView('threeQuarter');
-            }}
-            onPhaseChange={(phase) => setMotionPhase(phase)}
-            onClipChange={(clip) => setActiveClip(clip)}
-            onProgress={(ratio, time, duration) => setPlaybackProgress({ ratio, time, duration })}
-            onTelemetry={(t) => setTelemetry(t)}
-            onError={(err) => setLoadError(err)}
+            onModelLoaded={handleModelLoaded}
+            onPhaseChange={handlePhaseChange}
+            onClipChange={handleClipChange}
+            onProgress={handleProgress}
+            onTelemetry={handleTelemetry}
+            onError={handleError}
           />
 
           {/* Status Overlay */}

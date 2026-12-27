@@ -150,7 +150,7 @@ export const SpiderInfoCard: React.FC<SpiderInfoCardProps> = ({
     <AnimatePresence>
       {card && (
         <motion.aside
-          key={targetId}
+          key="spider-info-card"
           aria-label={card.title}
           initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}

@@ -48,6 +48,8 @@ export const SpiderManScene: React.FC<SpiderManSceneProps> = ({
   onLandingComplete,
 }) => {
   const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotionRef = useRef(prefersReducedMotion);
+  prefersReducedMotionRef.current = prefersReducedMotion;
   const mountRef = useRef<HTMLDivElement | null>(null);
   const onLandingRef = useRef(onLandingComplete);
   onLandingRef.current = onLandingComplete;
@@ -71,6 +73,7 @@ export const SpiderManScene: React.FC<SpiderManSceneProps> = ({
     webShooter?: WebShooterSystem;
     landingRing?: THREE.Mesh;
     landingRingElapsed: number;
+    poseTransitionRemaining: number;
     flight: ActiveFlight | null;
     pendulum: PendulumSwingEngine | null;
     anchoredTargetId: string;
@@ -78,9 +81,12 @@ export const SpiderManScene: React.FC<SpiderManSceneProps> = ({
     isMinimized: boolean;
     isPaused: boolean;
     isLoaded: boolean;
+    requestSceneUpdate?: () => void;
+    stopLoop?: () => void;
   }>({
     actions: {},
     landingRingElapsed: 99,
+    poseTransitionRemaining: 0,
     flight: null,
     pendulum: null,
     anchoredTargetId: targetId,
@@ -104,10 +110,15 @@ export const SpiderManScene: React.FC<SpiderManSceneProps> = ({
     next.clampWhenFinished = !loop;
     next.enabled = true;
     if (st.currentAction && st.currentAction !== next) {
-      st.currentAction.crossFadeTo(next, fade, true);
+      if (fade > 0) {
+        st.currentAction.crossFadeTo(next, fade, true);
+      } else {
+        st.currentAction.stop();
+      }
     }
     next.play();
     st.currentAction = next;
+    st.poseTransitionRemaining = Math.max(st.poseTransitionRemaining, fade > 0 ? fade + 0.05 : 0);
   };
 
   /**
@@ -162,6 +173,7 @@ export const SpiderManScene: React.FC<SpiderManSceneProps> = ({
   // Mount shared Three.js overlay once
   useEffect(() => {
     const mount = mountRef.current;
+    const engine = engineRef.current;
     if (!mount) return;
 
     const w = window.innerWidth || 1280;
@@ -242,19 +254,32 @@ export const SpiderManScene: React.FC<SpiderManSceneProps> = ({
     engineRef.current.webShooter = webShooter;
     engineRef.current.landingRing = landingRing;
 
-    const dracoLoader = new DRACOLoader();
-    dracoLoader.setDecoderPath('/draco/');
-    const loader = new GLTFLoader();
-    loader.setDRACOLoader(dracoLoader);
-
     let disposed = false;
+    let isUnloading = false;
+    const loadAbort = new AbortController();
+    let textureLoadError: string | null = null;
+
+    const loadingManager = new THREE.LoadingManager();
+    loadingManager.onError = (failedUrl) => {
+      if (!disposed && !isUnloading) {
+        textureLoadError = `Failed to load 3D asset resource: ${failedUrl}`;
+      }
+    };
+
+    const dracoLoader = new DRACOLoader(loadingManager);
+    dracoLoader.setDecoderPath('/draco/');
+    const loader = new GLTFLoader(loadingManager);
+    loader.setDRACOLoader(dracoLoader);
 
     const modelConfig = SPIDER_MODELS.ffh;
 
-    loader.load(
-      modelConfig.url,
-      (gltf) => {
-      if (disposed) return;
+    const handleGltfLoaded = (gltf: { scene: THREE.Group; animations: THREE.AnimationClip[] }) => {
+      if (disposed || isUnloading) return;
+      if (textureLoadError) {
+        setSceneStatus('error');
+        setSceneLoadError(textureLoadError);
+        return;
+      }
       const model = gltf.scene;
       // Scale for screen-space clarity across wide desktop, laptop, and mobile
       const scale =
@@ -305,35 +330,153 @@ export const SpiderManScene: React.FC<SpiderManSceneProps> = ({
       const safe = computeSafeScreenTarget(activeTargetId);
       const dest = screenToWorld(safe.x, safe.y);
       engineRef.current.anchoredWorld.copy(dest);
-      pathRoot.position.set(dest.x, dest.y + 1.8, 0);
-      engineRef.current.flight = {
-        mode: 'entry',
-        elapsed: 0,
-        duration: 1.15,
-        from: new THREE.Vector3(dest.x, dest.y + 1.8, 0),
-        to: dest.clone(),
-        anchor: dest.clone(),
-        stageClip: '',
-        endPose: latest.targetPose,
-      };
+      if (prefersReducedMotionRef.current) {
+        pathRoot.position.copy(dest);
+        orientRoot.rotation.y = dest.x < 0 ? 0.32 : -0.32;
+        playClip(latest.targetPose, 0);
+        mixer.update(0);
+        engineRef.current.poseTransitionRemaining = 0;
+        engineRef.current.flight = null;
+        onLandingRef.current?.(activeTargetId);
+      } else {
+        pathRoot.position.set(dest.x, dest.y + 1.8, 0);
+        engineRef.current.flight = {
+          mode: 'entry',
+          elapsed: 0,
+          duration: 1.15,
+          from: new THREE.Vector3(dest.x, dest.y + 1.8, 0),
+          to: dest.clone(),
+          anchor: dest.clone(),
+          stageClip: '',
+          endPose: latest.targetPose,
+        };
+      }
 
       setSceneLoadProgress(100);
       setSceneStatus('ready');
       onLoaded?.();
-    },
-    (event) => {
-      if (disposed) return;
-      if (event.total > 0) {
-        setSceneLoadProgress(Math.min(99, Math.round((event.loaded / event.total) * 100)));
-      }
-    },
-    (error) => {
-      if (disposed) return;
+      engineRef.current.requestSceneUpdate?.();
+    };
+
+    const handleGltfError = (error: unknown) => {
+      if (disposed || isUnloading) return;
       setSceneStatus('error');
       setSceneLoadError(
         error instanceof Error ? error.message : 'Could not load the Spider-Man GLB or Draco decoder.'
       );
-    });
+    };
+
+    (async () => {
+      try {
+        const response = await fetch(modelConfig.url, { signal: loadAbort.signal });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status} while loading ${modelConfig.url}`);
+        }
+
+        const total = Number(response.headers.get('content-length') || 0);
+        let buffer: ArrayBuffer;
+        if (response.body && total > 0) {
+          const reader = response.body.getReader();
+          const chunks: Uint8Array[] = [];
+          let loaded = 0;
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            if (disposed || isUnloading) {
+              await reader.cancel().catch(() => {});
+              return;
+            }
+            if (value) {
+              chunks.push(value);
+              loaded += value.byteLength;
+              setSceneLoadProgress(Math.min(99, Math.round((loaded / total) * 100)));
+            }
+          }
+          const combined = new Uint8Array(loaded);
+          let offset = 0;
+          for (const chunk of chunks) {
+            combined.set(chunk, offset);
+            offset += chunk.byteLength;
+          }
+          buffer = combined.buffer;
+        } else {
+          buffer = await response.arrayBuffer();
+        }
+
+        if (disposed || isUnloading) return;
+        loader.parse(buffer, '', handleGltfLoaded, handleGltfError);
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') return;
+        handleGltfError(error);
+      }
+    })();
+
+    const timer = new THREE.Timer();
+    let animId = 0;
+    const wristWorld = new THREE.Vector3();
+
+    const needsContinuousFrames = (): boolean => {
+      const st = engineRef.current;
+      if (!st.isLoaded || !st.model || !st.pathRoot || !st.orientRoot) return false;
+      if (st.isMinimized || document.hidden) return false;
+
+      if (!st.isPaused) {
+        if (st.pendulum !== null) return true;
+        if (st.flight !== null) return true;
+        if (st.landingRingElapsed < 0.55) return true;
+        if (st.poseTransitionRemaining > 0) return true;
+      }
+
+      const targetYaw = st.anchoredWorld.x < 0 ? 0.32 : -0.32;
+      const posDistSq = st.pathRoot.position.distanceToSquared(st.anchoredWorld);
+      const yawDiff = Math.abs(st.orientRoot.rotation.y - targetYaw);
+      return posDistSq > 0.000025 || yawDiff > 0.003;
+    };
+
+    const stopLoop = () => {
+      if (animId) {
+        window.cancelAnimationFrame(animId);
+        animId = 0;
+      }
+    };
+
+    const renderNow = () => {
+      const st = engineRef.current;
+      if (
+        disposed ||
+        st.isMinimized ||
+        document.hidden ||
+        !st.isLoaded ||
+        !st.model ||
+        !st.pathRoot ||
+        !st.orientRoot
+      ) {
+        return;
+      }
+      contactShadow.visible = true;
+      contactShadow.position.set(st.pathRoot.position.x, st.anchoredWorld.y + 0.01, st.pathRoot.position.z);
+      renderer.render(scene, camera);
+    };
+
+    const scheduleLoop = () => {
+      if (disposed || animId !== 0) return;
+      if (engineRef.current.isMinimized || document.hidden) return;
+      timer.update();
+      timer.getDelta();
+      animId = window.requestAnimationFrame(loop);
+    };
+
+    const requestSceneUpdate = () => {
+      if (disposed || engineRef.current.isMinimized || document.hidden) return;
+      if (needsContinuousFrames()) {
+        scheduleLoop();
+      } else {
+        renderNow();
+      }
+    };
+
+    engineRef.current.requestSceneUpdate = requestSceneUpdate;
+    engineRef.current.stopLoop = stopLoop;
 
     const handleResize = () => {
       const nw = window.innerWidth || 1280;
@@ -350,8 +493,14 @@ export const SpiderManScene: React.FC<SpiderManSceneProps> = ({
             : modelConfig.overlayDesktopScale
         );
       }
-      const safe = computeSafeScreenTarget(engineRef.current.anchoredTargetId);
-      engineRef.current.anchoredWorld.copy(screenToWorld(safe.x, safe.y));
+      const st = engineRef.current;
+      const safe = computeSafeScreenTarget(st.anchoredTargetId);
+      st.anchoredWorld.copy(screenToWorld(safe.x, safe.y));
+      if (st.isPaused && st.pathRoot && st.orientRoot) {
+        st.pathRoot.position.copy(st.anchoredWorld);
+        st.orientRoot.rotation.y = st.anchoredWorld.x < 0 ? 0.32 : -0.32;
+      }
+      requestSceneUpdate();
     };
 
     let scrollRaf = 0;
@@ -359,20 +508,52 @@ export const SpiderManScene: React.FC<SpiderManSceneProps> = ({
       if (engineRef.current.flight || engineRef.current.pendulum || scrollRaf) return;
       scrollRaf = window.requestAnimationFrame(() => {
         scrollRaf = 0;
-        const safe = computeSafeScreenTarget(engineRef.current.anchoredTargetId);
-        engineRef.current.anchoredWorld.copy(screenToWorld(safe.x, safe.y));
+        const st = engineRef.current;
+        const safe = computeSafeScreenTarget(st.anchoredTargetId);
+        const dest = screenToWorld(safe.x, safe.y);
+        if (st.anchoredWorld.distanceToSquared(dest) > 0.00001) {
+          st.anchoredWorld.copy(dest);
+          if (st.isPaused && st.pathRoot && st.orientRoot) {
+            st.pathRoot.position.copy(dest);
+            st.orientRoot.rotation.y = dest.x < 0 ? 0.32 : -0.32;
+          }
+          requestSceneUpdate();
+        }
       });
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        stopLoop();
+        return;
+      }
+      const st = engineRef.current;
+      if (!st.isLoaded || !st.model || st.isMinimized) return;
+      const safe = computeSafeScreenTarget(st.anchoredTargetId);
+      st.anchoredWorld.copy(screenToWorld(safe.x, safe.y));
+      if (st.isPaused && st.pathRoot && st.orientRoot) {
+        st.pathRoot.position.copy(st.anchoredWorld);
+        st.orientRoot.rotation.y = st.anchoredWorld.x < 0 ? 0.32 : -0.32;
+      }
+      timer.update();
+      timer.getDelta();
+      requestSceneUpdate();
+    };
+
+    const handlePageHide = () => {
+      isUnloading = true;
+      loadAbort.abort();
+      stopLoop();
     };
 
     window.addEventListener('resize', handleResize);
     window.addEventListener('scroll', handleScroll, { passive: true });
-
-    const timer = new THREE.Timer();
-    let animId = 0;
-    const wristWorld = new THREE.Vector3();
+    window.addEventListener('pagehide', handlePageHide);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
 
     const loop = () => {
-      animId = window.requestAnimationFrame(loop);
+      animId = 0;
+      if (disposed) return;
       const st = engineRef.current;
 
       timer.update();
@@ -383,6 +564,9 @@ export const SpiderManScene: React.FC<SpiderManSceneProps> = ({
       const dt = Math.min(timer.getDelta(), 0.05);
       if (!st.isPaused) {
         st.mixer?.update(dt);
+        if (st.poseTransitionRemaining > 0) {
+          st.poseTransitionRemaining = Math.max(0, st.poseTransitionRemaining - dt);
+        }
       }
       const pathRoot = st.pathRoot;
       const orientRoot = st.orientRoot;
@@ -556,25 +740,42 @@ export const SpiderManScene: React.FC<SpiderManSceneProps> = ({
           }
         }
       } else {
-        // Smoothly follow anchored DOM element during scroll
-        pathRoot.position.lerp(st.anchoredWorld, 0.16);
-        orientRoot.rotation.y = THREE.MathUtils.lerp(
-          orientRoot.rotation.y,
-          st.anchoredWorld.x < 0 ? 0.32 : -0.32,
-          0.08
-        );
+        // Smoothly follow anchored DOM element during scroll, then snap & stop when settled
+        const targetYaw = st.anchoredWorld.x < 0 ? 0.32 : -0.32;
+        if (st.isPaused) {
+          pathRoot.position.copy(st.anchoredWorld);
+          orientRoot.rotation.y = targetYaw;
+        } else {
+          pathRoot.position.lerp(st.anchoredWorld, 0.16);
+          orientRoot.rotation.y = THREE.MathUtils.lerp(orientRoot.rotation.y, targetYaw, 0.08);
+          if (
+            pathRoot.position.distanceToSquared(st.anchoredWorld) <= 0.000025 &&
+            Math.abs(orientRoot.rotation.y - targetYaw) <= 0.003
+          ) {
+            pathRoot.position.copy(st.anchoredWorld);
+            orientRoot.rotation.y = targetYaw;
+          }
+        }
       }
 
+      contactShadow.position.set(pathRoot.position.x, st.anchoredWorld.y + 0.01, pathRoot.position.z);
       renderer.render(scene, camera);
-    };
 
-    animId = window.requestAnimationFrame(loop);
+      if (!disposed && needsContinuousFrames()) {
+        animId = window.requestAnimationFrame(loop);
+      }
+    };
 
     return () => {
       disposed = true;
-      window.cancelAnimationFrame(animId);
+      loadAbort.abort();
+      stopLoop();
+      engine.requestSceneUpdate = undefined;
+      engine.stopLoop = undefined;
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('pagehide', handlePageHide);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       if (scrollRaf) window.cancelAnimationFrame(scrollRaf);
       studioRig.dispose();
       shadowTex.dispose();
@@ -617,9 +818,15 @@ export const SpiderManScene: React.FC<SpiderManSceneProps> = ({
         st.pendulum = null;
         st.flight = null;
         st.pathRoot.position.copy(dest);
+        if (st.orientRoot) {
+          st.orientRoot.rotation.y = dest.x < 0 ? 0.32 : -0.32;
+        }
         st.webShooter?.hide();
-        playClip(targetPose, 0.1);
+        playClip(targetPose, 0);
+        st.mixer?.update(0);
+        st.poseTransitionRemaining = 0;
         onLandingRef.current?.(targetId);
+        st.requestSceneUpdate?.();
         return;
       }
 
@@ -638,6 +845,7 @@ export const SpiderManScene: React.FC<SpiderManSceneProps> = ({
           groundY: dest.y,
           endPose: targetPose,
         });
+        st.requestSceneUpdate?.();
         return;
       }
 
@@ -653,6 +861,7 @@ export const SpiderManScene: React.FC<SpiderManSceneProps> = ({
         stageClip: '',
         endPose: targetPose,
       };
+      st.requestSceneUpdate?.();
     };
 
     const waitForScrollToSettle = () => {
@@ -684,6 +893,14 @@ export const SpiderManScene: React.FC<SpiderManSceneProps> = ({
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [targetId, targetPose, travelMode, prefersReducedMotion]);
+
+  useEffect(() => {
+    if (isMinimized) {
+      engineRef.current.stopLoop?.();
+      return;
+    }
+    engineRef.current.requestSceneUpdate?.();
+  }, [isPaused, isMinimized]);
 
   if (isMinimized) return null;
 

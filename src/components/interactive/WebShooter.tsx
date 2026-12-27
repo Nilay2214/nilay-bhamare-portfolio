@@ -155,6 +155,7 @@ export class WebShooterSystem {
 
   public hide() {
     this.group.visible = false;
+    this.lastLength = 0;
   }
 
   public dispose() {

@@ -76,4 +76,59 @@ test.describe('Project Case Studies & Interactive Architecture', () => {
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
   });
+
+  test('Resume dialog: Escape closes repeatedly, restores focus, and respects mobile & overlay isolation', async ({ page }) => {
+    await page.goto('/recruiter', { waitUntil: 'load' });
+
+    const trigger = page.getByRole('button', { name: /View Resume/i }).first();
+    for (let i = 0; i < 3; i++) {
+      await trigger.click();
+      const dialog = page.getByRole('dialog');
+      await expect(dialog).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(dialog).toBeHidden();
+    }
+
+    // Keyboard activation restores focus to the trigger button across all browsers (including WebKit)
+    await trigger.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toBeHidden();
+    await expect(trigger).toBeFocused();
+
+    // Contextual card + Resume modal do not interfere with Escape
+    await page.locator('header nav a').filter({ hasText: /^Resume$/i }).click();
+    await expect(page.locator('aside[aria-label="VIEW NILAY\'S RESUME"]')).toBeVisible();
+    await trigger.click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toBeHidden();
+    await expect(page.locator('aside[aria-label="VIEW NILAY\'S RESUME"]')).toBeVisible();
+  });
+
+  test('Mobile (390x844): case-study MySQL 8.0 and Database Relations work while scrolling', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/recruiter', { waitUntil: 'load' });
+
+    const cjBtn = page.locator('#spider-campusjobs').getByRole('button', { name: /Project Details/i });
+    await cjBtn.scrollIntoViewIfNeeded();
+    await cjBtn.click();
+
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+
+    const mysqlBtn = dialog.getByRole('button', { name: /MySQL 8\.0/i }).first();
+    await mysqlBtn.scrollIntoViewIfNeeded();
+    await mysqlBtn.click();
+    await expect(dialog).toContainText('Composite uniqueness');
+
+    const dbRelBtn = dialog.getByRole('button', { name: /Database Relations/i });
+    await dbRelBtn.scrollIntoViewIfNeeded();
+    await dbRelBtn.click();
+    await expect(dialog).toContainText('CONSTRAINT uq_job_student');
+
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+  });
 });

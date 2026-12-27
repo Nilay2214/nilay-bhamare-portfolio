@@ -67,6 +67,9 @@ interface SequenceState {
   stageClip: string;
 }
 
+const PROGRESS_UPDATE_INTERVAL_MS = 100; // ~10 updates/sec
+const TELEMETRY_UPDATE_INTERVAL_MS = 120; // ~8.3 updates/sec (within 5-10 Hz)
+
 export const SpiderManController = forwardRef<SpiderManControllerHandle, SpiderManControllerProps>(
   (
     {
@@ -98,6 +101,14 @@ export const SpiderManController = forwardRef<SpiderManControllerHandle, SpiderM
     onProgressRef.current = onProgress;
     const onTelemetryRef = useRef(onTelemetry);
     onTelemetryRef.current = onTelemetry;
+    const onModelLoadedRef = useRef(onModelLoaded);
+    onModelLoadedRef.current = onModelLoaded;
+    const onPhaseChangeRef = useRef(onPhaseChange);
+    onPhaseChangeRef.current = onPhaseChange;
+    const onErrorRef = useRef(onError);
+    onErrorRef.current = onError;
+    const lastProgressEmitAtRef = useRef<number>(0);
+    const lastTelemetryEmitAtRef = useRef<number>(0);
 
     const stateRef = useRef<{
       scene?: THREE.Scene;
@@ -121,17 +132,24 @@ export const SpiderManController = forwardRef<SpiderManControllerHandle, SpiderM
       pendulum?: PendulumSwingEngine | null;
       isPlaying: boolean;
       speed: number;
+      activeAnchor: StudioAnchorId;
+      showDebugMarkers: boolean;
       isVisible: boolean;
+      pendingCommand?: (() => void) | null;
     }>({
       actions: {},
       anchorMeshes: { A: undefined, B: undefined, C: undefined },
       isPlaying,
       speed: playbackSpeed,
+      activeAnchor,
+      showDebugMarkers,
       isVisible: true,
     });
 
     stateRef.current.isPlaying = isPlaying;
     stateRef.current.speed = playbackSpeed;
+    stateRef.current.activeAnchor = activeAnchor;
+    stateRef.current.showDebugMarkers = showDebugMarkers;
 
     const onClipChangeRef = useRef(onClipChange);
     onClipChangeRef.current = onClipChange;
@@ -155,6 +173,10 @@ export const SpiderManController = forwardRef<SpiderManControllerHandle, SpiderM
       next.play();
       st.currentAction = next;
       onClipChangeRef.current?.(clipName);
+      const dur = next.getClip().duration || 1;
+      lastProgressEmitAtRef.current = performance.now();
+      lastTelemetryEmitAtRef.current = 0;
+      onProgressRef.current?.(0, 0, dur);
     }, []);
 
     const resetInternal = () => {
@@ -173,14 +195,22 @@ export const SpiderManController = forwardRef<SpiderManControllerHandle, SpiderM
         st.controls.target.set(0, 1.15, 0);
         st.controls.update();
       }
-      onPhaseChange?.('Idle');
+      onPhaseChangeRef.current?.('Idle');
+      lastTelemetryEmitAtRef.current = 0;
       playClipInternal('Idle');
     };
 
-    const startSwingEngine = (anchorId: StudioAnchorId = activeAnchor, startStage: 'anticipation' | 'swing' = 'anticipation') => {
+    const startSwingEngine = (
+      anchorId: StudioAnchorId = stateRef.current.activeAnchor,
+      startStage: 'anticipation' | 'swing' = 'anticipation'
+    ) => {
       const st = stateRef.current;
-      if (!st.modelRoot) return;
+      if (!st.modelRoot) {
+        st.pendingCommand = () => startSwingEngine(anchorId, startStage);
+        return;
+      }
       st.sequence = null;
+      st.webShooter?.hide();
       const anchorVec = new THREE.Vector3(...STUDIO_ANCHORS[anchorId].pos);
       const startX = anchorId === 'A' ? 0.25 : anchorId === 'C' ? -1.95 : -1.85;
       const endX = anchorId === 'A' ? -2.25 : anchorId === 'C' ? 2.15 : 1.85;
@@ -201,25 +231,55 @@ export const SpiderManController = forwardRef<SpiderManControllerHandle, SpiderM
       st.pendulum = engine;
       if (st.pathRoot) st.pathRoot.position.copy(engine.pos);
       if (st.orientRoot) st.orientRoot.rotation.set(0, engine.yaw, 0);
-      onPhaseChange?.(startStage === 'swing' ? 'Shooting Web' : 'Anticipation');
+      lastTelemetryEmitAtRef.current = 0;
+      onPhaseChangeRef.current?.(startStage === 'swing' ? 'Shooting Web' : 'Anticipation');
     };
 
     useImperativeHandle(ref, () => ({
       playClip: (clip) => {
-        stateRef.current.sequence = null;
-        stateRef.current.pendulum = null;
-        stateRef.current.webShooter?.hide();
-        onPhaseChange?.('Idle');
+        const st = stateRef.current;
+        st.sequence = null;
+        st.pendulum = null;
+        st.webShooter?.hide();
+        lastTelemetryEmitAtRef.current = 0;
+        onPhaseChangeRef.current?.('Idle');
+        if (!st.modelRoot) {
+          st.pendingCommand = () => playClipInternal(clip);
+          return;
+        }
         playClipInternal(clip);
       },
-      triggerWebShootTest: (anchorId = activeAnchor) => {
+      triggerWebShootTest: (anchorId = stateRef.current.activeAnchor) => {
         if (prefersReducedMotion) {
           playClipInternal('WebShoot');
           return;
         }
         const st = stateRef.current;
-        if (!st.modelRoot) return;
+        if (!st.modelRoot) {
+          st.pendingCommand = () => {
+            const cur = stateRef.current;
+            if (!cur.modelRoot) return;
+            cur.pendulum = null;
+            cur.webShooter?.hide();
+            const anchorVec = new THREE.Vector3(...STUDIO_ANCHORS[anchorId].pos);
+            if (cur.pathRoot) cur.pathRoot.position.set(0, 0, 0);
+            if (cur.orientRoot) cur.orientRoot.rotation.set(0, Math.atan2(anchorVec.x, anchorVec.z) * 0.45, 0);
+            cur.sequence = {
+              type: 'webshoot',
+              elapsed: 0,
+              duration: 1.45,
+              startPos: new THREE.Vector3(0, 0, 0),
+              endPos: new THREE.Vector3(0, 0, 0),
+              anchorPos: anchorVec,
+              stageClip: '',
+            };
+            lastTelemetryEmitAtRef.current = 0;
+            onPhaseChangeRef.current?.('Shooting Web');
+          };
+          return;
+        }
         st.pendulum = null;
+        st.webShooter?.hide();
         const anchorVec = new THREE.Vector3(...STUDIO_ANCHORS[anchorId].pos);
         if (st.pathRoot) st.pathRoot.position.set(0, 0, 0);
         if (st.orientRoot) st.orientRoot.rotation.set(0, Math.atan2(anchorVec.x, anchorVec.z) * 0.45, 0);
@@ -232,7 +292,8 @@ export const SpiderManController = forwardRef<SpiderManControllerHandle, SpiderM
           anchorPos: anchorVec,
           stageClip: '',
         };
-        onPhaseChange?.('Shooting Web');
+        lastTelemetryEmitAtRef.current = 0;
+        onPhaseChangeRef.current?.('Shooting Web');
       },
       triggerJumpAndLandTest: () => {
         if (prefersReducedMotion) {
@@ -254,16 +315,17 @@ export const SpiderManController = forwardRef<SpiderManControllerHandle, SpiderM
           anchorPos: new THREE.Vector3(0, 2.2, 0),
           stageClip: '',
         };
-        onPhaseChange?.('Anticipation');
+        lastTelemetryEmitAtRef.current = 0;
+        onPhaseChangeRef.current?.('Anticipation');
       },
-      triggerSwingSequenceTest: (anchorId = activeAnchor) => {
+      triggerSwingSequenceTest: (anchorId = stateRef.current.activeAnchor) => {
         if (prefersReducedMotion) {
           playClipInternal('WebSwing');
           return;
         }
         startSwingEngine(anchorId, 'anticipation');
       },
-      startSwingPhase: (anchorId = activeAnchor) => {
+      startSwingPhase: (anchorId = stateRef.current.activeAnchor) => {
         if (prefersReducedMotion) {
           playClipInternal('WebSwing');
           return;
@@ -276,7 +338,8 @@ export const SpiderManController = forwardRef<SpiderManControllerHandle, SpiderM
         if (engine.stage === 'swing' || engine.stage === 'webshoot') {
           engine.stage = 'release';
           engine.vel.y = Math.max(engine.vel.y, 2.2);
-          onPhaseChange?.('Release');
+          lastTelemetryEmitAtRef.current = 0;
+          onPhaseChangeRef.current?.('Release');
         }
       },
       triggerLanding: () => {
@@ -291,7 +354,8 @@ export const SpiderManController = forwardRef<SpiderManControllerHandle, SpiderM
           st.orientRoot.rotation.x = 0;
           st.orientRoot.rotation.z = 0;
         }
-        onPhaseChange?.('Landing');
+        lastTelemetryEmitAtRef.current = 0;
+        onPhaseChangeRef.current?.('Landing');
         playClipInternal('Landing', 0.08);
       },
       setCameraView: (view) => {
@@ -353,6 +417,13 @@ export const SpiderManController = forwardRef<SpiderManControllerHandle, SpiderM
         posAttr.needsUpdate = true;
       }
     }, [activeAnchor]);
+
+    // Sync showDebugMarkers prop changes even when paused
+    useEffect(() => {
+      if (stateRef.current.wristMarker) {
+        stateRef.current.wristMarker.visible = showDebugMarkers;
+      }
+    }, [showDebugMarkers]);
 
     // Sync backgroundColor prop changes
     useEffect(() => {
@@ -538,13 +609,19 @@ export const SpiderManController = forwardRef<SpiderManControllerHandle, SpiderM
           });
           stateRef.current.actions = actionsMap;
 
-          onModelLoaded?.({ clips: clipNames, boneCount, meshCount });
-          playClipInternal(activeClip, 0.05);
+          onModelLoadedRef.current?.({ clips: clipNames, boneCount, meshCount });
+          if (stateRef.current.pendingCommand) {
+            const cmd = stateRef.current.pendingCommand;
+            stateRef.current.pendingCommand = null;
+            cmd();
+          } else {
+            playClipInternal(activeClip, 0.05);
+          }
         },
         undefined,
         (err) => {
           if (!disposed) {
-            onError?.(err instanceof Error ? err.message : 'Failed to load 3D model');
+            onErrorRef.current?.(err instanceof Error ? err.message : 'Failed to load 3D model');
           }
         }
       );
@@ -571,8 +648,11 @@ export const SpiderManController = forwardRef<SpiderManControllerHandle, SpiderM
       const timer = new THREE.Timer();
       let animId = 0;
       const wristWorld = new THREE.Vector3();
+      const debugAnchorVec = new THREE.Vector3();
+      const enableStudioDebug =
+        import.meta.env.DEV || (typeof navigator !== 'undefined' && navigator.webdriver === true);
 
-      const updateSequence = (dt: number) => {
+      const updateSequence = (dt: number, now: number) => {
         const st = stateRef.current;
         const root = st.modelRoot;
         const pathRoot = st.pathRoot;
@@ -586,9 +666,42 @@ export const SpiderManController = forwardRef<SpiderManControllerHandle, SpiderM
         }
 
         if (st.wristMarker) {
-          st.wristMarker.visible = showDebugMarkers;
+          st.wristMarker.visible = st.showDebugMarkers;
           st.wristMarker.position.copy(wristWorld);
         }
+
+        const shouldEmitTelemetry =
+          Boolean(onTelemetryRef.current) &&
+          now - lastTelemetryEmitAtRef.current >= TELEMETRY_UPDATE_INTERVAL_MS;
+
+        const updateStudioDebug = (stage: string, phase: string, anchorPos: THREE.Vector3) => {
+          if (!enableStudioDebug) return;
+          const dbg = st.webShooter?.getDebugState();
+          const win = window as unknown as {
+            __spiderStudioDebug?: {
+              modelLoaded: boolean;
+              activeAnchor: StudioAnchorId;
+              stage: string;
+              phase: string;
+              webVisible: boolean;
+              anchorRingVisible: boolean;
+              webLength: number;
+              anchorPos: [number, number, number];
+              wristPos: [number, number, number];
+            };
+          };
+          win.__spiderStudioDebug = {
+            modelLoaded: Boolean(st.modelRoot),
+            activeAnchor: st.activeAnchor,
+            stage,
+            phase,
+            webVisible: Boolean(dbg?.visible),
+            anchorRingVisible: Boolean(dbg?.anchorRingVisible),
+            webLength: dbg?.length ?? 0,
+            anchorPos: [anchorPos.x, anchorPos.y, anchorPos.z],
+            wristPos: [wristWorld.x, wristWorld.y, wristWorld.z],
+          };
+        };
 
         // 1. Real Pendulum Physics Simulation
         if (st.pendulum) {
@@ -598,7 +711,7 @@ export const SpiderManController = forwardRef<SpiderManControllerHandle, SpiderM
 
           const curClipName = Object.keys(st.actions).find((k) => st.actions[k] === st.currentAction);
           if (curClipName !== tel.clip) {
-            onPhaseChange?.(tel.phase);
+            onPhaseChangeRef.current?.(tel.phase);
             playClipInternal(tel.clip, 0.12);
           }
 
@@ -608,43 +721,53 @@ export const SpiderManController = forwardRef<SpiderManControllerHandle, SpiderM
             st.webShooter?.hide();
           }
 
-          const dbg = st.webShooter?.getDebugState();
-          onTelemetryRef.current?.({
-            ...tel,
-            wristPos: wristWorld.clone(),
-            webVisible: Boolean(dbg?.visible),
-            webStartPos: dbg?.visible ? dbg.startPos : wristWorld.clone(),
-          });
+          updateStudioDebug(tel.stage, tel.phase, tel.anchorPos);
 
           if (tel.stage === 'done') {
             st.pendulum = null;
             st.webShooter?.hide();
-            onPhaseChange?.('Idle');
+            lastTelemetryEmitAtRef.current = 0;
+            onPhaseChangeRef.current?.('Idle');
+          } else if (shouldEmitTelemetry) {
+            lastTelemetryEmitAtRef.current = now;
+            const dbg = st.webShooter?.getDebugState();
+            onTelemetryRef.current?.({
+              ...tel,
+              wristPos: wristWorld.clone(),
+              webVisible: Boolean(dbg?.visible),
+              webStartPos: dbg?.visible ? dbg.startPos : wristWorld.clone(),
+            });
           }
           return;
         }
 
         const seq = st.sequence;
         if (!seq) {
-          const dbg = st.webShooter?.getDebugState();
-          onTelemetryRef.current?.({
-            stage: 'done',
-            phase: 'Idle',
-            clip: (Object.keys(st.actions).find((k) => st.actions[k] === st.currentAction) as SpiderAnimationClip) || 'Idle',
-            ropeLength: 0,
-            angleRad: 0,
-            angularVelocity: 0,
-            linearSpeed: 0,
-            anchorPos: new THREE.Vector3(...STUDIO_ANCHORS[activeAnchor].pos),
-            characterPos: pathRoot.position.clone(),
-            destinationPos: new THREE.Vector3(0, 0, 0),
-            webExtend: 0,
-            webTautness: 0,
-            webOpacity: 0,
-            wristPos: wristWorld.clone(),
-            webVisible: Boolean(dbg?.visible),
-            webStartPos: dbg?.visible ? dbg.startPos : wristWorld.clone(),
-          });
+          const anchorArr = STUDIO_ANCHORS[st.activeAnchor].pos;
+          debugAnchorVec.set(anchorArr[0], anchorArr[1], anchorArr[2]);
+          updateStudioDebug('done', 'Idle', debugAnchorVec);
+          if (shouldEmitTelemetry) {
+            lastTelemetryEmitAtRef.current = now;
+            const dbg = st.webShooter?.getDebugState();
+            onTelemetryRef.current?.({
+              stage: 'done',
+              phase: 'Idle',
+              clip: (Object.keys(st.actions).find((k) => st.actions[k] === st.currentAction) as SpiderAnimationClip) || 'Idle',
+              ropeLength: 0,
+              angleRad: 0,
+              angularVelocity: 0,
+              linearSpeed: 0,
+              anchorPos: new THREE.Vector3(...STUDIO_ANCHORS[st.activeAnchor].pos),
+              characterPos: pathRoot.position.clone(),
+              destinationPos: new THREE.Vector3(0, 0, 0),
+              webExtend: 0,
+              webTautness: 0,
+              webOpacity: 0,
+              wristPos: wristWorld.clone(),
+              webVisible: Boolean(dbg?.visible),
+              webStartPos: dbg?.visible ? dbg.startPos : wristWorld.clone(),
+            });
+          }
           return;
         }
 
@@ -664,42 +787,46 @@ export const SpiderManController = forwardRef<SpiderManControllerHandle, SpiderM
             const fadeOut = t > 0.82 ? 1 - (t - 0.82) / 0.18 : 1;
             st.webShooter?.update(wristWorld, seq.anchorPos, extend, 0.92, fadeOut * 0.98);
           }
-          const dbg = st.webShooter?.getDebugState();
-          onTelemetryRef.current?.({
-            stage: 'webshoot',
-            phase: 'Shooting Web',
-            clip: 'WebShoot',
-            ropeLength: wristWorld.distanceTo(seq.anchorPos),
-            angleRad: 0,
-            angularVelocity: 0,
-            linearSpeed: 0,
-            anchorPos: seq.anchorPos.clone(),
-            characterPos: pathRoot.position.clone(),
-            destinationPos: seq.anchorPos.clone(),
-            webExtend: t < 0.24 ? 0 : Math.min(1, (t - 0.24) / 0.24),
-            webTautness: 0.92,
-            webOpacity: t < 0.24 ? 0 : 0.98,
-            wristPos: wristWorld.clone(),
-            webVisible: Boolean(dbg?.visible),
-            webStartPos: dbg?.visible ? dbg.startPos : wristWorld.clone(),
-          });
+          updateStudioDebug('webshoot', 'Shooting Web', seq.anchorPos);
           if (t >= 1) {
             st.sequence = null;
             st.webShooter?.hide();
-            onPhaseChange?.('Idle');
+            lastTelemetryEmitAtRef.current = 0;
+            onPhaseChangeRef.current?.('Idle');
             playClipInternal('Idle');
+          } else if (shouldEmitTelemetry) {
+            lastTelemetryEmitAtRef.current = now;
+            const dbg = st.webShooter?.getDebugState();
+            onTelemetryRef.current?.({
+              stage: 'webshoot',
+              phase: 'Shooting Web',
+              clip: 'WebShoot',
+              ropeLength: wristWorld.distanceTo(seq.anchorPos),
+              angleRad: 0,
+              angularVelocity: 0,
+              linearSpeed: 0,
+              anchorPos: seq.anchorPos.clone(),
+              characterPos: pathRoot.position.clone(),
+              destinationPos: seq.anchorPos.clone(),
+              webExtend: t < 0.24 ? 0 : Math.min(1, (t - 0.24) / 0.24),
+              webTautness: 0.92,
+              webOpacity: t < 0.24 ? 0 : 0.98,
+              wristPos: wristWorld.clone(),
+              webVisible: Boolean(dbg?.visible),
+              webStartPos: dbg?.visible ? dbg.startPos : wristWorld.clone(),
+            });
           }
         } else if (seq.type === 'jump') {
           if (t < 0.22) {
             if (seq.stageClip !== 'JumpStart') {
               seq.stageClip = 'JumpStart';
-              onPhaseChange?.('Anticipation');
+              onPhaseChangeRef.current?.('Anticipation');
               playClipInternal('JumpStart', 0.1);
             }
           } else if (t < 0.76) {
             if (seq.stageClip !== 'Jump') {
               seq.stageClip = 'Jump';
-              onPhaseChange?.('Airborne');
+              onPhaseChangeRef.current?.('Airborne');
               playClipInternal('Jump', 0.12);
             }
             const airT = (t - 0.22) / 0.54;
@@ -710,13 +837,14 @@ export const SpiderManController = forwardRef<SpiderManControllerHandle, SpiderM
             pathRoot.position.y = 0;
             if (seq.stageClip !== 'Landing') {
               seq.stageClip = 'Landing';
-              onPhaseChange?.('Landing');
+              onPhaseChangeRef.current?.('Landing');
               playClipInternal('Landing', 0.08);
             }
           }
           if (t >= 1) {
             st.sequence = null;
-            onPhaseChange?.('Idle');
+            lastTelemetryEmitAtRef.current = 0;
+            onPhaseChangeRef.current?.('Idle');
             playClipInternal('Idle');
           }
         }
@@ -728,17 +856,20 @@ export const SpiderManController = forwardRef<SpiderManControllerHandle, SpiderM
         if (!stateRef.current.isVisible || document.hidden) {
           return;
         }
+        const now = performance.now();
         const delta = Math.min(timer.getDelta(), 0.05);
         if (stateRef.current.isPlaying) {
           const scaledDelta = delta * stateRef.current.speed;
           stateRef.current.mixer?.update(scaledDelta);
-          updateSequence(scaledDelta);
-        }
-        const cur = stateRef.current.currentAction;
-        if (cur) {
-          const dur = cur.getClip().duration || 1;
-          const t = cur.time % dur;
-          onProgressRef.current?.(Math.min(1, t / dur), t, dur);
+          updateSequence(scaledDelta, now);
+
+          const cur = stateRef.current.currentAction;
+          if (cur && now - lastProgressEmitAtRef.current >= PROGRESS_UPDATE_INTERVAL_MS) {
+            lastProgressEmitAtRef.current = now;
+            const dur = cur.getClip().duration || 1;
+            const t = cur.time % dur;
+            onProgressRef.current?.(Math.min(1, t / dur), t, dur);
+          }
         }
         controls?.update();
         renderer.render(scene, camera);
@@ -748,6 +879,9 @@ export const SpiderManController = forwardRef<SpiderManControllerHandle, SpiderM
 
       return () => {
         disposed = true;
+        if (enableStudioDebug) {
+          delete (window as unknown as { __spiderStudioDebug?: unknown }).__spiderStudioDebug;
+        }
         window.cancelAnimationFrame(animId);
         window.removeEventListener('resize', handleResize);
         io.disconnect();

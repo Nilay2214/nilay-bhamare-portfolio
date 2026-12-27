@@ -1,36 +1,53 @@
-import { useEffect, RefObject } from 'react';
+import { useEffect, useId, useRef, RefObject } from 'react';
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+const activeModalStack: string[] = [];
 
 export const useModalBehavior = (
   isOpen: boolean,
   onClose: () => void,
   containerRef: RefObject<HTMLElement | null>
 ) => {
+  const modalId = useId();
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
   useEffect(() => {
     if (!isOpen) return;
 
+    activeModalStack.push(modalId);
     const previouslyFocused = document.activeElement as HTMLElement | null;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    // Focus the modal container or first focusable element
-    const focusTimer = window.setTimeout(() => {
+    // Focus the modal container or first focusable element once mounted
+    const focusFrame = window.requestAnimationFrame(() => {
       const container = containerRef.current;
       if (!container) return;
-      const focusables = container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR);
+      if (container.contains(document.activeElement)) return;
+      const focusables = Array.from(
+        container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+      ).filter((el) => el.offsetParent !== null);
       if (focusables.length > 0) {
         focusables[0].focus();
       } else {
         container.focus();
       }
-    }, 20);
+    });
 
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (activeModalStack[activeModalStack.length - 1] !== modalId) {
+        return;
+      }
+
       if (e.key === 'Escape') {
         e.preventDefault();
-        onClose();
+        e.stopPropagation();
+        onCloseRef.current();
         return;
       }
 
@@ -59,14 +76,22 @@ export const useModalBehavior = (
       }
     };
 
-    window.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('keydown', handleKeyDown, true);
     return () => {
-      window.clearTimeout(focusTimer);
-      window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = prevOverflow;
-      if (previouslyFocused && typeof previouslyFocused.focus === 'function') {
+      const idx = activeModalStack.lastIndexOf(modalId);
+      if (idx !== -1) activeModalStack.splice(idx, 1);
+      window.cancelAnimationFrame(focusFrame);
+      document.removeEventListener('keydown', handleKeyDown, true);
+      if (activeModalStack.length === 0) {
+        document.body.style.overflow = prevOverflow;
+      }
+      if (
+        previouslyFocused &&
+        previouslyFocused.isConnected &&
+        typeof previouslyFocused.focus === 'function'
+      ) {
         previouslyFocused.focus();
       }
     };
-  }, [isOpen, onClose, containerRef]);
+  }, [isOpen, containerRef, modalId]);
 };

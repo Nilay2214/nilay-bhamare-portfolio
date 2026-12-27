@@ -87,7 +87,7 @@ export const ProjectDetailOverlay: React.FC<ProjectDetailOverlayProps> = ({
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto p-6 sm:p-8 space-y-8 font-sans">
+        <div className="flex-1 min-h-0 overflow-y-auto p-6 sm:p-8 space-y-8 font-sans">
           {/* Genuine Project Screenshots (if available) */}
           {currentImg && (
             <div className="space-y-3">
