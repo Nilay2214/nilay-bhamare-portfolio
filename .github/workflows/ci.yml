@@ -36,16 +36,24 @@ jobs:
 
       - name: Verify routes and critical runtime assets against Vite preview
         run: |
-          npm run preview -- --port 4173 --host 127.0.0.1 &
+          PREVIEW_PID=""
+          cleanup() {
+            if [ -n "${PREVIEW_PID:-}" ] && kill -0 "$PREVIEW_PID" 2>/dev/null; then
+              kill "$PREVIEW_PID" 2>/dev/null || true
+              wait "$PREVIEW_PID" 2>/dev/null || true
+            fi
+          }
+          trap cleanup EXIT INT TERM
+          ./node_modules/.bin/vite preview --host 127.0.0.1 --port 4174 --strictPort &
           PREVIEW_PID=$!
           for i in $(seq 1 20); do
-            if curl -sf http://127.0.0.1:4173/ > /dev/null; then
+            if curl -sf http://127.0.0.1:4174/ > /dev/null; then
               break
             fi
             sleep 1
           done
-          node scripts/verify-production.mjs http://127.0.0.1:4173
-          kill $PREVIEW_PID || true
+          node scripts/verify-production.mjs http://127.0.0.1:4174
+          cleanup
 
       - name: Cache Playwright browsers
         id: playwright-cache
